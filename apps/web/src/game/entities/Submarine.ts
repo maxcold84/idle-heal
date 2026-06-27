@@ -4,6 +4,7 @@ export class Submarine {
   public readonly view = new Container()
   private readonly hull = new Graphics()
   private baseY = 0
+  private baseX = 0
 
   public constructor() {
     this.view.addChild(this.hull)
@@ -15,11 +16,12 @@ export class Submarine {
     this.view.y = y
     this.view.scale.set(scale)
     this.baseY = y
+    this.baseX = x
   }
 
   public update(timeSeconds: number): void {
     this.view.y = this.baseY + Math.sin(timeSeconds * 0.65) * 5
-    this.view.x += Math.sin(timeSeconds * 0.4) * 0.04
+    this.view.x = this.baseX + Math.sin(timeSeconds * 0.4) * 5.2
   }
 
   private draw(): void {

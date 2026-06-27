@@ -108,9 +108,11 @@ export class OceanScene implements GameScene {
       return
     }
     this.catExplorer.view.removeFromParent()
+    const completionGlowIndex = this.view.children.indexOf(this.completionGlow)
+    const insertIndex = completionGlowIndex < 0 ? this.view.children.length : completionGlowIndex
     this.catExplorer = new CatExplorer(getCat(nextCatKey))
     this.currentCatKey = nextCatKey
-    this.view.addChildAt(this.catExplorer.view, this.view.children.length - 2)
+    this.view.addChildAt(this.catExplorer.view, insertIndex)
     this.catExplorer.place(this.width * 0.38, this.height * 0.5, Math.min(1.15, this.width / 780))
   }
 

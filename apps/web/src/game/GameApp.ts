@@ -162,7 +162,6 @@ export class GameApp {
     this.expeditionSystem.updateExpeditionCompletion(Date.now())
     this.getActiveScene()?.update(deltaSeconds)
     this.hud.render()
-    this.applyMenu(this.store.getState().selectedMenu)
   }
 
   private resizeScenes(): void {
