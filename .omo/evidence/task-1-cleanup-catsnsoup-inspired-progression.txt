@@ -1,3 +1,251 @@
-cleanup_check_command= lsof -nP -iTCP:4173 -sTCP:LISTEN
-exit_status=1
-meaning=exit 1 with empty output means no listener remained on preview port 4173
+Task: Fix Todo 1 gate blocker: generated apps/web/node_modules artifacts dirty and not ignored
+Result: BLOCKED
+Timestamp: 2026-06-27 Asia/Seoul
+Workspace: /Users/hanseunghun/cod25new/01. idle-heal
+HEAD: e40fb50
+
+Blocker:
+apps/web/node_modules is tracked in HEAD/index. The required verification command
+`git check-ignore -v apps/web/node_modules/vitest/package.json apps/web/node_modules/.package-lock.json`
+does not report tracked files, even if a node_modules ignore rule is added. Removing apps/web/node_modules
+from the index before a commit would make `git status --short --untracked-files=all apps/web/node_modules`
+print staged deletions, so the two required manual-QA observables cannot both be satisfied in this
+uncommitted workspace state.
+
+Changed files:
+- .omo/evidence/task-1-cleanup-catsnsoup-inspired-progression.txt
+
+Commands run:
+
+1. pwd
+Exit status: 0
+Output:
+/Users/hanseunghun/cod25new/01. idle-heal
+
+2. rg --files -g 'AGENTS.md' -g '.agents/**' -g '.codex/**'
+Exit status: 0
+Output:
+AGENTS.md
+
+3. git status --short
+Exit status: 0
+Output:
+ M .omo/start-work/ledger.jsonl
+?? .omo/evidence/todo-1-catsnsoup-inspired-progression-gate-review.md
+
+4. sed -n '1,220p' AGENTS.md
+Exit status: 0
+Output:
+
+5. sed -n '1,220p' .gitignore
+Exit status: 0
+Output:
+.DS_Store
+.codegraph
+
+6. git ls-files apps/web/node_modules/.package-lock.json apps/web/node_modules
+Exit status: 0
+Output:
+9334 tracked paths were printed. The command output included apps/web/node_modules/.package-lock.json
+and tracked dependency artifacts under apps/web/node_modules. Full output was intentionally not copied
+here because it is thousands of generated dependency paths; targeted exact proof follows.
+
+7. git status --short --untracked-files=all apps/web/node_modules
+Exit status: 0
+Output:
+
+8. git status --short --untracked-files=all apps/web/node_modules/.package-lock.json apps/web/node_modules/vitest/package.json apps/web/node_modules/.vite/vitest/da39a3ee5e6b4b0d3255bfef95601890afd80709/results.json
+Exit status: 0
+Output:
+
+9. git check-ignore -v apps/web/node_modules/vitest/package.json apps/web/node_modules/.package-lock.json
+Exit status: 1
+Output:
+
+10. git log --oneline -- apps/web/node_modules/.package-lock.json | head -20
+Exit status: 0
+Output:
+7c98fc7 Refine idle heal workflow
+4b85bf6 main
+
+11. git ls-files package.json package-lock.json apps/web/package.json apps/web/package-lock.json apps/web/node_modules/.package-lock.json | sed -n '1,80p'
+Exit status: 0
+Output:
+apps/web/node_modules/.package-lock.json
+apps/web/package-lock.json
+apps/web/package.json
+
+12. git rev-parse --short HEAD
+Exit status: 0
+Output:
+e40fb50
+
+13. git ls-files apps/web/node_modules/.package-lock.json
+Exit status: 0
+Output:
+apps/web/node_modules/.package-lock.json
+
+14. git ls-files apps/web/node_modules | wc -l
+Exit status: 0
+Output:
+    9334
+
+15. wc -l .omo/evidence/task-1-cleanup-catsnsoup-inspired-progression.txt
+Exit status: 0
+Output:
+     123 .omo/evidence/task-1-cleanup-catsnsoup-inspired-progression.txt
+
+16. git status --short
+Exit status: 0
+Output:
+ M .omo/evidence/task-1-cleanup-catsnsoup-inspired-progression.txt
+
+17. git status --short --untracked-files=all apps/web/node_modules
+Exit status: 0
+Output:
+
+18. git check-ignore -v apps/web/node_modules/vitest/package.json apps/web/node_modules/.package-lock.json
+Exit status: 1
+Output:
+
+Required verification commands:
+- git status --short --untracked-files=all apps/web/node_modules
+  Status: run; exit 0; output empty.
+- git check-ignore -v apps/web/node_modules/vitest/package.json apps/web/node_modules/.package-lock.json
+  Status: run; exit 1; output empty because both paths are tracked.
+- npm run test -- --run src/game/systems src/lib --reporter=verbose
+  Status: not run because cleanup is blocked before test validation.
+- npm run qa:browser -- --list
+  Status: not run because cleanup is blocked before browser-list validation.
+- npm run typecheck
+  Status: not run because cleanup is blocked before typecheck validation.
+
+Cleanup receipt:
+- No generated files were deleted.
+- No git index cleanup was performed.
+- No dev server or long-running process was started.
+
+Adversarial classes:
+- dirty_worktree: blocked; apps/web/node_modules currently does not pollute `git status`, but it is tracked in HEAD/index and cannot be proven ignored by the required command.
+- stale_state: blocked; package.json and apps/web/package-lock.json were not modified.
+- misleading_success_output: blocker evidence includes exact command outputs and exit statuses for the precondition checks that were run.
+- hung_or_long_commands: no long npm commands were started.
+- malformed_input: focused corrupt localSave tests were not rerun because the cleanup precondition failed first.
+- security: not applicable; no runtime, network, auth, or input handling code was changed.
+- performance: not applicable; no application code or dependency graph was changed.
+- accessibility: not applicable; no UI was changed.
+- visual_regression: not applicable; no UI was changed.
+- compatibility: not applicable; no browser/runtime code was changed.
+
+Risks:
+- To satisfy the requested `git check-ignore -v` proof, apps/web/node_modules would need to be removed from the git index and committed, or the verification command would need to use `git check-ignore --no-index`. Without one of those changes, `.gitignore` alone cannot make the exact tracked paths report as ignored.
+
+Stop-hook verification: 2026-06-27 Asia/Seoul
+
+19. git status --short --untracked-files=all apps/web/node_modules
+Exit status: 0
+Output:
+
+Judgment:
+The generated dependency tree does not currently print in path-scoped status.
+
+20. git check-ignore -v apps/web/node_modules/vitest/package.json apps/web/node_modules/.package-lock.json
+Exit status: 1
+Output:
+
+Judgment:
+This required manual-QA observable still fails. The command prints nothing because the target paths are tracked.
+
+21. git ls-files apps/web/node_modules/.package-lock.json
+Exit status: 0
+Output:
+apps/web/node_modules/.package-lock.json
+
+Judgment:
+The generated npm metadata file is tracked in the git index.
+
+22. git ls-files apps/web/node_modules | wc -l
+Exit status: 0
+Output:
+    9334
+
+Judgment:
+apps/web/node_modules is not just an untracked generated directory; 9334 paths under it are tracked.
+
+Stop-hook conclusion:
+Still BLOCKED. I did not add a misleading .gitignore-only fix because the exact required
+`git check-ignore -v ...` proof cannot pass for tracked files, and removing the tracked tree from
+the index without committing would make the exact required `git status --short --untracked-files=all
+apps/web/node_modules` proof non-empty.
+
+Second stop-hook verification: 2026-06-27 Asia/Seoul
+
+23. git status --short --untracked-files=all apps/web/node_modules
+Exit status: 0
+Output:
+
+Judgment:
+The path-scoped node_modules status still prints no dirty entries.
+
+24. git check-ignore -v apps/web/node_modules/vitest/package.json apps/web/node_modules/.package-lock.json
+Exit status: 1
+Output:
+
+Judgment:
+The required ignore proof still fails. The command has no output for these tracked paths.
+
+25. git ls-files apps/web/node_modules/.package-lock.json
+Exit status: 0
+Output:
+apps/web/node_modules/.package-lock.json
+
+Judgment:
+apps/web/node_modules/.package-lock.json is still tracked.
+
+26. git ls-files apps/web/node_modules | wc -l
+Exit status: 0
+Output:
+    9334
+
+Judgment:
+apps/web/node_modules still has 9334 tracked paths, so this is not only an untracked-generated-files cleanup.
+
+Second stop-hook conclusion:
+Still BLOCKED. I cannot truthfully report the cleanup complete because one required manual-QA
+observable, `git check-ignore -v ...`, fails in the current tracked-node_modules index state.
+
+Third stop-hook verification: 2026-06-27 Asia/Seoul
+
+27. git status --short --untracked-files=all apps/web/node_modules
+Exit status: 0
+Output:
+
+Judgment:
+The path-scoped node_modules status still prints no dirty entries.
+
+28. git check-ignore -v apps/web/node_modules/vitest/package.json apps/web/node_modules/.package-lock.json
+Exit status: 1
+Output:
+
+Judgment:
+The required ignore proof still fails. `git check-ignore` does not report these tracked paths.
+
+29. git ls-files apps/web/node_modules/.package-lock.json
+Exit status: 0
+Output:
+apps/web/node_modules/.package-lock.json
+
+Judgment:
+apps/web/node_modules/.package-lock.json remains tracked.
+
+30. git ls-files apps/web/node_modules | wc -l
+Exit status: 0
+Output:
+    9334
+
+Judgment:
+apps/web/node_modules remains tracked at 9334 paths.
+
+Third stop-hook conclusion:
+Still BLOCKED for the same verified reason. Completion would require changing the git index/history
+or changing the verification command; neither was authorized by the task as an uncommitted cleanup.
