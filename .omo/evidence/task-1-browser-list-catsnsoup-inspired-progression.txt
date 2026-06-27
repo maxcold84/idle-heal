@@ -1,0 +1,7 @@
+
+> cat-undersea-expedition@0.1.0 qa:browser
+> playwright test --list
+
+Listing tests:
+  [chromium] › e2e/harness.spec.ts:3:1 › loads the game shell from production preview
+Total: 1 test in 1 file

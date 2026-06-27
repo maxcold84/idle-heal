@@ -1,0 +1,3 @@
+cleanup_check_command= lsof -nP -iTCP:4173 -sTCP:LISTEN
+exit_status=1
+meaning=exit 1 with empty output means no listener remained on preview port 4173

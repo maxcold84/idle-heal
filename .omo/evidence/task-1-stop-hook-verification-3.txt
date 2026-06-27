@@ -1,0 +1,117 @@
+THIRD STOP-HOOK VERIFICATION for Todo 1
+timestamp=2026-06-27T12:46:42Z
+workspace=/Users/hanseunghun/cod25new/01. idle-heal
+
+PRECHECK: evidence and harness files
+PASS nonempty .omo/evidence/task-1-catsnsoup-inspired-progression.txt bytes=   12799
+PASS nonempty .omo/evidence/task-1-stop-hook-verification-2.txt bytes=    5739
+PASS nonempty apps/web/vitest.config.ts bytes=     154
+PASS nonempty apps/web/playwright.config.ts bytes=     601
+PASS nonempty apps/web/e2e/harness.spec.ts bytes=     264
+PASS nonempty apps/web/src/game/systems/EconomySystem.test.ts bytes=    1498
+PASS nonempty apps/web/src/game/systems/DiscoverySystem.test.ts bytes=    2312
+PASS nonempty apps/web/src/game/systems/AquariumSystem.test.ts bytes=    2098
+PASS nonempty apps/web/src/game/systems/OfflineRewardSystem.test.ts bytes=    1454
+PASS nonempty apps/web/src/lib/localSave.test.ts bytes=    4545
+
+COMMAND: cd apps/web && npm run test -- --run src/game/systems src/lib --reporter=verbose
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run src/game/systems src/lib --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > calculates expedition rewards when equipment and a discovery bonus apply 1ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > keeps a no-discovery reward nullable when no creature is found 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > calculates passive shells from level, collection count, and rarity bonuses 2ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > spends shells and increases the aquarium level when the upgrade is affordable 1ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > rejects an upgrade without mutating state when shells are insufficient 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > rolls an undiscovered creature when the chance roll succeeds 2ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > returns null when every possible creature is already discovered 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > caps discovery chance at the current maximum 0ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > calculates offline shells from aquarium income and elapsed seconds 3ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > caps elapsed offline time at two hours 1ms
+ ✓ src/lib/localSave.test.ts > localSave > round-trips the current persisted game state 5ms
+ ✓ src/lib/localSave.test.ts > localSave > normalizes duplicate and unknown keys without rejecting the save 1ms
+ ✓ src/lib/localSave.test.ts > localSave > removes corrupt JSON from storage without throwing 0ms
+ ✓ src/lib/localSave.test.ts > localSave > removes schema-invalid saves from storage without throwing 1ms
+ ✓ src/lib/localSave.test.ts > localSave > preserves save metadata defaults when optional timestamps are absent 0ms
+
+ Test Files  5 passed (5)
+      Tests  15 passed (15)
+   Start at  21:46:53
+   Duration  542ms (transform 339ms, setup 0ms, collect 627ms, tests 26ms, environment 1ms, prepare 815ms)
+
+EXIT_STATUS: 0
+
+COMMAND: cd apps/web && npm run test -- --run --reporter=verbose
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > calculates expedition rewards when equipment and a discovery bonus apply 1ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > keeps a no-discovery reward nullable when no creature is found 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > calculates passive shells from level, collection count, and rarity bonuses 1ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > spends shells and increases the aquarium level when the upgrade is affordable 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > rejects an upgrade without mutating state when shells are insufficient 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > rolls an undiscovered creature when the chance roll succeeds 2ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > returns null when every possible creature is already discovered 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > caps discovery chance at the current maximum 0ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > calculates offline shells from aquarium income and elapsed seconds 2ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > caps elapsed offline time at two hours 0ms
+ ✓ src/lib/localSave.test.ts > localSave > round-trips the current persisted game state 2ms
+ ✓ src/lib/localSave.test.ts > localSave > normalizes duplicate and unknown keys without rejecting the save 1ms
+ ✓ src/lib/localSave.test.ts > localSave > removes corrupt JSON from storage without throwing 0ms
+ ✓ src/lib/localSave.test.ts > localSave > removes schema-invalid saves from storage without throwing 1ms
+ ✓ src/lib/localSave.test.ts > localSave > preserves save metadata defaults when optional timestamps are absent 0ms
+
+ Test Files  5 passed (5)
+      Tests  15 passed (15)
+   Start at  21:47:01
+   Duration  389ms (transform 205ms, setup 0ms, collect 513ms, tests 16ms, environment 1ms, prepare 297ms)
+
+EXIT_STATUS: 0
+
+COMMAND: cd apps/web && npm run qa:browser -- --list
+
+> cat-undersea-expedition@0.1.0 qa:browser
+> playwright test --list
+
+Listing tests:
+  [chromium] › e2e/harness.spec.ts:3:1 › loads the game shell from production preview
+Total: 1 test in 1 file
+EXIT_STATUS: 0
+
+COMMAND: cd apps/web && npm run typecheck
+
+> cat-undersea-expedition@0.1.0 typecheck
+> tsc --noEmit
+
+EXIT_STATUS: 0
+
+COMMAND: lsof -nP -iTCP:4173 -sTCP:LISTEN
+EXIT_STATUS: 1
+
+DIRECT PACKAGE CHECK
+PASS package_scripts_and_deps
+
+LOCKFILE CHECK
+4:  "lockfileVersion": 3,
+20:        "happy-dom": "^20.10.6",
+24:        "vitest": "^3.2.6"
+2335:        "vitest": "vitest.mjs"
+2349:        "happy-dom": "*",
+2368:        "happy-dom": {
+
+BINARY OBSERVABLES
+PASS browser_list_contains_e2e_harness_spec
+PASS vitest_reports_15_passed
+PASS typecheck_invoked_tsc_noEmit
+PASS cleanup_no_4173_listener
+PASS malformed_input_test_observed
+
+JUDGMENT: PASS third stop-hook verification reran commands and checked direct observables.

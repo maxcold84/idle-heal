@@ -1,0 +1,190 @@
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run src/game/systems src/lib --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > calculates expedition rewards when equipment and a discovery bonus apply 1ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > keeps a no-discovery reward nullable when no creature is found 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > rolls an undiscovered creature when the chance roll succeeds 1ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > returns null when every possible creature is already discovered 1ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > caps discovery chance at the current maximum 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > calculates passive shells from level, collection count, and rarity bonuses 1ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > spends shells and increases the aquarium level when the upgrade is affordable 1ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > rejects an upgrade without mutating state when shells are insufficient 0ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > calculates offline shells from aquarium income and elapsed seconds 1ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > caps elapsed offline time at two hours 0ms
+ ✓ src/lib/localSave.test.ts > localSave > round-trips the current persisted game state 3ms
+ ✓ src/lib/localSave.test.ts > localSave > normalizes duplicate and unknown keys without rejecting the save 1ms
+ ✓ src/lib/localSave.test.ts > localSave > removes corrupt JSON from storage without throwing 0ms
+ ✓ src/lib/localSave.test.ts > localSave > removes schema-invalid saves from storage without throwing 1ms
+ ✓ src/lib/localSave.test.ts > localSave > preserves save metadata defaults when optional timestamps are absent 0ms
+
+ Test Files  5 passed (5)
+      Tests  15 passed (15)
+   Start at  21:40:23
+   Duration  399ms (transform 212ms, setup 0ms, collect 532ms, tests 15ms, environment 1ms, prepare 321ms)
+
+
+--- INITIAL RED RUN (intentional wrong reward expectation, command exit 1) ---
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run src/game/systems src/lib --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ × src/game/systems/EconomySystem.test.ts > EconomySystem > calculates expedition rewards when equipment and a discovery bonus apply 6ms
+   → expected { shellCoins: 36, …(2) } to deeply equal { shellCoins: 38, …(2) }
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > keeps a no-discovery reward nullable when no creature is found 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > calculates passive shells from level, collection count, and rarity bonuses 1ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > spends shells and increases the aquarium level when the upgrade is affordable 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > rejects an upgrade without mutating state when shells are insufficient 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > rolls an undiscovered creature when the chance roll succeeds 2ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > returns null when every possible creature is already discovered 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > caps discovery chance at the current maximum 0ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > calculates offline shells from aquarium income and elapsed seconds 1ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > caps elapsed offline time at two hours 0ms
+ ✓ src/lib/localSave.test.ts > localSave > round-trips the current persisted game state 3ms
+ ✓ src/lib/localSave.test.ts > localSave > normalizes duplicate and unknown keys without rejecting the save 1ms
+ ✓ src/lib/localSave.test.ts > localSave > removes corrupt JSON from storage without throwing 0ms
+ ✓ src/lib/localSave.test.ts > localSave > removes schema-invalid saves from storage without throwing 1ms
+ ✓ src/lib/localSave.test.ts > localSave > preserves save metadata defaults when optional timestamps are absent 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/game/systems/EconomySystem.test.ts > EconomySystem > calculates expedition rewards when equipment and a discovery bonus apply
+AssertionError: expected { shellCoins: 36, …(2) } to deeply equal { shellCoins: 38, …(2) }
+
+- Expected
++ Received
+
+  {
+    "discoveredCreatureKey": "tiny-stripe-fish",
+    "researchPoints": 5,
+-   "shellCoins": 38,
++   "shellCoins": 36,
+  }
+
+ ❯ src/game/systems/EconomySystem.test.ts:18:20
+     16| 
+     17|     // Then: shell and research rewards reflect current multiplier and…
+     18|     expect(reward).toEqual({
+       |                    ^
+     19|       shellCoins: 38,
+     20|       researchPoints: 5,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 14 passed (15)
+   Start at  21:39:24
+   Duration  363ms (transform 157ms, setup 0ms, collect 439ms, tests 19ms, environment 1ms, prepare 335ms)
+
+
+--- FULL VITEST RUN (command exit 0) ---
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > calculates expedition rewards when equipment and a discovery bonus apply 5ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > keeps a no-discovery reward nullable when no creature is found 2ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > calculates passive shells from level, collection count, and rarity bonuses 3ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > spends shells and increases the aquarium level when the upgrade is affordable 1ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > rejects an upgrade without mutating state when shells are insufficient 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > rolls an undiscovered creature when the chance roll succeeds 2ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > returns null when every possible creature is already discovered 1ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > caps discovery chance at the current maximum 0ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > calculates offline shells from aquarium income and elapsed seconds 2ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > caps elapsed offline time at two hours 0ms
+ ✓ src/lib/localSave.test.ts > localSave > round-trips the current persisted game state 14ms
+ ✓ src/lib/localSave.test.ts > localSave > normalizes duplicate and unknown keys without rejecting the save 2ms
+ ✓ src/lib/localSave.test.ts > localSave > removes corrupt JSON from storage without throwing 0ms
+ ✓ src/lib/localSave.test.ts > localSave > removes schema-invalid saves from storage without throwing 1ms
+ ✓ src/lib/localSave.test.ts > localSave > preserves save metadata defaults when optional timestamps are absent 1ms
+
+ Test Files  5 passed (5)
+      Tests  15 passed (15)
+   Start at  21:40:35
+   Duration  904ms (transform 450ms, setup 0ms, collect 1.47s, tests 41ms, environment 2ms, prepare 821ms)
+
+
+--- FOCUSED RERUN FOR FLAKY-TEST PROBE (command exit 0) ---
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run src/game/systems src/lib --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > calculates expedition rewards when equipment and a discovery bonus apply 1ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > keeps a no-discovery reward nullable when no creature is found 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > rolls an undiscovered creature when the chance roll succeeds 1ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > returns null when every possible creature is already discovered 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > caps discovery chance at the current maximum 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > calculates passive shells from level, collection count, and rarity bonuses 1ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > spends shells and increases the aquarium level when the upgrade is affordable 1ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > rejects an upgrade without mutating state when shells are insufficient 0ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > calculates offline shells from aquarium income and elapsed seconds 2ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > caps elapsed offline time at two hours 0ms
+ ✓ src/lib/localSave.test.ts > localSave > round-trips the current persisted game state 3ms
+ ✓ src/lib/localSave.test.ts > localSave > normalizes duplicate and unknown keys without rejecting the save 1ms
+ ✓ src/lib/localSave.test.ts > localSave > removes corrupt JSON from storage without throwing 0ms
+ ✓ src/lib/localSave.test.ts > localSave > removes schema-invalid saves from storage without throwing 1ms
+ ✓ src/lib/localSave.test.ts > localSave > preserves save metadata defaults when optional timestamps are absent 0ms
+
+ Test Files  5 passed (5)
+      Tests  15 passed (15)
+   Start at  21:40:42
+   Duration  363ms (transform 179ms, setup 0ms, collect 479ms, tests 15ms, environment 1ms, prepare 327ms)
+
+
+--- BROWSER QA LIST MANUAL ARTIFACT (command exit 0) ---
+
+> cat-undersea-expedition@0.1.0 qa:browser
+> playwright test --list
+
+Listing tests:
+  [chromium] › e2e/harness.spec.ts:3:1 › loads the game shell from production preview
+Total: 1 test in 1 file
+
+--- TYPECHECK (command exit 0) ---
+
+> cat-undersea-expedition@0.1.0 typecheck
+> tsc --noEmit
+
+
+--- CLEANUP RECEIPT ---
+cleanup_check_command= lsof -nP -iTCP:4173 -sTCP:LISTEN
+exit_status=1
+meaning=exit 1 with empty output means no listener remained on preview port 4173
+
+--- COMMAND LEDGER AND ADVERSARIAL PROBES ---
+package_manager=npm, confirmed by apps/web/package-lock.json lockfileVersion 3 before editing.
+install_command=cd /Users/hanseunghun/cod25new/01. idle-heal/apps/web && npm install --save-dev vitest happy-dom
+install_exit_status=0
+install_duration_observed=about 5s, no timeout.
+red_command=cd /Users/hanseunghun/cod25new/01. idle-heal/apps/web && npm run test -- --run src/game/systems src/lib --reporter=verbose > ../../.omo/evidence/task-1-red-catsnsoup-inspired-progression.txt 2>&1
+red_exit_status=1, intentional wrong EconomySystem shell reward expectation; behavioral test runner executed.
+focused_command=cd /Users/hanseunghun/cod25new/01. idle-heal/apps/web && npm run test -- --run src/game/systems src/lib --reporter=verbose | tee ../../.omo/evidence/task-1-catsnsoup-inspired-progression.txt
+focused_exit_status=0
+full_command=cd /Users/hanseunghun/cod25new/01. idle-heal/apps/web && npm run test -- --run --reporter=verbose
+full_exit_status=0
+browser_list_command=cd /Users/hanseunghun/cod25new/01. idle-heal/apps/web && npm run qa:browser -- --list
+browser_list_exit_status=0, listed e2e/harness.spec.ts.
+typecheck_command=cd /Users/hanseunghun/cod25new/01. idle-heal/apps/web && npm run typecheck
+typecheck_exit_status=0
+cleanup_command=cd /Users/hanseunghun/cod25new/01. idle-heal && lsof -nP -iTCP:4173 -sTCP:LISTEN
+cleanup_exit_status=1, empty lsof output means no preview listener remained.
+malformed_input=localSave tests cover corrupt JSON and schema-invalid saves; both return null and remove the save key without throwing.
+stale_state=package-lock.json inspected before editing; npm workflow used.
+dirty_worktree=initial unrelated untracked .omo/boulder.json and .omo/start-work/ preserved; no unrelated files reverted.
+hung_or_long_commands=all install/test/typecheck/list commands completed within 30s command windows except no long-running server was launched.
+flaky_tests=focused test suite passed twice after final correction.
+misleading_success_output=raw command outputs and exit statuses are recorded above and in companion evidence files.
+other_ultraqa_not_applicable=network-service, auth, payments, destructive-data, and cross-browser runtime flows are outside Todo 1 harness setup; browser runtime execution is reserved for later todos.

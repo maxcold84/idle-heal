@@ -1,0 +1,28 @@
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > calculates expedition rewards when equipment and a discovery bonus apply 5ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > keeps a no-discovery reward nullable when no creature is found 2ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > calculates passive shells from level, collection count, and rarity bonuses 3ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > spends shells and increases the aquarium level when the upgrade is affordable 1ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > rejects an upgrade without mutating state when shells are insufficient 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > rolls an undiscovered creature when the chance roll succeeds 2ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > returns null when every possible creature is already discovered 1ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > caps discovery chance at the current maximum 0ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > calculates offline shells from aquarium income and elapsed seconds 2ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > caps elapsed offline time at two hours 0ms
+ ✓ src/lib/localSave.test.ts > localSave > round-trips the current persisted game state 14ms
+ ✓ src/lib/localSave.test.ts > localSave > normalizes duplicate and unknown keys without rejecting the save 2ms
+ ✓ src/lib/localSave.test.ts > localSave > removes corrupt JSON from storage without throwing 0ms
+ ✓ src/lib/localSave.test.ts > localSave > removes schema-invalid saves from storage without throwing 1ms
+ ✓ src/lib/localSave.test.ts > localSave > preserves save metadata defaults when optional timestamps are absent 1ms
+
+ Test Files  5 passed (5)
+      Tests  15 passed (15)
+   Start at  21:40:35
+   Duration  904ms (transform 450ms, setup 0ms, collect 1.47s, tests 41ms, environment 2ms, prepare 821ms)
+
