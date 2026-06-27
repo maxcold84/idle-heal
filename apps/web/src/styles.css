@@ -262,7 +262,7 @@ canvas {
   top: 96px;
   left: var(--space-4);
   width: min(420px, calc(100vw - var(--space-8)));
-  max-height: calc(100dvh - 196px);
+  max-height: min(68dvh, calc(100dvh - 196px));
   overflow: auto;
   border-radius: 24px;
   padding: var(--space-5);
@@ -525,10 +525,9 @@ canvas {
   .panel {
     top: var(--mobile-overlay-top);
     right: var(--mobile-edge);
-    bottom: var(--mobile-menu-clearance);
     left: var(--mobile-edge);
     width: auto;
-    max-height: none;
+    max-height: min(64dvh, calc(100dvh - var(--mobile-overlay-top) - var(--mobile-menu-clearance)));
     border-radius: 22px;
     padding: var(--space-4);
   }
