@@ -1,0 +1,26 @@
+[
+  {
+    "name": "ko blocked depth message",
+    "value": "필요 깊이"
+  },
+  {
+    "name": "en started message",
+    "value": "Naro started an expedition."
+  },
+  {
+    "name": "en completion discovery message",
+    "value": "A new creature joined the aquarium."
+  },
+  {
+    "name": "en discovery modal",
+    "value": "Tiny Stripe Fish"
+  },
+  {
+    "name": "ko offline reward modal",
+    "value": "수족관 오프라인 보상"
+  },
+  {
+    "name": "en aquarium upgraded message",
+    "value": "Aquarium upgraded."
+  }
+]

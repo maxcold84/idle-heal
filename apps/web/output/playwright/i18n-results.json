@@ -1,0 +1,74 @@
+[
+  {
+    "name": "fresh default select",
+    "value": "ko"
+  },
+  {
+    "name": "fresh html lang",
+    "value": "ko"
+  },
+  {
+    "name": "fresh title",
+    "value": "고양이 해저탐험단"
+  },
+  {
+    "name": "fresh hud",
+    "value": "조개\n80\n연구\n0\n수족관\nLv. 1\n원정\n대기 중"
+  },
+  {
+    "name": "fresh panel",
+    "value": "원정\n\n고양이, 해역, 장비를 골라 원정을 시작하세요.\n\n고양이\n\n고양이마다 원정 특기가 하나씩 있어요.\n\n나로, 초보 잠수 고양이\n초보 잠수부 - 깊이 보너스\n모모, 해양 생물학 고양이\n해양 생물학자 - 발견 보너스\n비비, 수중 사진가 고양이\n수중 사진가 - 연구 보너스\n해역\n\n더 깊은 해역은 더 좋은 보상을 줘요.\n\n얕은 산호초\n깊이 8 / 산소 6 / 12초\n해초 숲\n깊이 16 / 산소 14 / 18초\n오래된 난파선\n깊이 24 / 산소 22 / 25초\n장비\n\n이번 원정에 가져갈 장비를 고르세요.\n\n초보 잠수복\n고양이가 조금 더 깊이 탐험하게 해 주는 부드러운 기본 잠수복.\n작은 산소통\n안전한 원정 시간을 줄여 주는 가벼운 산소통.\n수중 카메라\n새 바다 친구를 기록하는 명랑한 카메라.\n원정 시작"
+  },
+  {
+    "name": "fresh canvas aria",
+    "value": "고양이 해저탐험단 게임 캔버스"
+  },
+  {
+    "name": "switched select",
+    "value": "en"
+  },
+  {
+    "name": "switched title",
+    "value": "Cat Undersea Expedition"
+  },
+  {
+    "name": "switched hud",
+    "value": "SHELLS\n80\nRESEARCH\n0\nAQUARIUM\nLv. 1\nEXPEDITION\nIdle"
+  },
+  {
+    "name": "switched panel",
+    "value": "Expedition\n\nPick a cat, biome, and equipment to begin.\n\nCats\n\nEach cat has one expedition specialty.\n\nNaro, Rookie Diver Cat\nRookie Diver - depth bonus\nMomo, Marine Biologist Cat\nMarine Biologist - discovery bonus\nBibi, Underwater Photographer Cat\nUnderwater Photographer - research bonus\nBiomes\n\nDeeper biomes give better rewards.\n\nShallow Coral Reef\nDepth 8 / Oxygen 6 / 12s\nSeagrass Forest\nDepth 16 / Oxygen 14 / 18s\nOld Shipwreck\nDepth 24 / Oxygen 22 / 25s\nEquipment\n\nSelect gear for this expedition.\n\nBeginner Diving Suit\nA soft starter suit that lets cats explore a little deeper.\nSmall Oxygen Tank\nA compact tank that shortens safe expedition time.\nUnderwater Camera\nA cheerful camera for documenting new marine friends.\nStart Expedition"
+  },
+  {
+    "name": "switched canvas aria",
+    "value": "Cat Undersea Expedition game canvas"
+  },
+  {
+    "name": "reload preserved select",
+    "value": "en"
+  },
+  {
+    "name": "reload preserved lang",
+    "value": "en"
+  },
+  {
+    "name": "legacy defaulted select",
+    "value": "ko"
+  },
+  {
+    "name": "legacy save kept shells",
+    "value": "조개\n123\n연구\n7\n수족관\nLv. 2\n원정\n대기 중"
+  },
+  {
+    "name": "mobile-en overlap check",
+    "value": "none"
+  },
+  {
+    "name": "tablet-en overlap check",
+    "value": "none"
+  },
+  {
+    "name": "desktop-ko overlap check",
+    "value": "none"
+  }
+]
