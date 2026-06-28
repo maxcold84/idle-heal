@@ -1,0 +1,89 @@
+Todo 9 remediation evidence: local cozy event cards
+
+Artifact path: .omo/evidence/task-9-remediation-catsnsoup-inspired-progression.txt
+Worktree: /Users/hanseunghun/cod25new/01. idle-heal
+Scope: remediate the two real blockers from .omo/evidence/todo-9-code-review-catsnsoup-inspired-progression.md.
+Plan checkbox: not changed.
+
+Changed files
+- apps/web/src/game/systems/ExpeditionLocalEvents.ts: deleted stale untracked duplicate implementation.
+- apps/web/src/game/systems/LocalEventSystem.test.ts: added filesystem regression that fails if ExpeditionLocalEvents.ts returns.
+- apps/web/src/game/ui/AquariumPanel.ts: renders local-event reward text separately from claim button state.
+- apps/web/src/game/ui/AquariumPanel.test.ts: asserts reward text for incomplete, claimable, and claimed local-event cards.
+- apps/web/src/game/i18nCatalog.ts: added localized aquarium reward label.
+- apps/web/src/game/i18nTypes.ts: typed aquarium reward label.
+
+RED capture before production fix
+- Scenario: duplicate local-event implementation exists and incomplete/claimed event rewards are missing.
+- Invocation from apps/web: npm run test -- --run src/game/systems/LocalEventSystem.test.ts src/game/ui/AquariumPanel.test.ts --reporter=verbose
+- Status: exit 1.
+- Binary observable: LocalEventSystem test "keeps LocalEventSystem as the only local-event system source" failed with expected true to be false because ExpeditionLocalEvents.ts existed.
+- Binary observable: AquariumPanel test "renders local event progress reward claim and claimed states" failed because document text did not contain "Reward: shells 30 / research 2".
+- Captured artifact: this file.
+
+Implementation observables
+- Duplicate removed: test ! -e apps/web/src/game/systems/ExpeditionLocalEvents.ts, exit 0.
+- Production references removed: rg -n "ExpeditionLocalEvents" apps/web/src/game -g '!**/*.test.ts', exit 1/no matches.
+- Authoritative action path remains narrow:
+  - CollectionMilestoneSystem.ts records "claimMilestone" through recordLocalEventAction.
+  - AquariumSystem.ts records "placeDecoration" through recordLocalEventAction.
+  - CatProgressSystem.ts records "trainCat" through recordLocalEventAction.
+  - ExpeditionSystem.ts records "completeCoralExpedition" only for shallow-coral-reef through recordLocalEventAction.
+  - LocalEventSystem.ts exports recordLocalEventAction and delegates to applyLocalEventProgress.
+- Regression assertion: apps/web/src/game/systems/LocalEventSystem.test.ts:110-118 checks ExpeditionLocalEvents.ts does not exist.
+- Reward rendering: apps/web/src/game/ui/AquariumPanel.ts:207-216 builds rewardText and appends "<reward label>: shells N / research N" before the state button.
+- Reward assertions: apps/web/src/game/ui/AquariumPanel.test.ts:84-95 asserts:
+  - incomplete card: "First Coral Patrol", "1 / 2 Progressing", "Reward: shells 30 / research 2"
+  - claimable card: "Curious Diver Training", "1 / 1 Ready", "Claim / shells 20 / research 3"
+  - claimed card: "Cozy Tank Corner", "Reward: shells 25 / research 2", "Claimed"
+
+GREEN verification from apps/web
+- npm run test -- --run src/game/systems/LocalEventSystem.test.ts src/game/ui/AquariumPanel.test.ts --reporter=verbose
+  - Status: exit 0.
+  - Observable: 2 test files passed, 9 tests passed.
+- npm run test -- --run src/game/systems/LocalEventSystem.test.ts src/game/ui/ExpeditionPanel.test.ts src/game/ui/AquariumPanel.test.ts --reporter=verbose
+  - Status: exit 0.
+  - Observable: 3 test files passed, 10 tests passed.
+- npm run test -- --run src/game/systems/CatProgressSystem.test.ts src/game/systems/ExpeditionSystem.test.ts src/game/systems/CollectionMilestoneSystem.test.ts src/game/systems/DecorationSystem.test.ts --reporter=verbose
+  - Status: exit 0.
+  - Observable: 4 test files passed, 26 tests passed.
+- npm run test -- --run src/lib/localSave.test.ts src/lib/saveMerge.test.ts --reporter=verbose
+  - Status: exit 0.
+  - Observable: 2 test files passed, 12 tests passed, including unknown/duplicate and negative local-event progress parse coverage.
+- npm run test -- --run --reporter=verbose
+  - Status: exit 0.
+  - Observable: 18 test files passed, 86 tests passed.
+- npm run typecheck
+  - Status: exit 0.
+  - Observable: tsc --noEmit completed.
+
+Cleanup and guardrail verification from repo root
+- Pure LOC scan command:
+  - for file in apps/web/src/game/systems/LocalEventSystem.test.ts apps/web/src/game/ui/AquariumPanel.ts apps/web/src/game/ui/AquariumPanel.test.ts apps/web/src/game/i18nTypes.ts; do count=$(awk '!/^[[:space:]]*$/ && !/^[[:space:]]*(\/\/|#|--)/' "$file" | wc -l | tr -d ' '); printf '%s %s\n' "$count" "$file"; test "$count" -le 250 || exit 1; done
+  - Status: exit 0.
+  - Observable: 84 LocalEventSystem.test.ts, 246 AquariumPanel.ts, 80 AquariumPanel.test.ts, 205 i18nTypes.ts.
+- Strict TS escape scan command:
+  - rg -n "as any|as unknown|: any|@ts-ignore|@ts-expect-error|[^=!<>]\![.;,\])]" apps/web/src/game/systems/LocalEventSystem.test.ts apps/web/src/game/ui/AquariumPanel.ts apps/web/src/game/ui/AquariumPanel.test.ts apps/web/src/game/i18nCatalog.ts apps/web/src/game/i18nTypes.ts
+  - Status: exit 1/no matches.
+- Guardrail grep command:
+  - rg -n -i "\b(date|server|network|ad|payment|daily|season|repeatable|random|gacha)\b" apps/web/src/game/systems/LocalEventSystem.test.ts apps/web/src/game/ui/AquariumPanel.ts apps/web/src/game/ui/AquariumPanel.test.ts apps/web/src/game/i18nCatalog.ts apps/web/src/game/i18nTypes.ts apps/web/src/game/data/localEvents.ts apps/web/src/game/systems/LocalEventSystem.ts apps/web/src/game/systems/ExpeditionSystem.ts apps/web/src/game/systems/AquariumSystem.ts apps/web/src/game/systems/CatProgressSystem.ts apps/web/src/game/systems/CollectionMilestoneSystem.ts
+  - Status: exit 0 with benign test-only hits.
+  - Observable: only LocalEventSystem.test.ts lines 92 and 94 mention "date" and "network" as forbidden fields in the non-expiring/no-network assertion.
+- Duplicate existence command: test ! -e apps/web/src/game/systems/ExpeditionLocalEvents.ts
+  - Status: exit 0.
+- Duplicate production reference command: rg -n "ExpeditionLocalEvents" apps/web/src/game -g '!**/*.test.ts'
+  - Status: exit 1/no matches.
+- node_modules status command: git status --short --untracked-files=all apps/web/node_modules
+  - Status: exit 0.
+  - Observable: empty output.
+
+Cleanup receipt
+- No dev server or preview server started.
+- No package install command run.
+- No temp scripts created.
+- node_modules unchanged by status check.
+- Existing unrelated dirty worktree entries were preserved. The final full status still contains many pre-existing modified/untracked files outside this remediation scope.
+
+Risks and notes
+- No browser visual QA was run because the task cleanup explicitly disallowed dev/preview servers. UI behavior was verified through the existing happy-dom AquariumPanel tests.
+- The final plan checkbox for Todo 9 remains unchecked by instruction; independent final gate should flip it after confirmation.

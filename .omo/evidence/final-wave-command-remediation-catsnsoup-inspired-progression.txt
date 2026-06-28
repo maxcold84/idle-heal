@@ -1,0 +1,46 @@
+DoneClaim: final-wave command remediation for .omo/plans/catsnsoup-inspired-progression.md
+Timestamp: 2026-06-28 12:16 Asia/Seoul
+
+Changed files:
+- .omo/plans/catsnsoup-inspired-progression.md
+- .omo/evidence/f1-plan-compliance-catsnsoup-inspired-progression.txt
+- .omo/evidence/f2-code-quality-catsnsoup-inspired-progression.txt
+- .omo/evidence/f3-build-catsnsoup-inspired-progression.txt
+- .omo/evidence/f3-browser-catsnsoup-inspired-progression.txt
+- .omo/evidence/final-wave-command-remediation-catsnsoup-inspired-progression.txt
+
+Plan command fixes:
+- F1 no longer uses tee. The Python command writes PASS/FAIL directly to .omo/evidence/f1-plan-compliance-catsnsoup-inspired-progression.txt, prints the same text, and exits 1 when violations exist.
+- F1 now extracts the ## Todos section and matches top-level todo headers with regex ^- \[[ x]\] (\d+)\. . It requires exactly todo ids 1..12 and the existing References, Acceptance criteria, QA scenarios, and Commit markers.
+- F2 quotes the workspace paths containing a space, starts with set -e and set -o pipefail, and tees stderr/stdout for both the typecheck and Python audit.
+- F3 quotes the workspace paths containing a space, starts with set -e and set -o pipefail, tees stderr/stdout for build/browser pipelines, and quotes both screenshot test -s paths.
+- F4 was not changed.
+
+Exact command statuses and artifacts:
+- F1 exact updated command, from repo root: exit 0.
+  Binary observable: stdout printed PASS plan compliance.
+  Captured artifact: .omo/evidence/f1-plan-compliance-catsnsoup-inspired-progression.txt contains PASS plan compliance.
+- F2 exact updated command, from repo root: exit 0.
+  Binary observable: npm run typecheck completed with tsc --noEmit, then the Python scan printed PASS code quality scan.
+  Captured artifact: .omo/evidence/f2-code-quality-catsnsoup-inspired-progression.txt contains typecheck output and PASS code quality scan.
+- F3 exact updated command, from repo root under sandbox: exit 1.
+  Binary observable: npm run build passed and wrote .omo/evidence/f3-build-catsnsoup-inspired-progression.txt; npm run qa:browser -- --project=chromium failed while starting the Playwright webServer with Error: listen EPERM: operation not permitted 127.0.0.1:4173.
+  Captured artifacts: .omo/evidence/f3-build-catsnsoup-inspired-progression.txt contains build output ending with built in 2.28s. .omo/evidence/f3-browser-catsnsoup-inspired-progression.txt contains the listen EPERM failure and Process from config.webServer was not able to start.
+  The hardened set -e/pipefail behavior made this a real nonzero F3 failure; the later screenshot test -s commands were not reached by the exact F3 block after browser startup failed.
+- Separate screenshot existence receipt after the failed exact F3 block: test -s on .omo/evidence/task-12-catsnsoup-desktop.png and .omo/evidence/task-12-catsnsoup-mobile.png exited 0.
+- Required escalated F3 rerun after sandbox/port failure: attempted once with require_escalated for local preview permission. The approval reviewer rejected it because the command could write apps/web/dist and use a local listener outside the sandbox. No workaround or indirect rerun was attempted after that rejection.
+
+Cleanup receipts:
+- lsof -nP -iTCP:4173 -sTCP:LISTEN exited 1 with no output, meaning no listener remained on 127.0.0.1:4173. No cleanup command was needed.
+- git status --short --untracked-files=all apps/web/node_modules exited 0 with empty output.
+
+Adversarial classes:
+- stale_state: Commands ran after the plan edit. mtimes observed: plan 12:15:49, F1 artifact 12:16:10, F2 artifact 12:16:12, F3 build artifact 12:16:21, F3 browser artifact 12:16:22 Asia/Seoul.
+- dirty_worktree: The worktree was already dirty before this task, including product source, docs, dist, and other .omo files. Manual edits were limited to the allowed plan/evidence files. I did not revert or intentionally edit unrelated dirty work. The required exact F3 build command writes to dist; pre-existing dist dirtiness was not reverted or cleaned.
+- misleading_success_output: F1 no longer has tee-masked Python failures. F2 and F3 now use set -e plus set -o pipefail and capture stderr with tee. The final sandbox F3 command correctly exited 1 on browser startup EPERM instead of being masked by later test -s commands.
+- flaky_tests: Browser QA did not reach app assertions because the sandbox blocked the local preview listener with listen EPERM on 127.0.0.1:4173. A required local-preview rerun was attempted with escalation and rejected by the approval reviewer, so no real app failure was hidden.
+- hung_or_long_commands: No preview server/listener remained after F3; lsof showed no TCP listener on port 4173.
+
+Risks:
+- F3 browser QA remains unproven in this sandbox because the local preview server cannot bind to 127.0.0.1:4173 and the escalated rerun was rejected.
+- The exact F3 build portion passed, but the exact F3 command as a whole did not exit 0 because browser QA could not start.

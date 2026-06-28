@@ -1,0 +1,128 @@
+Task: Todo 7 invalid-slot save-boundary remediation for .omo/plans/catsnsoup-inspired-progression.md
+Worktree: /Users/hanseunghun/cod25new/01. idle-heal
+Date: 2026-06-28 Asia/Seoul
+
+Changed files:
+- apps/web/src/game/data/decorations.ts
+  - normalizeDecorationPlacements now drops placements whose decoration definition does not allow the parsed slot before dedupe/return.
+- apps/web/src/lib/localSave.test.ts
+  - parse-boundary regression now covers malformed slot strings, unowned placement, unknown decoration ownership, and owned decoration in a disallowed valid slot.
+- apps/web/src/lib/saveMerge.test.ts
+  - merge-boundary regression proves merged ownership cannot preserve disallowed slots.
+  - incidental invalid fixture in the broad merge test was removed; valid shell-arch/pearl-bubble placements remain.
+- apps/web/src/game/systems/AquariumSystem.test.ts
+  - passive-income regression proves parse-dropped disallowed-slot placements do not count.
+  - existing placed-decoration fixture now uses an allowed kelp-lantern back slot.
+- apps/web/src/game/entities/AquariumTank.test.ts
+  - rendering regression proves parse-dropped disallowed-slot placements do not render.
+
+Source observables:
+- apps/web/src/game/data/decorations.ts:112-119 checks known slot/key, loads the decoration definition, and returns early when allowedSlots does not include the slot.
+- apps/web/src/lib/localSave.ts:153-157 already routes persisted placedDecorations through normalizeOwnedDecorationPlacements; the shared normalizer now enforces ownership and allowed slot.
+- apps/web/src/lib/saveMerge.ts:61-65 and 217-223 already route merged placedDecorations through normalizeOwnedDecorationPlacements with merged ownership; the shared normalizer now enforces ownership and allowed slot.
+
+RED evidence:
+- Scenario: parse invalid slot, merge invalid slot, passive income consumer, rendering consumer.
+- Invocation: npm run test -- --run src/lib/localSave.test.ts src/lib/saveMerge.test.ts src/game/systems/AquariumSystem.test.ts src/game/entities/AquariumTank.test.ts --reporter=verbose
+- Working directory: apps/web
+- Status: 1 before production change.
+- Binary observable:
+  - src/lib/localSave.test.ts > drops disallowed-slot placed decorations at the save parse boundary failed because received frontLeft kelp-lantern and backLeft pearl-bubble.
+  - src/lib/saveMerge.test.ts > drops disallowed-slot placed decorations at the save merge boundary failed because received frontLeft kelp-lantern.
+  - src/game/systems/AquariumSystem.test.ts > does not count disallowed-slot placements dropped by save parsing failed because received backLeft pearl-bubble.
+  - src/game/entities/AquariumTank.test.ts > does not render disallowed-slot decorations dropped by save parsing failed because received backLeft pearl-bubble.
+- Captured artifact path: .omo/evidence/task-7-invalid-slot-remediation-catsnsoup-inspired-progression.txt
+- Note: after the RED run, the parse invalid-slot assertion was folded into the existing localSave parse-boundary test to keep localSave.test.ts below the programming-skill LOC threshold.
+
+GREEN focused evidence:
+- Scenario: required focused files covering parse boundary, merge boundary, passive income, and rendering.
+- Invocation: npm run test -- --run src/lib/localSave.test.ts src/lib/saveMerge.test.ts src/game/systems/AquariumSystem.test.ts src/game/entities/AquariumTank.test.ts --reporter=verbose
+- Working directory: apps/web
+- Status: 0
+- Binary observable: Test Files 4 passed (4); Tests 22 passed (22).
+- Named regressions observed passing:
+  - localSave > drops unowned and disallowed-slot placed decorations at the save parse boundary
+  - saveMerge > drops disallowed-slot placed decorations at the save merge boundary
+  - AquariumSystem > does not count disallowed-slot placements dropped by save parsing
+  - AquariumTank > does not render disallowed-slot decorations dropped by save parsing
+- Captured artifact path: .omo/evidence/task-7-invalid-slot-remediation-catsnsoup-inspired-progression.txt
+
+GREEN full-suite evidence:
+- Scenario: full web test suite after final fixture cleanup.
+- Invocation: npm run test -- --run --reporter=verbose
+- Working directory: apps/web
+- Status: 0
+- Binary observable: Test Files 14 passed (14); Tests 66 passed (66).
+- Todo 7 preservation observable:
+  - DecorationSystem > purchases a decoration once when shells are sufficient passed.
+  - DecorationSystem > places owned decorations and applies passive income only while placed passed.
+  - DecorationSystem > replaces an occupied slot without refunding the removed decoration passed.
+  - DecorationSystem > preserves decoration ownership and placement through save parsing passed.
+- Captured artifact path: .omo/evidence/task-7-invalid-slot-remediation-catsnsoup-inspired-progression.txt
+
+Typecheck evidence:
+- Scenario: TypeScript compile check for final patch.
+- Invocation: npm run typecheck
+- Working directory: apps/web
+- Status: 0
+- Binary observable: tsc --noEmit completed with no diagnostics.
+- Captured artifact path: .omo/evidence/task-7-invalid-slot-remediation-catsnsoup-inspired-progression.txt
+
+Programming-skill audit evidence:
+- Scenario: no-excuse TypeScript rule scan on touched files.
+- Invocation: NODE_PATH='/Users/hanseunghun/cod25new/01. idle-heal/apps/web/node_modules' bun run '/Users/hanseunghun/.codex/plugins/cache/sisyphuslabs/omo/4.13.0/skills/programming/scripts/typescript/check-no-excuse-rules.ts' apps/web/src/game/data/decorations.ts apps/web/src/lib/localSave.test.ts apps/web/src/lib/saveMerge.test.ts apps/web/src/game/systems/AquariumSystem.test.ts apps/web/src/game/entities/AquariumTank.test.ts
+- Working directory: /Users/hanseunghun/cod25new/01. idle-heal
+- Status: 0
+- Binary observable: No violations in 5 file(s).
+- Captured artifact path: .omo/evidence/task-7-invalid-slot-remediation-catsnsoup-inspired-progression.txt
+
+Pure LOC audit:
+- Invocation: for each touched file, awk '!/^[[:space:]]*$/ && !/^[[:space:]]*(\/\/|#|--)/' "$file" | wc -l
+- Status: 0
+- Binary observable:
+  - apps/web/src/game/data/decorations.ts: 129
+  - apps/web/src/lib/localSave.test.ts: 248
+  - apps/web/src/lib/saveMerge.test.ts: 150
+  - apps/web/src/game/systems/AquariumSystem.test.ts: 96
+  - apps/web/src/game/entities/AquariumTank.test.ts: 82
+- Captured artifact path: .omo/evidence/task-7-invalid-slot-remediation-catsnsoup-inspired-progression.txt
+
+Dependency/cache cleanliness:
+- Scenario: prove apps/web/node_modules was not dirtied.
+- Invocation: git status --short --untracked-files=all apps/web/node_modules
+- Working directory: /Users/hanseunghun/cod25new/01. idle-heal
+- Status: 0
+- Binary observable: empty output.
+- Captured artifact path: .omo/evidence/task-7-invalid-slot-remediation-catsnsoup-inspired-progression.txt
+
+Scoped worktree receipt:
+- Invocation: git status --short --untracked-files=all apps/web/src/game/data/decorations.ts apps/web/src/lib/localSave.test.ts apps/web/src/lib/saveMerge.test.ts apps/web/src/game/systems/AquariumSystem.test.ts apps/web/src/game/entities/AquariumTank.test.ts .omo/evidence/task-7-invalid-slot-remediation-catsnsoup-inspired-progression.txt
+- Status: 0 before this evidence file was added.
+- Binary observable before evidence write:
+  - M apps/web/src/game/systems/AquariumSystem.test.ts
+  - M apps/web/src/lib/localSave.test.ts
+  - ?? apps/web/src/game/data/decorations.ts
+  - ?? apps/web/src/game/entities/AquariumTank.test.ts
+  - ?? apps/web/src/lib/saveMerge.test.ts
+- Expected after evidence write: .omo/evidence/task-7-invalid-slot-remediation-catsnsoup-inspired-progression.txt is untracked or modified depending on prior presence.
+- Captured artifact path: .omo/evidence/task-7-invalid-slot-remediation-catsnsoup-inspired-progression.txt
+
+Cleanup receipt:
+- No dev server was started.
+- No temp scripts were created.
+- Process-list cleanup check invocation: pgrep -fl 'vite|vitest|tsc --noEmit'
+- Process-list cleanup check status: 3
+- Binary observable: sysmon request failed with error: sysmond service not found; pgrep: Cannot get process list.
+- Cleanup limitation: process listing is unavailable in this sandbox, but all npm test/typecheck invocations exited and no long-running exec sessions remain.
+- Captured artifact path: .omo/evidence/task-7-invalid-slot-remediation-catsnsoup-inspired-progression.txt
+
+Adversarial classes:
+- malformed_input: invalid slot strings and known owned decorations in disallowed valid slots are rejected by the shared normalizer at parse/merge boundaries.
+- stale_state: merged older/newer saves route through normalizeOwnedDecorationPlacements with merged ownership and allowed-slot checks, so stale disallowed placements cannot enter the merged state.
+- dirty_worktree: pre-existing unrelated modified/untracked files were not reverted. Touched files are listed above.
+- flaky_tests: focused suite reran green after final fixture cleanup; full suite reran green after final fixture cleanup.
+- misleading_success_output: source lines and named regressions were inspected directly; evidence records status and observable counts, not just success text.
+
+Risks:
+- apps/web/src/game/data/decorations.ts, apps/web/src/game/entities/AquariumTank.test.ts, and apps/web/src/lib/saveMerge.test.ts are untracked in git status because this shared worktree already contained Todo 7 untracked files. I edited them in place and did not stage or revert unrelated work.
+- localSave.test.ts remains close to the 250 pure-LOC warning threshold at 248; no threshold breach remains after the regression was folded into the existing parse-boundary test.

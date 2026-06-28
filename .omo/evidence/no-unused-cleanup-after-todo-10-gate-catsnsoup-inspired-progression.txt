@@ -1,0 +1,80 @@
+No-unused cleanup after Todo 10 gate
+Timestamp: 2026-06-28T03:44:00+09:00
+Worktree: /Users/hanseunghun/cod25new/01. idle-heal
+
+Scope:
+- apps/web/src/game/ui/AquariumPanel.ts
+- apps/web/src/game/data/progressionEconomy.ts
+- .omo/evidence/no-unused-cleanup-after-todo-10-gate-catsnsoup-inspired-progression.txt
+
+Change receipt:
+- Removed unused i18n import getLocalEventText from apps/web/src/game/ui/AquariumPanel.ts.
+- Removed unused type import LocalEventDefinition from apps/web/src/game/data/progressionEconomy.ts.
+- Preserved concurrent Todo 11 edits in apps/web/src/game/ui/AquariumPanel.ts, including appendCollectionMilestoneSection usage.
+- No behavior logic changed; import cleanup only.
+
+Initial reproduction:
+Scenario: noUnused gate reported current worktree unused imports.
+Invocation: (cd apps/web && npx tsc --noEmit --noUnusedLocals --noUnusedParameters --pretty false)
+Status: exit 2
+Output:
+src/game/data/progressionEconomy.ts(4,55): error TS6133: 'LocalEventDefinition' is declared but its value is never read.
+src/game/ui/AquariumPanel.ts(21,3): error TS6133: 'getLocalEventText' is declared but its value is never read.
+
+Verification:
+Scenario: noUnused gate passes after import cleanup.
+Invocation: (cd apps/web && npx tsc --noEmit --noUnusedLocals --noUnusedParameters --pretty false)
+Status: exit 0
+Output: <empty>
+
+Scenario: project typecheck passes.
+Invocation: (cd apps/web && npm run typecheck)
+Status: exit 0
+Output:
+> cat-undersea-expedition@0.1.0 typecheck
+> tsc --noEmit
+
+Scenario: focused AquariumPanel and AudioSystem regression tests pass.
+Invocation: (cd apps/web && npm run test -- --run src/game/ui/AquariumPanel.test.ts src/game/systems/AudioSystem.test.ts --reporter=verbose)
+Status: exit 0
+Binary observable:
+Test Files  2 passed (2)
+Tests  9 passed (9)
+Captured passing cases include AquariumPanel local event progress, milestone rendering, milestone audio feedback, decoration placement feedback, and AudioSystem cue routing.
+
+Scenario: full vitest suite passes.
+Invocation: (cd apps/web && npm run test -- --run --reporter=verbose)
+Status: exit 0
+Binary observable:
+Test Files  19 passed (19)
+Tests  94 passed (94)
+
+Scenario: strict TS escape scan for touched files.
+Invocation: rg -n --pcre2 'as\s+(any|unknown)\b|:\s*any\b|\bany\b|@ts-(ignore|expect-error)|\benum\s+\w+|[A-Za-z0-9_$\])\}]\!' apps/web/src/game/ui/AquariumPanel.ts apps/web/src/game/data/progressionEconomy.ts
+Status: exit 1
+Output: <empty; rg exit 1 means no matches>
+
+Scenario: pure LOC scan for touched TypeScript files.
+Invocation: for file in apps/web/src/game/ui/AquariumPanel.ts apps/web/src/game/data/progressionEconomy.ts; do awk '!/^[[:space:]]*$/ && !/^[[:space:]]*(\/\/|#|--)/ { count++ } END { print FILENAME ":" count }' "$file"; done
+Status: exit 0
+Output:
+apps/web/src/game/ui/AquariumPanel.ts:192
+apps/web/src/game/data/progressionEconomy.ts:222
+
+Scenario: node_modules worktree receipt.
+Invocation: git status --short --untracked-files=all apps/web/node_modules
+Status: exit 0
+Output: <empty>
+
+Cleanup receipt:
+- No dev servers started.
+- No temp scripts created.
+- No package installs run.
+- No node_modules changes detected by scoped git status.
+
+Risks:
+- apps/web/src/game/ui/AquariumPanel.ts contains concurrent Todo 11 work relative to HEAD; this remediation preserved current file contents and only removed the remaining unused import.
+- apps/web/src/game/data/progressionEconomy.ts is untracked in the current worktree; this remediation only removed the unused type import from that current file.
+
+Captured artifact path:
+.omo/evidence/no-unused-cleanup-after-todo-10-gate-catsnsoup-inspired-progression.txt

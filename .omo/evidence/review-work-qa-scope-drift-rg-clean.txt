@@ -1,0 +1,12 @@
+SURFACE: local terminal in /Users/hanseunghun/cod25new/01. idle-heal
+INVOCATION: rg -n "iap|in-app|moneti[sz]|admob|adsense|rewarded|microtransaction|real.?money|http://|https://|cdn|unsplash|cats & soup|catsnsoup" apps/web/src apps/web/e2e docs apps/web/package.json
+START: 2026-06-28T12:36:21+0900
+
+docs/SERVER.md:25:- 브라우저 접근 주소: [http://127.0.0.1:5173](http://127.0.0.1:5173)
+docs/SERVER.md:48:- 빌드 출력은 `apps/web/dist`로 생성되며, 미리보기 기본 주소는 `http://127.0.0.1:4173`입니다.
+apps/web/e2e/progression-flow.spec.ts:5:const DESKTOP_SCREENSHOT = "../../.omo/evidence/task-12-catsnsoup-desktop.png"
+apps/web/e2e/progression-flow.spec.ts:6:const MOBILE_SCREENSHOT = "../../.omo/evidence/task-12-catsnsoup-mobile.png"
+apps/web/src/lib/pocketbase.ts:35:const pocketBaseUrl = import.meta.env["VITE_POCKETBASE_URL"] ?? "http://127.0.0.1:8090"
+
+EXIT_STATUS: 0
+END: 2026-06-28T12:36:21+0900

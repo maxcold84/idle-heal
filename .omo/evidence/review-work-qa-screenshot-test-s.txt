@@ -1,0 +1,10 @@
+SURFACE: local terminal in /Users/hanseunghun/cod25new/01. idle-heal
+INVOCATION: test -s screenshot artifacts
+START: 2026-06-28T12:35:27+0900
+
+PASS test -s .omo/evidence/task-12-catsnsoup-desktop.png (   88899 bytes)
+PASS test -s .omo/evidence/task-12-catsnsoup-mobile.png (   71907 bytes)
+PASS test -s .omo/evidence/task-12-legacy-migration.png (   82320 bytes)
+
+EXIT_STATUS: 0
+END: 2026-06-28T12:35:27+0900

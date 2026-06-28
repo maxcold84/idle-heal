@@ -1,0 +1,69 @@
+stop_hook_verification: Todo 3 docs contract
+timestamp: 2026-06-27 22:55:38 KST
+cwd: /Users/hanseunghun/cod25new/01. idle-heal
+
+--- changed file status ---
+ M docs/CODEX_TASKS.md
+ M docs/ECONOMY.md
+ M docs/GAME_DESIGN.md
+?? .omo/evidence/task-3-catsnsoup-inspired-progression-stop-hook-verification.txt
+?? .omo/evidence/task-3-catsnsoup-inspired-progression.txt
+
+--- command 1: positive contract grep ---
+command: rg -n "cat growth|equipment upgrade|aquarium decoration|collection milestone|local event" docs DESIGN.md
+docs/GAME_DESIGN.md:29:- `apps/web/src/game/data/decorations.ts`: aquarium decoration keys, costs, allowed slots, passive bonuses, unlock metadata, and vector render metadata.
+docs/GAME_DESIGN.md:30:- `apps/web/src/game/data/collectionMilestones.ts`: collection milestone thresholds, reward payloads, claim keys, and copy IDs.
+docs/GAME_DESIGN.md:31:- `apps/web/src/game/data/localEvents.ts`: local event keys, goal action kinds, target counts, reward payloads, and static one-shot claim rules.
+docs/GAME_DESIGN.md:32:- `apps/web/src/game/data/progressionEconomy.ts`: deterministic formulas for cat training costs, equipment upgrade costs, progression stat bonuses, decoration passive income, milestone rewards, and local event reward helpers.
+docs/GAME_DESIGN.md:45:- Four fixed aquarium decoration slots: back left, back right, front left, and front right.
+docs/GAME_DESIGN.md:46:- Creature collection milestones at fixed discovery-count thresholds.
+docs/ECONOMY.md:3:The economy stays deterministic and local-first. Shell coins remain the primary aquarium and equipment currency, while research points become the cat growth currency.
+docs/ECONOMY.md:8:- Research points: secondary currency earned from expeditions and creature discoveries, then spent on cat growth.
+docs/ECONOMY.md:40:With the progression layer, `catLevelMultiplier` must come from the effective cat bonus helper, and `equipmentMultiplier` must use equipment upgrade levels rather than raw starter equipment values alone.
+docs/ECONOMY.md:53:Camera equipment upgrade bonuses are added before this cap. Cat growth bonuses that affect discovery also feed the same capped calculation.
+docs/CODEX_TASKS.md:15:The next progression work should extend the current idle expedition game with undersea cat growth, equipment upgrades, aquarium decorations, collection milestones, and one-shot local mini-events. This is a local aquarium translation of cozy idle collection, not a copied facility list or remote event program.
+docs/CODEX_TASKS.md:19:- `apps/web/src/game/data/decorations.ts` owns aquarium decoration definitions, allowed slots, costs, passive modifiers, unlock metadata, and vector render metadata.
+docs/CODEX_TASKS.md:20:- `apps/web/src/game/data/collectionMilestones.ts` owns collection milestone definitions, discovery thresholds, claim keys, and fixed rewards.
+docs/CODEX_TASKS.md:21:- `apps/web/src/game/data/localEvents.ts` owns local event definitions, progress action kinds, targets, one-shot claim flags, and fixed rewards.
+docs/CODEX_TASKS.md:22:- `apps/web/src/game/data/progressionEconomy.ts` owns reusable progression economy functions for cat training, equipment upgrade costs, effective bonuses, decoration income, milestone rewards, and local event rewards.
+docs/CODEX_TASKS.md:41:2. Add safe save migration defaults for cat progress, equipment levels, owned and placed decorations, claimed milestones, and local event progress.
+docs/CODEX_TASKS.md:42:3. Add cat growth using research points and expedition affection.
+docs/CODEX_TASKS.md:43:4. Add equipment upgrade costs and effective equipment bonuses.
+docs/CODEX_TASKS.md:44:5. Add aquarium decoration purchase, placement, rendering, and placed-only passive income bonuses.
+docs/CODEX_TASKS.md:45:6. Add collection milestone rewards for discovered-creature thresholds.
+docs/CODEX_TASKS.md:46:7. Add local event cards driven only by local play actions.
+exit: 0
+
+--- command 2: anti-copy grep ---
+command: rg -n "(?i)\b(Little Trunk|soup facility|gem purchase)\b" docs DESIGN.md apps/web/src
+exit: 1
+
+--- command 3: monetization guardrail grep ---
+command: rg -n "(?i)\b(ad|ads|payment|payments|premium currency|season pass|paid pass|real money|cash shop|in-app purchase|external art assets?|gacha|watch ad)\b" docs DESIGN.md apps/web/src
+docs/ART_DIRECTION.md:24:- No external art assets.
+docs/GAME_DESIGN.md:59:The MVP intentionally avoids scary deep-sea horror, ads, payments, premium currency, login requirements, and external art assets.
+exit: 0
+
+--- command 4: evidence artifact nonempty ---
+command: test -s .omo/evidence/task-3-catsnsoup-inspired-progression.txt
+exit: 0
+
+--- command 5: stop-hook evidence artifact nonempty ---
+command: test -s .omo/evidence/task-3-catsnsoup-inspired-progression-stop-hook-verification.txt
+exit: 0
+
+--- command 6: diff whitespace check ---
+command: git diff --check -- docs/GAME_DESIGN.md docs/ECONOMY.md docs/CODEX_TASKS.md
+exit: 0
+
+--- interpretation ---
+positive_contract: PASS missing=[]
+anti_copy: PASS expected_no_matches_exit_1 actual_exit=1
+monetization_guardrail: PASS bad_lines=[]
+primary_evidence_nonempty: PASS actual_exit=0
+stop_hook_evidence_nonempty: PASS actual_exit=0
+diff_check: PASS actual_exit=0
+cleanup_receipt: PASS no server/process started for docs-only verification
+overall: PASS
+
+summary_exit: 0

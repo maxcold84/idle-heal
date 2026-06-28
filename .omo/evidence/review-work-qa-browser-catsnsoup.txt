@@ -1,0 +1,49 @@
+SURFACE: local terminal in /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+INVOCATION: npm run qa:browser -- --project=chromium
+START: 2026-06-28T12:34:13+0900
+
+
+> cat-undersea-expedition@0.1.0 qa:browser
+> playwright test --project=chromium
+
+
+[WebServer] (node:54213) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] error when starting preview server:
+[WebServer] Error: listen EPERM: operation not permitted 127.0.0.1:4173
+[WebServer]     at Server.setupListenHandle [as _listen2] (node:net:1915:21)
+[WebServer]     at listenInCluster (node:net:1994:12)
+[WebServer]     at node:net:2203:7
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+Error: Process from config.webServer was not able to start. Exit code: 1
+
+zsh:1: read-only variable: status
+
+--- ESCALATED RERUN AFTER SANDBOX LISTEN EPERM ---
+SURFACE: local terminal in /Users/hanseunghun/cod25new/01. idle-heal/apps/web with local preview socket permission
+INVOCATION: npm run qa:browser -- --project=chromium
+START: 2026-06-28T12:34:34+0900
+
+
+> cat-undersea-expedition@0.1.0 qa:browser
+> playwright test --project=chromium
+
+
+[WebServer] (node:58004) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+
+(node:58121) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/4] [chromium] › e2e/harness.spec.ts:3:1 › loads the game shell from production preview
+[2/4] [chromium] › e2e/progression-flow.spec.ts:20:1 › full progression flow persists after reload
+[3/4] [chromium] › e2e/progression-flow.spec.ts:82:1 › legacy save missing progression fields migrates in browser storage
+[4/4] [chromium] › e2e/progression-panels.spec.ts:36:1 › responsive progression panels keep dense controls readable
+  4 passed (39.6s)
+
+EXIT_STATUS: 0
+END: 2026-06-28T12:35:15+0900

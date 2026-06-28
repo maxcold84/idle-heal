@@ -1,0 +1,7 @@
+SURFACE: local terminal in /Users/hanseunghun/cod25new/01. idle-heal
+INVOCATION: git status --short --untracked-files=all apps/web/node_modules
+START: 2026-06-28T12:35:27+0900
+
+
+EXIT_STATUS: 0
+END: 2026-06-28T12:35:27+0900

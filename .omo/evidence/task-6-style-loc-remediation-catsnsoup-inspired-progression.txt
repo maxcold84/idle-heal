@@ -1,0 +1,87 @@
+Todo 6 style LOC remediation evidence
+Date: 2026-06-28
+Worktree: /Users/hanseunghun/cod25new/01. idle-heal
+
+Changed files
+- apps/web/src/main.ts
+  - Imported the scoped expedition preview stylesheet after the global stylesheet.
+- apps/web/src/game/ui/expedition-preview.css
+  - New narrow stylesheet containing the exact .expedition-preview* rules that had made apps/web/src/styles.css part of the Todo 6 touched set.
+
+Preserved files / dirty worktree handling
+- apps/web/src/styles.css: Todo 6 .expedition-preview* block removed from the oversized global stylesheet.
+- Binary observable: `git diff --quiet -- apps/web/src/styles.css` exited 0 and printed `STYLES_CSS_DIFF_STATUS: CLEAN`.
+- Existing unrelated dirty work outside this remediation was not reverted or edited.
+
+Functional preservation
+- Scenario: Expedition panel preview still renders values matching system calculations after style relocation.
+- Invocation: from apps/web, `npm run test -- --run src/game/ui/ExpeditionPanel.test.ts --reporter=verbose`
+- Status: 0
+- Binary observable: Vitest reported `Test Files 1 passed (1)` and `Tests 1 passed (1)`.
+- Captured artifact path: .omo/evidence/task-6-style-loc-remediation-catsnsoup-inspired-progression.txt
+
+Regression preservation
+- Scenario: Expedition system, economy system, and expedition UI focused regression set remains green.
+- Invocation: from apps/web, `npm run test -- --run src/game/systems/ExpeditionSystem.test.ts src/game/systems/EconomySystem.test.ts src/game/ui/ExpeditionPanel.test.ts --reporter=verbose`
+- Status: 0
+- Binary observable: Vitest reported `Test Files 3 passed (3)` and `Tests 12 passed (12)`.
+- Captured artifact path: .omo/evidence/task-6-style-loc-remediation-catsnsoup-inspired-progression.txt
+
+Full suite
+- Scenario: Full project test suite remains green.
+- Invocation: from apps/web, `npm run test -- --run --reporter=verbose`
+- Status: 0
+- Binary observable: Vitest reported `Test Files 15 passed (15)` and `Tests 70 passed (70)`.
+- Captured artifact path: .omo/evidence/task-6-style-loc-remediation-catsnsoup-inspired-progression.txt
+
+Typecheck
+- Scenario: TypeScript compile contract remains green after adding the CSS import.
+- Invocation: from apps/web, `npm run typecheck`
+- Status: 0
+- Binary observable: `tsc --noEmit` completed with no diagnostics.
+- Captured artifact path: .omo/evidence/task-6-style-loc-remediation-catsnsoup-inspired-progression.txt
+
+Touched-file LOC audit including CSS
+- Scenario: Remediation-touched .ts/.tsx/.css product files must all be <=250 pure LOC, and the audit must explicitly account for styles.css.
+- Invocation: from repo root, `python3 - <<'PY' ... PY`
+- Status: 0
+- Binary observable:
+  - `REMEDIATION_TOUCHED_TS_TSX_CSS:`
+  - `- apps/web/src/main.ts`
+  - `- apps/web/src/game/ui/expedition-preview.css`
+  - `STYLES_CSS_TRACKED_DIFF: False`
+  - `STYLES_CSS_REMEDIATION_TOUCHED: False`
+  - `PURE_LOC:`
+  - `apps/web/src/main.ts: 27`
+  - `apps/web/src/game/ui/expedition-preview.css: 30`
+  - `LOC_SCAN_STATUS: PASS`
+- Interpretation: apps/web/src/styles.css is no longer a remediation-touched product file; the only remediation-touched CSS file is under 250 pure LOC.
+- Captured artifact path: .omo/evidence/task-6-style-loc-remediation-catsnsoup-inspired-progression.txt
+
+Strict TS escape scan
+- Scenario: No TypeScript escape hatches in touched TS files.
+- Invocation: from repo root, `rg -n "\bas any\b|:\s*any\b|@ts-ignore|@ts-expect-error" apps/web/src/main.ts; rc=$?; if [ "$rc" -eq 1 ]; then echo "TS_ESCAPE_SCAN_STATUS: PASS (no matches)"; exit 0; fi; exit "$rc"`
+- Status: 0
+- Binary observable: `TS_ESCAPE_SCAN_STATUS: PASS (no matches)`.
+- Note: an earlier equivalent invocation used zsh's readonly variable name `status` and exited 1 before performing the scan; it was corrected and rerun as shown above.
+- Captured artifact path: .omo/evidence/task-6-style-loc-remediation-catsnsoup-inspired-progression.txt
+
+Cleanup receipt
+- Scenario: No node_modules changes from this remediation.
+- Invocation: from repo root, `git status --short --untracked-files=all apps/web/node_modules`
+- Status: 0
+- Binary observable: no output.
+- No dev server was started.
+- No temp scripts were created.
+- No package install command was run.
+- Captured artifact path: .omo/evidence/task-6-style-loc-remediation-catsnsoup-inspired-progression.txt
+
+Adversarial classes
+- stale_state: UI preview values remained covered by ExpeditionPanel.test.ts and the focused system/UI regression set.
+- dirty_worktree: Only apps/web/src/main.ts, apps/web/src/game/ui/expedition-preview.css, and this evidence file were changed by this remediation; unrelated existing dirty files were preserved.
+- flaky_tests: Focused UI, focused system/UI, full suite, and typecheck all exited 0 in this run.
+- misleading_success_output: LOC audit explicitly included CSS extensions and showed styles.css is not remediation-touched.
+- malformed_input: Not applicable; state parsing was not touched.
+
+Risks / limitations
+- Browser visual QA was not run because the task cleanup constraints said no dev server. The style rules were moved unchanged, and the import is loaded after apps/web/src/styles.css with no matching later selectors found for .expedition-preview*.

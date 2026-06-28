@@ -1,0 +1,60 @@
+docs/ECONOMY.md:3:The economy stays deterministic and local-first. Shell coins remain the primary aquarium and equipment currency, while research points become the cat growth currency.
+docs/ECONOMY.md:8:- Research points: secondary currency earned from expeditions and creature discoveries, then spent on cat growth.
+docs/ECONOMY.md:40:With the progression layer, `catLevelMultiplier` must come from the effective cat bonus helper, and `equipmentMultiplier` must use equipment upgrade levels rather than raw starter equipment values alone.
+docs/ECONOMY.md:53:Camera equipment upgrade bonuses are added before this cap. Cat growth bonuses that affect discovery also feed the same capped calculation.
+docs/GAME_DESIGN.md:29:- `apps/web/src/game/data/decorations.ts`: aquarium decoration keys, costs, allowed slots, passive bonuses, unlock metadata, and vector render metadata.
+docs/GAME_DESIGN.md:30:- `apps/web/src/game/data/collectionMilestones.ts`: collection milestone thresholds, reward payloads, claim keys, and copy IDs.
+docs/GAME_DESIGN.md:31:- `apps/web/src/game/data/localEvents.ts`: local event keys, goal action kinds, target counts, reward payloads, and static one-shot claim rules.
+docs/GAME_DESIGN.md:32:- `apps/web/src/game/data/progressionEconomy.ts`: deterministic formulas for cat training costs, equipment upgrade costs, progression stat bonuses, decoration passive income, milestone rewards, and local event reward helpers.
+docs/GAME_DESIGN.md:45:- Four fixed aquarium decoration slots: back left, back right, front left, and front right.
+docs/GAME_DESIGN.md:46:- Creature collection milestones at fixed discovery-count thresholds.
+docs/CODEX_TASKS.md:15:The next progression work should extend the current idle expedition game with undersea cat growth, equipment upgrades, aquarium decorations, collection milestones, and one-shot local mini-events. This is a local aquarium translation of cozy idle collection, not a copied facility list or remote event program.
+docs/CODEX_TASKS.md:19:- `apps/web/src/game/data/decorations.ts` owns aquarium decoration definitions, allowed slots, costs, passive modifiers, unlock metadata, and vector render metadata.
+docs/CODEX_TASKS.md:20:- `apps/web/src/game/data/collectionMilestones.ts` owns collection milestone definitions, discovery thresholds, claim keys, and fixed rewards.
+docs/CODEX_TASKS.md:21:- `apps/web/src/game/data/localEvents.ts` owns local event definitions, progress action kinds, targets, one-shot claim flags, and fixed rewards.
+docs/CODEX_TASKS.md:22:- `apps/web/src/game/data/progressionEconomy.ts` owns reusable progression economy functions for cat training, equipment upgrade costs, effective bonuses, decoration income, milestone rewards, and local event rewards.
+docs/CODEX_TASKS.md:41:2. Add safe save migration defaults for cat progress, equipment levels, owned and placed decorations, claimed milestones, and local event progress.
+docs/CODEX_TASKS.md:42:3. Add cat growth using research points and expedition affection.
+docs/CODEX_TASKS.md:43:4. Add equipment upgrade costs and effective equipment bonuses.
+docs/CODEX_TASKS.md:44:5. Add aquarium decoration purchase, placement, rendering, and placed-only passive income bonuses.
+docs/CODEX_TASKS.md:45:6. Add collection milestone rewards for discovered-creature thresholds.
+docs/CODEX_TASKS.md:46:7. Add local event cards driven only by local play actions.
+
+--- verification summary ---
+positive_contract_grep_exit: 0
+positive_contract_grep_interpretation: PASS - output above includes cat growth, equipment upgrade, aquarium decoration, collection milestone, and local event in docs.
+
+anti_copy_command: cd "/Users/hanseunghun/cod25new/01. idle-heal" && rg -n "(?i)\b(Little Trunk|soup facility|gem purchase)\b" docs DESIGN.md apps/web/src
+anti_copy_exit: 1
+anti_copy_output: <no matches>
+anti_copy_interpretation: PASS - no copied source-game term matches.
+
+monetization_command: cd "/Users/hanseunghun/cod25new/01. idle-heal" && rg -n "(?i)\b(ad|ads|payment|payments|premium currency|season pass|paid pass|real money|cash shop|in-app purchase|external art assets?|gacha|watch ad)\b" docs DESIGN.md apps/web/src
+monetization_exit: 0
+monetization_output:
+docs/ART_DIRECTION.md:24:- No external art assets.
+docs/GAME_DESIGN.md:59:The MVP intentionally avoids scary deep-sea horror, ads, payments, premium currency, login requirements, and external art assets.
+monetization_interpretation: PASS - every match is a negative guardrail line containing No or avoid/avoids.
+
+manual_qa_channel: PASS - CLI documentation contract proof captured in this file; no server or process was started.
+
+--- adversarial review ---
+untrusted_external_text: PASS - docs summarize the feature taxonomy in project-specific terms; exact copied-name scan for Cats & Soup, Little Trunk, soup facility, and gem purchase returned no matches.
+stale_state: PASS - docs name the Todo 2 static owner files exactly: decorations.ts, collectionMilestones.ts, localEvents.ts, progressionEconomy.ts.
+dirty_worktree: PASS - touched files are limited to docs/GAME_DESIGN.md, docs/ECONOMY.md, docs/CODEX_TASKS.md, and this evidence file; unrelated pre-existing changes were not reverted.
+misleading_success_output: PASS - evidence includes exact positive grep output, empty anti-copy output, monetization grep output, and explicit interpretations.
+other_ultraqa_classes: not applicable - docs-only contract change; no runtime, server, auth, network, data migration execution, browser UI, or concurrency behavior changed.
+
+--- cleanup receipt ---
+server_processes_started: none
+cleanup_required: none
+artifact_nonempty_check: PASS - test -s .omo/evidence/task-3-catsnsoup-inspired-progression.txt exited 0.
+extra_copied_name_scan: cd "/Users/hanseunghun/cod25new/01. idle-heal" && rg -n "Cats & Soup|Little Trunk|soup facility|gem purchase" docs DESIGN.md apps/web/src
+extra_copied_name_scan_exit: 1
+extra_copied_name_scan_output: <no matches>
+git_diff_check: PASS - git diff --check -- docs/GAME_DESIGN.md docs/ECONOMY.md docs/CODEX_TASKS.md exited 0.
+
+--- command note ---
+literal_positive_command_exit: 1
+literal_positive_command_issue: the user-provided cd path was unquoted and zsh split `01. idle-heal`; reran the same grep scenario with the path quoted.
+literal_positive_command_stderr: zsh:cd:1: no such file or directory: idle-heal idle-heal

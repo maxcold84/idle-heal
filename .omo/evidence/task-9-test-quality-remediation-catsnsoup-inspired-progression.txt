@@ -1,0 +1,161 @@
+Task: Todo 9 test-quality remediation - catsnsoup-inspired progression
+Date: 2026-06-28
+Worktree: /Users/hanseunghun/cod25new/01. idle-heal
+Evidence artifact: .omo/evidence/task-9-test-quality-remediation-catsnsoup-inspired-progression.txt
+
+Scope
+- Removed the deletion-only filesystem/path-existence coverage from apps/web/src/game/systems/LocalEventSystem.test.ts.
+- Replaced it with observable behavior coverage:
+  Scenario: recording the authoritative completeCoralExpedition local action.
+  Invocation under test: recordLocalEventAction(current, "completeCoralExpedition").
+  Binary observable: first-coral-patrol progresses to 1; curious-diver-training, cozy-tank-corner, and first-milestone-claim remain at 0.
+  Captured artifact path: this evidence file; source lines inspected at apps/web/src/game/systems/LocalEventSystem.test.ts:109-120.
+- No Todo 9 checkbox was marked.
+
+Changed files
+- apps/web/src/game/systems/LocalEventSystem.test.ts
+- .omo/evidence/task-9-test-quality-remediation-catsnsoup-inspired-progression.txt
+
+Behavior assertion replacing deletion-only test
+- apps/web/src/game/systems/LocalEventSystem.test.ts:109-120:
+  it("records coral expedition completion without training or unrelated progress", ...)
+  expect(next["first-coral-patrol"].progress).toBe(1)
+  expect(next["curious-diver-training"].progress).toBe(0)
+  expect(next["cozy-tank-corner"].progress).toBe(0)
+  expect(next["first-milestone-claim"].progress).toBe(0)
+
+Verify commands and statuses
+
+1. Focused LocalEventSystem behavior suite
+- Scenario: local event behavior including action-kind isolation, one-shot rewards, save parser boundary, and replacement stale-path behavior coverage.
+- Invocation:
+  cd apps/web && npm run test -- --run src/game/systems/LocalEventSystem.test.ts --reporter=verbose
+- Status: exit 0.
+- Binary observable:
+  Test Files 1 passed (1)
+  Tests 6 passed (6)
+  Includes: LocalEventSystem > records coral expedition completion without training or unrelated progress
+- Captured artifact path: .omo/evidence/task-9-test-quality-remediation-catsnsoup-inspired-progression.txt
+
+2. Local events plus Aquarium reward-state regression
+- Scenario: Todo 9 behavior plus reward text states in AquariumPanel.
+- Invocation:
+  cd apps/web && npm run test -- --run src/game/systems/LocalEventSystem.test.ts src/game/ui/AquariumPanel.test.ts --reporter=verbose
+- Status: exit 0.
+- Binary observable:
+  Test Files 2 passed (2)
+  Tests 9 passed (9)
+  Includes: AquariumPanel > renders local event progress reward claim and claimed states
+- Captured artifact path: .omo/evidence/task-9-test-quality-remediation-catsnsoup-inspired-progression.txt
+
+3. Local events plus Expedition/Aquarium UI regression bundle
+- Scenario: local event behavior with expedition and aquarium UI regression coverage.
+- Invocation:
+  cd apps/web && npm run test -- --run src/game/systems/LocalEventSystem.test.ts src/game/ui/ExpeditionPanel.test.ts src/game/ui/AquariumPanel.test.ts --reporter=verbose
+- Status: exit 0.
+- Binary observable:
+  Test Files 3 passed (3)
+  Tests 10 passed (10)
+  Includes: ExpeditionPanel > renders preview values that match system calculations for two loadouts
+  Includes: AquariumPanel > renders local event progress reward claim and claimed states
+- Captured artifact path: .omo/evidence/task-9-test-quality-remediation-catsnsoup-inspired-progression.txt
+
+4. Full Vitest suite
+- Scenario: full app regression suite after replacing the blocker test.
+- Invocation:
+  cd apps/web && npm run test -- --run --reporter=verbose
+- Status: exit 0.
+- Binary observable:
+  Test Files 18 passed (18)
+  Tests 86 passed (86)
+  Includes:
+  LocalEventSystem > records coral expedition completion without training or unrelated progress
+  ExpeditionSystem > does not change local event progress when starting an expedition
+  ExpeditionSystem > increases affection and coral local event progress when a coral expedition is completed
+  ExpeditionSystem > prevents local event reward claim duplication
+  AquariumPanel > renders local event progress reward claim and claimed states
+- Captured artifact path: .omo/evidence/task-9-test-quality-remediation-catsnsoup-inspired-progression.txt
+
+5. TypeScript typecheck
+- Scenario: strict compile check after test edit.
+- Invocation:
+  cd apps/web && npm run typecheck
+- Status: exit 0.
+- Binary observable:
+  tsc --noEmit completed with no diagnostics.
+- Captured artifact path: .omo/evidence/task-9-test-quality-remediation-catsnsoup-inspired-progression.txt
+
+6. No filesystem/path-existence test remains in LocalEventSystem.test.ts
+- Scenario: prove no ExpeditionLocalEvents filename/path assertion, filesystem import, or import.meta URL path check remains in the touched test file.
+- Invocation:
+  rg -n "ExpeditionLocalEvents|existsSync|node:fs|import\\.meta\\.url|new URL" apps/web/src/game/systems/LocalEventSystem.test.ts
+- Status: exit 1.
+- Binary observable:
+  No matches and no output.
+- Captured artifact path: .omo/evidence/task-9-test-quality-remediation-catsnsoup-inspired-progression.txt
+
+7. Pure LOC scan for touched test file
+- Scenario: post-write size check for touched TypeScript test file.
+- Invocation:
+  awk '!/^[[:space:]]*$/ && !/^[[:space:]]*(\/\/|#|--)/ { count++ } END { print count }' apps/web/src/game/systems/LocalEventSystem.test.ts
+- Status: exit 0.
+- Binary observable:
+  86
+- Captured artifact path: .omo/evidence/task-9-test-quality-remediation-catsnsoup-inspired-progression.txt
+
+8. Strict TypeScript escape scan for touched test file
+- Scenario: no new strict TypeScript escape hatches in touched TS test.
+- Invocation:
+  rg -n "as any|as unknown|: any|@ts-ignore|@ts-expect-error|[A-Za-z0-9_\]\)]!\." apps/web/src/game/systems/LocalEventSystem.test.ts
+- Status: exit 1.
+- Binary observable:
+  No matches and no output.
+- Captured artifact path: .omo/evidence/task-9-test-quality-remediation-catsnsoup-inspired-progression.txt
+
+9. node_modules cleanliness check
+- Scenario: prove verification did not create or modify apps/web/node_modules changes.
+- Invocation:
+  git status --short --untracked-files=all apps/web/node_modules
+- Status: exit 0.
+- Binary observable:
+  No output.
+- Captured artifact path: .omo/evidence/task-9-test-quality-remediation-catsnsoup-inspired-progression.txt
+
+10. Scoped status check
+- Scenario: confirm scoped files only among this task's files before evidence file existed.
+- Invocation:
+  git status --short --untracked-files=all apps/web/src/game/systems/LocalEventSystem.test.ts .omo/evidence/task-9-test-quality-remediation-catsnsoup-inspired-progression.txt
+- Status: exit 0.
+- Binary observable before writing this artifact:
+  ?? apps/web/src/game/systems/LocalEventSystem.test.ts
+- Captured artifact path: .omo/evidence/task-9-test-quality-remediation-catsnsoup-inspired-progression.txt
+
+Adversarial classes
+- stale_state: PASS. The replacement test proves completeCoralExpedition advances only first-coral-patrol and cannot be observed as training progress.
+- dirty_worktree: PASS with caution. Worktree started heavily dirty; this task touched only apps/web/src/game/systems/LocalEventSystem.test.ts and this evidence artifact.
+- flaky_tests: PASS. Focused, paired, bundled, full Vitest, and typecheck commands all exited 0 without retries.
+- misleading_success_output: PASS. Evidence is based on observable behavior assertions, not filename absence.
+- malformed_input: not applicable; save parsing was not changed.
+
+Cleanup receipt
+- No dev servers started.
+- No temp scripts created.
+- No package installs run.
+- No node_modules changes observed.
+- No cleanup actions were required.
+
+Post-write review
+- Single responsibility: LocalEventSystem.test.ts owns local event system behavior tests.
+- Boundary purity: no new untrusted input boundary was introduced.
+- Variant discrimination: no new discriminated-union switch/if handling was introduced.
+- Escape hatches: strict TS escape scan returned no matches.
+- Defensive layer: removed filesystem/path-existence implementation check instead of adding another defensive assertion.
+- Helpers for one-off: no helper added.
+- Tests: the replacement behavior test would fail if completeCoralExpedition advanced training or unrelated local event progress.
+- Parameter bloat: no function signature changed.
+- Redundant verification: no destructive-action verification added.
+- Negative naming: no negative-form name added.
+
+Risks
+- The target test file is untracked in the current worktree, so git diff does not show a tracked patch for it yet. The file contents were inspected directly with nl -ba.
+- Existing unrelated dirty and untracked files remain untouched.

@@ -1,0 +1,88 @@
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run src/game/systems/CatProgressSystem.test.ts src/game/ui/CatCollectionPanel.test.ts --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > successful training spends research raises level grants affection and updates the effective bonus 1ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > insufficient research training is a no-op 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > level cap training is a no-op 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > computed bonus adds level and affection growth only to the cat specialty 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > expedition affection grant caps at one hundred 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > persistence parse keeps trained cat progress after reload 2ms
+ ✓ src/game/ui/CatCollectionPanel.test.ts > CatCollectionPanel > panel renders level affection bonus preview and training action behavior 19ms
+ ✓ src/game/ui/CatCollectionPanel.test.ts > CatCollectionPanel > panel disables training when research is insufficient 1ms
+ ✓ src/game/ui/CatCollectionPanel.test.ts > CatCollectionPanel > panel disables training at the level cap 1ms
+
+ Test Files  2 passed (2)
+      Tests  9 passed (9)
+   Start at  23:42:56
+   Duration  465ms (transform 109ms, setup 0ms, collect 184ms, tests 26ms, environment 206ms, prepare 82ms)
+Todo 4 DoneClaim - cat growth and affection systems
+
+Changed files:
+- apps/web/src/game/systems/CatProgressSystem.ts (new): training costs, level/affection caps, effective specialty bonus, expedition affection grant.
+- apps/web/src/game/systems/CatProgressSystem.test.ts (new): TDD coverage for training success, insufficient research no-op, level cap no-op, computed bonus, expedition affection cap, save parse persistence.
+- apps/web/src/game/ui/CatCollectionPanel.ts: renders level, affection, specialty bonus preview, and research training action.
+- apps/web/src/game/ui/CatCollectionPanel.test.ts (new): happy-dom panel display/action, insufficient research disabled action, level-cap disabled action.
+- apps/web/src/game/data/progressionEconomy.ts: aligned cat training cost and effective cat specialty bonus helpers with Todo 4 formula.
+- apps/web/src/game/i18nTypes.ts and apps/web/src/game/i18nCatalog.ts: cat-panel labels for level, affection, training, max level. These files already had unrelated Todo 5/7 i18n edits before this task; preserved them.
+- apps/web/src/game/systems/EconomySystem.test.ts: updated cat-growth reward expectation after specialty-only bonus correction. This file already had unrelated uncommitted additions before this task; preserved them.
+
+Red proof:
+- Scenario: Todo 4 focused cat system/panel tests before implementation.
+- Invocation: cd apps/web && npm run test -- --run src/game/systems/CatProgressSystem.test.ts src/game/ui/CatCollectionPanel.test.ts --reporter=verbose
+- Observable: exit 1. CatProgressSystem suite failed with ERR_MODULE_NOT_FOUND for ./CatProgressSystem; CatCollectionPanel tests failed with Missing button labels Train Naro, Train Momo, Train Bibi.
+- Artifact path: .omo/evidence/task-4-catsnsoup-inspired-progression.txt (this ledger records the captured red output summary; final green raw output is at the start of this file).
+
+Green focused proof:
+- Scenario: successful training, insufficient research, level cap, computed bonus, persistence parse, expedition affection grant, and happy-dom panel render/action behavior.
+- Invocation: cd apps/web && npm run test -- --run src/game/systems/CatProgressSystem.test.ts src/game/ui/CatCollectionPanel.test.ts --reporter=verbose
+- Observable: exit 0, 2 files passed, 9 tests passed. Named manual-QA tests include "successful training spends research raises level grants affection and updates the effective bonus", "insufficient research training is a no-op", "level cap training is a no-op", and "panel renders level affection bonus preview and training action behavior".
+- Artifact path: .omo/evidence/task-4-catsnsoup-inspired-progression.txt (raw output at the start of this file).
+
+Full-suite status:
+- Scenario: full Vitest regression.
+- Invocation: cd apps/web && npm run test -- --run --reporter=verbose
+- Observable: exit 0, 14 files passed, 55 tests passed.
+- Artifact path: .omo/evidence/task-4-catsnsoup-inspired-progression.txt (final command status recorded here).
+
+Typecheck status:
+- Scenario: project TypeScript check.
+- Invocation: cd apps/web && npm run typecheck
+- Observable: exit 0.
+- Artifact path: .omo/evidence/task-4-catsnsoup-inspired-progression.txt (final command status recorded here).
+
+Node modules status:
+- Scenario: requested worktree probe.
+- Invocation: cd /Users/hanseunghun/cod25new/01. idle-heal && git status --short --untracked-files=all apps/web/node_modules
+- Observable: exit 0, no output.
+- Artifact path: .omo/evidence/task-4-catsnsoup-inspired-progression.txt.
+
+Post-write review:
+- LOC audit observable: CatProgressSystem.ts 138, CatProgressSystem.test.ts 110, CatCollectionPanel.ts 76, CatCollectionPanel.test.ts 67, progressionEconomy.ts 214, i18nTypes.ts 194, i18nCatalog.ts 144, EconomySystem.test.ts 70 pure lines. No touched file exceeds 250 pure LOC.
+- Single responsibility: CatProgressSystem owns cat progression math/state transitions; CatCollectionPanel owns cat collection display/actions.
+- Boundary purity: save persistence remains through existing parsePersistedGameState; no new parser boundary was introduced.
+- Variant discrimination: CatTrainingResult is a discriminated union; bonus type switch is exhaustive.
+- Escape hatches: no any, no non-null assertions, no ts-ignore/ts-expect-error in Todo 4 additions.
+- Defensive layer: no redundant post-mutation verification in product code.
+- Tests: reverting CatProgressSystem or panel wiring fails the focused tests listed above.
+
+Adversarial classes:
+- stale_state: covered by direct store state assertions after training and by persistence parse test.
+- dirty_worktree: active; pre-existing Todo 5/7/9 changes were present and changed during this task. Preserved unrelated work.
+- flaky_tests: focused Vitest tests are deterministic, no timers or randomness.
+- misleading_success_output: recorded focused pass plus final full-suite/typecheck pass instead of relying on the narrow run alone.
+- malformed_input: not applicable beyond existing parsePersistedGameState persistence coverage.
+
+Cleanup receipt:
+- No dev server was started.
+- No long-running process remains.
+- No files outside /Users/hanseunghun/cod25new/01. idle-heal were modified.
+
+Risks:
+- i18nTypes/i18nCatalog and progressionEconomy.ts had pre-existing uncommitted changes; this task only added/adjusted cat-related fields and helpers there.
+- Parallel-owned files changed while Todo 4 was in progress; final full-suite and typecheck reruns are green, but preserve shared-worktree review before committing.
+
+--- Raw focused green output is at file start ---

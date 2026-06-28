@@ -1,0 +1,154 @@
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run src/lib/localSave.test.ts src/lib/saveMerge.test.ts --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/lib/saveMerge.test.ts > saveMerge > merges progression conflicts with clamps unions event progress and newer placements 2ms
+ ✓ src/lib/localSave.test.ts > localSave > round-trips the current persisted game state 3ms
+ ✓ src/lib/localSave.test.ts > localSave > normalizes duplicate and unknown keys without rejecting the save 1ms
+ ✓ src/lib/localSave.test.ts > localSave > removes corrupt JSON from storage without throwing 0ms
+ ✓ src/lib/localSave.test.ts > localSave > removes schema-invalid saves from storage without throwing 1ms
+ ✓ src/lib/localSave.test.ts > localSave > preserves save metadata defaults when optional timestamps are absent 0ms
+ ✓ src/lib/localSave.test.ts > localSave > migrates a legacy save to progression defaults 0ms
+ ✓ src/lib/localSave.test.ts > localSave > filters unknown progression keys at the save boundary 1ms
+ ✓ src/lib/localSave.test.ts > localSave > clamps level affection and negative local event progress 0ms
+ ✓ src/lib/localSave.test.ts > localSave > deduplicates duplicate decorations duplicate placement and duplicate claimed keys 0ms
+
+ Test Files  2 passed (2)
+      Tests  10 passed (10)
+   Start at  22:56:31
+   Duration  326ms (transform 97ms, setup 0ms, collect 202ms, tests 10ms, environment 0ms, prepare 85ms)
+
+
+EXIT_STATUS focused_localSave_saveMerge_green=0
+
+===== PRESERVED RED RUN =====
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run src/lib/localSave.test.ts src/lib/saveMerge.test.ts --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ × src/lib/saveMerge.test.ts > saveMerge > merges progression conflicts with clamps unions event progress and newer placements 6ms
+   → expected { …(3) } to deeply equal { …(3) }
+ ✓ src/lib/localSave.test.ts > localSave > round-trips the current persisted game state 2ms
+ ✓ src/lib/localSave.test.ts > localSave > normalizes duplicate and unknown keys without rejecting the save 1ms
+ ✓ src/lib/localSave.test.ts > localSave > removes corrupt JSON from storage without throwing 0ms
+ ✓ src/lib/localSave.test.ts > localSave > removes schema-invalid saves from storage without throwing 1ms
+ ✓ src/lib/localSave.test.ts > localSave > preserves save metadata defaults when optional timestamps are absent 0ms
+ × src/lib/localSave.test.ts > localSave > migrates a legacy save to progression defaults 4ms
+   → expected undefined to deeply equal { …(3) }
+ × src/lib/localSave.test.ts > localSave > filters unknown progression keys at the save boundary 1ms
+   → expected undefined to deeply equal { …(3) }
+ × src/lib/localSave.test.ts > localSave > clamps level affection and negative local event progress 0ms
+   → Cannot read properties of undefined (reading 'naro')
+ × src/lib/localSave.test.ts > localSave > deduplicates duplicate decorations duplicate placement and duplicate claimed keys 1ms
+   → expected undefined to deeply equal [ 'kelp-lantern', 'shell-arch' ]
+
+ Test Files  2 failed (2)
+      Tests  5 failed | 5 passed (10)
+   Start at  22:52:04
+   Duration  356ms (transform 98ms, setup 0ms, collect 194ms, tests 18ms, environment 0ms, prepare 83ms)
+
+
+EXIT_STATUS focused_localSave_saveMerge_red_pipeline=0; vitest_output=failed_tests_expected_before_implementation
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > calculates expedition rewards when equipment and a discovery bonus apply 1ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > keeps a no-discovery reward nullable when no creature is found 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > rolls an undiscovered creature when the chance roll succeeds 1ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > returns null when every possible creature is already discovered 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > caps discovery chance at the current maximum 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > calculates passive shells from level, collection count, and rarity bonuses 2ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > spends shells and increases the aquarium level when the upgrade is affordable 1ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > rejects an upgrade without mutating state when shells are insufficient 0ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > calculates offline shells from aquarium income and elapsed seconds 1ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > caps elapsed offline time at two hours 0ms
+ ✓ src/lib/saveMerge.test.ts > saveMerge > merges progression conflicts with clamps unions event progress and newer placements 5ms
+ ✓ src/lib/localSave.test.ts > localSave > round-trips the current persisted game state 4ms
+ ✓ src/lib/localSave.test.ts > localSave > normalizes duplicate and unknown keys without rejecting the save 1ms
+ ✓ src/lib/localSave.test.ts > localSave > removes corrupt JSON from storage without throwing 0ms
+ ✓ src/lib/localSave.test.ts > localSave > removes schema-invalid saves from storage without throwing 1ms
+ ✓ src/lib/localSave.test.ts > localSave > preserves save metadata defaults when optional timestamps are absent 0ms
+ ✓ src/lib/localSave.test.ts > localSave > migrates a legacy save to progression defaults 0ms
+ ✓ src/lib/localSave.test.ts > localSave > filters unknown progression keys at the save boundary 1ms
+ ✓ src/lib/localSave.test.ts > localSave > clamps level affection and negative local event progress 0ms
+ ✓ src/lib/localSave.test.ts > localSave > deduplicates duplicate decorations duplicate placement and duplicate claimed keys 0ms
+
+ Test Files  6 passed (6)
+      Tests  20 passed (20)
+   Start at  22:56:44
+   Duration  360ms (transform 203ms, setup 0ms, collect 576ms, tests 24ms, environment 1ms, prepare 379ms)
+
+
+EXIT_STATUS full_vitest=0
+
+===== TYPECHECK =====
+
+> cat-undersea-expedition@0.1.0 typecheck
+> tsc --noEmit
+
+
+EXIT_STATUS typecheck=0
+
+===== GIT STATUS NODE_MODULES =====
+
+EXIT_STATUS git_status_node_modules=0
+
+===== DIRTY WORKTREE SNAPSHOT =====
+ M .gitignore
+ M .omo/evidence/task-1-cache-cleanup-catsnsoup-inspired-progression.txt
+ D .omo/lazycodex-executor-verify/019f08d6-2216-71c2-bf6d-8086b5c2f8d7-019f092e-7c7a-75b3-bd97-90362da6f14f.json
+ M .omo/plans/catsnsoup-inspired-progression.md
+ M .omo/start-work/ledger.jsonl
+ M apps/web/src/game/stores/gameStore.ts
+ M apps/web/src/lib/localSave.test.ts
+ M apps/web/src/lib/localSave.ts
+ M apps/web/src/lib/saveMerge.ts
+ M apps/web/vite.config.ts
+ M docs/CODEX_TASKS.md
+ M docs/ECONOMY.md
+ M docs/GAME_DESIGN.md
+?? .omo/evidence/task-1-vite-cache-cleanup-catsnsoup-inspired-progression.txt
+?? .omo/evidence/task-2-catsnsoup-inspired-progression-red.txt
+?? .omo/evidence/task-2-catsnsoup-inspired-progression.txt
+?? .omo/evidence/task-3-catsnsoup-inspired-progression-stop-hook-verification-2.txt
+?? .omo/evidence/task-3-catsnsoup-inspired-progression-stop-hook-verification.txt
+?? .omo/evidence/task-3-catsnsoup-inspired-progression.txt
+?? .omo/evidence/todo-1-catsnsoup-inspired-progression-gate-review-3.md
+?? .omo/evidence/todo-1-catsnsoup-inspired-progression-gate-review-4.md
+?? .omo/evidence/todo-1-catsnsoup-inspired-progression-gate-review-5.md
+?? .omo/evidence/todo-1-code-review-catsnsoup-inspired-progression.md
+?? .omo/lazycodex-executor-verify/019f08d6-2216-71c2-bf6d-8086b5c2f8d7-019f0957-6e20-7f52-bd62-18996cb1bcc0.json
+?? apps/web/src/game/data/collectionMilestones.ts
+?? apps/web/src/game/data/decorations.ts
+?? apps/web/src/game/data/localEvents.ts
+?? apps/web/src/game/data/progressionEconomy.ts
+?? apps/web/src/lib/saveMerge.test.ts
+
+EXIT_STATUS git_status_all=0
+
+===== LOC AND FORBIDDEN SCAN =====
+apps/web/src/game/data/progressionEconomy.ts       48
+apps/web/src/game/data/decorations.ts       77
+apps/web/src/game/data/collectionMilestones.ts       45
+apps/web/src/game/data/localEvents.ts       43
+apps/web/src/game/stores/gameStore.ts      177
+apps/web/src/lib/localSave.ts      236
+apps/web/src/lib/saveMerge.ts      211
+apps/web/src/lib/localSave.test.ts      222
+apps/web/src/lib/saveMerge.test.ts       94
+
+EXIT_STATUS forbidden_scan=1_no_matches_expected
+
+===== CLEANUP RECEIPT =====
+No server or background process was started for Todo 2; no process cleanup required.
+EXIT_STATUS cleanup_receipt=0

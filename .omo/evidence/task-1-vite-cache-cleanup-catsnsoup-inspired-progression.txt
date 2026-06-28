@@ -1,0 +1,803 @@
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal" && git status --short --untracked-files=all apps/web/node_modules
+
+## OUTPUT
+
+## EXIT_STATUS
+0
+
+## CLEANUP_RECEIPT
+stopped_process:
+  pid: 40469
+  command: node /Users/hanseunghun/cod25new/01. idle-heal/apps/web/node_modules/.bin/vite --host 127.0.0.1 --host 127.0.0.1 --port 4173
+  cwd_observable: /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+  pre_cleanup_observable: lsof showed node PID 40469 listening on 127.0.0.1:4173
+  post_cleanup_observable: lsof -nP -iTCP:4173 -sTCP:LISTEN exited 1 with no output
+cleanup_commands:
+  - command: ps -p 40469 -o pid=,ppid=,command=
+    exit_status: 0
+  - command: kill 40469
+    exit_status: 0
+  - command: git restore -- apps/web/node_modules/.vite/deps/_metadata.json
+    exit_status: 128
+    note: sandboxed attempt blocked by .git/index.lock permission
+  - command: git restore -- apps/web/node_modules/.vite/deps/_metadata.json
+    exit_status: 0
+    note: escalated retry
+restored_generated_tracked_cache:
+  path: apps/web/node_modules/.vite/deps/_metadata.json
+  confirmation: git diff showed only Vite optimized dependency metadata hashes before restore
+  cleanup_command: git restore -- apps/web/node_modules/.vite/deps/_metadata.json
+  note: first sandboxed restore attempt failed because Git needed .git/index.lock; escalated retry exited 0
+changed_files:
+  - .gitignore
+  - apps/web/vite.config.ts
+  - .omo/evidence/task-1-vite-cache-cleanup-catsnsoup-inspired-progression.txt
+unrelated_preexisting_changes_preserved:
+  - .omo/evidence/task-1-cache-cleanup-catsnsoup-inspired-progression.txt
+  - .omo/lazycodex-executor-verify/019f08d6-2216-71c2-bf6d-8086b5c2f8d7-019f092e-7c7a-75b3-bd97-90362da6f14f.json
+  - .omo/start-work/ledger.jsonl
+  - .omo/evidence/todo-1-catsnsoup-inspired-progression-gate-review-3.md
+
+## ADVERSARIAL_CLASSES
+dirty_worktree: PASS - post-qa and final git status for apps/web/node_modules printed no output.
+stale_state: PASS - tracked Vite metadata diff restored; apps/web/.vite-cache and apps/web/.vitest-cache are ignored by .gitignore.
+hung_or_long_commands: PASS - PID 40469 was stopped and lsof exits 1 with no 127.0.0.1:4173 listener.
+misleading_success_output: PASS - exact git status and lsof outputs are captured above; empty node_modules status and empty lsof output are paired with exit statuses.
+flaky_tests: PASS - focused Vitest and full Vitest each reported 5 files and 15 tests passed.
+malformed_input: PASS - focused and full suites include localSave corrupt JSON and schema-invalid save tests.
+security: not_applicable - no auth, transport, secrets, or permissions surface changed.
+performance: not_applicable - cacheDir relocation only; no runtime gameplay or rendering logic changed.
+accessibility: not_applicable - no UI markup, styles, or interaction behavior changed.
+compatibility: PASS - Vite cacheDir is a documented shared Vite option and Vitest keeps its existing .vitest-cache setting.
+data_loss: PASS - only confirmed generated Vite metadata was restored; tracked node_modules index contents were not removed.
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal" && lsof -nP -iTCP:4173 -sTCP:LISTEN
+
+## OUTPUT
+
+## EXIT_STATUS
+1
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal/apps/web" && npm run qa:browser -- --list
+
+## OUTPUT
+
+> cat-undersea-expedition@0.1.0 qa:browser
+> playwright test --list
+
+Listing tests:
+  [chromium] › e2e/harness.spec.ts:3:1 › loads the game shell from production preview
+Total: 1 test in 1 file
+
+## EXIT_STATUS
+0
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal" && git status --short --untracked-files=all apps/web/node_modules
+
+## OUTPUT
+
+## EXIT_STATUS
+0
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal" && lsof -nP -iTCP:4173 -sTCP:LISTEN
+
+## OUTPUT
+
+## EXIT_STATUS
+1
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal/apps/web" && npm run test -- --run src/game/systems src/lib --reporter=verbose
+
+## OUTPUT
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run src/game/systems src/lib --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > calculates expedition rewards when equipment and a discovery bonus apply 1ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > keeps a no-discovery reward nullable when no creature is found 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > rolls an undiscovered creature when the chance roll succeeds 1ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > returns null when every possible creature is already discovered 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > caps discovery chance at the current maximum 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > calculates passive shells from level, collection count, and rarity bonuses 1ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > spends shells and increases the aquarium level when the upgrade is affordable 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > rejects an upgrade without mutating state when shells are insufficient 0ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > calculates offline shells from aquarium income and elapsed seconds 1ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > caps elapsed offline time at two hours 0ms
+ ✓ src/lib/localSave.test.ts > localSave > round-trips the current persisted game state 3ms
+ ✓ src/lib/localSave.test.ts > localSave > normalizes duplicate and unknown keys without rejecting the save 1ms
+ ✓ src/lib/localSave.test.ts > localSave > removes corrupt JSON from storage without throwing 0ms
+ ✓ src/lib/localSave.test.ts > localSave > removes schema-invalid saves from storage without throwing 1ms
+ ✓ src/lib/localSave.test.ts > localSave > preserves save metadata defaults when optional timestamps are absent 0ms
+
+ Test Files  5 passed (5)
+      Tests  15 passed (15)
+   Start at  22:25:53
+   Duration  338ms (transform 173ms, setup 0ms, collect 439ms, tests 15ms, environment 1ms, prepare 278ms)
+
+
+## EXIT_STATUS
+0
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal/apps/web" && npm run test -- --run --reporter=verbose
+
+## OUTPUT
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > calculates expedition rewards when equipment and a discovery bonus apply 1ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > keeps a no-discovery reward nullable when no creature is found 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > rolls an undiscovered creature when the chance roll succeeds 1ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > returns null when every possible creature is already discovered 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > caps discovery chance at the current maximum 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > calculates passive shells from level, collection count, and rarity bonuses 1ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > spends shells and increases the aquarium level when the upgrade is affordable 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > rejects an upgrade without mutating state when shells are insufficient 0ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > calculates offline shells from aquarium income and elapsed seconds 1ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > caps elapsed offline time at two hours 0ms
+ ✓ src/lib/localSave.test.ts > localSave > round-trips the current persisted game state 4ms
+ ✓ src/lib/localSave.test.ts > localSave > normalizes duplicate and unknown keys without rejecting the save 1ms
+ ✓ src/lib/localSave.test.ts > localSave > removes corrupt JSON from storage without throwing 0ms
+ ✓ src/lib/localSave.test.ts > localSave > removes schema-invalid saves from storage without throwing 1ms
+ ✓ src/lib/localSave.test.ts > localSave > preserves save metadata defaults when optional timestamps are absent 0ms
+
+ Test Files  5 passed (5)
+      Tests  15 passed (15)
+   Start at  22:25:54
+   Duration  330ms (transform 167ms, setup 0ms, collect 468ms, tests 15ms, environment 1ms, prepare 291ms)
+
+
+## EXIT_STATUS
+0
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal/apps/web" && npm run typecheck
+
+## OUTPUT
+
+> cat-undersea-expedition@0.1.0 typecheck
+> tsc --noEmit
+
+
+## EXIT_STATUS
+0
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal" && git check-ignore -v apps/web/.vite-cache apps/web/.vitest-cache
+
+## OUTPUT
+.gitignore:3:apps/web/.vite-cache/	apps/web/.vite-cache
+.gitignore:4:apps/web/.vitest-cache/	apps/web/.vitest-cache
+
+## EXIT_STATUS
+0
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal" && git status --short --untracked-files=all apps/web/node_modules
+
+## OUTPUT
+
+## EXIT_STATUS
+0
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal" && lsof -nP -iTCP:4173 -sTCP:LISTEN
+
+## OUTPUT
+
+## EXIT_STATUS
+1
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal" && git status --short --untracked-files=all
+
+## OUTPUT
+ M .gitignore
+ M .omo/evidence/task-1-cache-cleanup-catsnsoup-inspired-progression.txt
+ D .omo/lazycodex-executor-verify/019f08d6-2216-71c2-bf6d-8086b5c2f8d7-019f092e-7c7a-75b3-bd97-90362da6f14f.json
+ M .omo/start-work/ledger.jsonl
+ M apps/web/vite.config.ts
+?? .omo/evidence/task-1-vite-cache-cleanup-catsnsoup-inspired-progression.txt
+?? .omo/evidence/todo-1-catsnsoup-inspired-progression-gate-review-3.md
+
+## EXIT_STATUS
+0
+
+
+# STOP_HOOK_DIRECT_VERIFICATION 2026-06-27T13:28:32Z
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal" && sed -n "1,40p" apps/web/vite.config.ts && sed -n "1,20p" .gitignore
+
+## OUTPUT
+import tailwindcss from "@tailwindcss/vite"
+import { defineConfig } from "vite"
+
+export default defineConfig({
+  cacheDir: ".vite-cache",
+  plugins: [tailwindcss()],
+})
+.DS_Store
+.codegraph
+apps/web/.vite-cache/
+apps/web/.vitest-cache/
+
+## EXIT_STATUS
+0
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal" && git diff -- apps/web/vite.config.ts .gitignore apps/web/node_modules/.vite/deps/_metadata.json
+
+## OUTPUT
+diff --git a/.gitignore b/.gitignore
+index 27a0551..e5bde0c 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -1,3 +1,4 @@
+ .DS_Store
+ .codegraph
++apps/web/.vite-cache/
+ apps/web/.vitest-cache/
+diff --git a/apps/web/vite.config.ts b/apps/web/vite.config.ts
+index 91431a6..800292f 100644
+--- a/apps/web/vite.config.ts
++++ b/apps/web/vite.config.ts
+@@ -2,5 +2,6 @@ import tailwindcss from "@tailwindcss/vite"
+ import { defineConfig } from "vite"
+ 
+ export default defineConfig({
++  cacheDir: ".vite-cache",
+   plugins: [tailwindcss()],
+ })
+
+## EXIT_STATUS
+0
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal" && git status --short --untracked-files=all apps/web/node_modules
+
+## OUTPUT
+
+## EXIT_STATUS
+0
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal" && lsof -nP -iTCP:4173 -sTCP:LISTEN
+
+## OUTPUT
+
+## EXIT_STATUS
+1
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal/apps/web" && npm run qa:browser -- --list
+
+## OUTPUT
+
+> cat-undersea-expedition@0.1.0 qa:browser
+> playwright test --list
+
+Listing tests:
+  [chromium] › e2e/harness.spec.ts:3:1 › loads the game shell from production preview
+Total: 1 test in 1 file
+
+## EXIT_STATUS
+0
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal" && git status --short --untracked-files=all apps/web/node_modules
+
+## OUTPUT
+
+## EXIT_STATUS
+0
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal" && lsof -nP -iTCP:4173 -sTCP:LISTEN
+
+## OUTPUT
+
+## EXIT_STATUS
+1
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal/apps/web" && npm run test -- --run src/game/systems src/lib --reporter=verbose
+
+## OUTPUT
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run src/game/systems src/lib --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > calculates expedition rewards when equipment and a discovery bonus apply 1ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > keeps a no-discovery reward nullable when no creature is found 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > rolls an undiscovered creature when the chance roll succeeds 1ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > returns null when every possible creature is already discovered 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > caps discovery chance at the current maximum 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > calculates passive shells from level, collection count, and rarity bonuses 1ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > spends shells and increases the aquarium level when the upgrade is affordable 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > rejects an upgrade without mutating state when shells are insufficient 0ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > calculates offline shells from aquarium income and elapsed seconds 3ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > caps elapsed offline time at two hours 0ms
+ ✓ src/lib/localSave.test.ts > localSave > round-trips the current persisted game state 3ms
+ ✓ src/lib/localSave.test.ts > localSave > normalizes duplicate and unknown keys without rejecting the save 1ms
+ ✓ src/lib/localSave.test.ts > localSave > removes corrupt JSON from storage without throwing 1ms
+ ✓ src/lib/localSave.test.ts > localSave > removes schema-invalid saves from storage without throwing 1ms
+ ✓ src/lib/localSave.test.ts > localSave > preserves save metadata defaults when optional timestamps are absent 0ms
+
+ Test Files  5 passed (5)
+      Tests  15 passed (15)
+   Start at  22:28:34
+   Duration  344ms (transform 171ms, setup 0ms, collect 432ms, tests 18ms, environment 1ms, prepare 327ms)
+
+
+## EXIT_STATUS
+0
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal/apps/web" && npm run test -- --run --reporter=verbose
+
+## OUTPUT
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > calculates expedition rewards when equipment and a discovery bonus apply 1ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > keeps a no-discovery reward nullable when no creature is found 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > rolls an undiscovered creature when the chance roll succeeds 1ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > returns null when every possible creature is already discovered 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > caps discovery chance at the current maximum 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > calculates passive shells from level, collection count, and rarity bonuses 1ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > spends shells and increases the aquarium level when the upgrade is affordable 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > rejects an upgrade without mutating state when shells are insufficient 0ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > calculates offline shells from aquarium income and elapsed seconds 1ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > caps elapsed offline time at two hours 0ms
+ ✓ src/lib/localSave.test.ts > localSave > round-trips the current persisted game state 3ms
+ ✓ src/lib/localSave.test.ts > localSave > normalizes duplicate and unknown keys without rejecting the save 1ms
+ ✓ src/lib/localSave.test.ts > localSave > removes corrupt JSON from storage without throwing 0ms
+ ✓ src/lib/localSave.test.ts > localSave > removes schema-invalid saves from storage without throwing 1ms
+ ✓ src/lib/localSave.test.ts > localSave > preserves save metadata defaults when optional timestamps are absent 0ms
+
+ Test Files  5 passed (5)
+      Tests  15 passed (15)
+   Start at  22:28:34
+   Duration  315ms (transform 154ms, setup 0ms, collect 438ms, tests 13ms, environment 1ms, prepare 244ms)
+
+
+## EXIT_STATUS
+0
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal/apps/web" && npm run typecheck
+
+## OUTPUT
+
+> cat-undersea-expedition@0.1.0 typecheck
+> tsc --noEmit
+
+
+## EXIT_STATUS
+0
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal" && git check-ignore -v apps/web/.vite-cache apps/web/.vitest-cache
+
+## OUTPUT
+.gitignore:3:apps/web/.vite-cache/	apps/web/.vite-cache
+.gitignore:4:apps/web/.vitest-cache/	apps/web/.vitest-cache
+
+## EXIT_STATUS
+0
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal" && git status --short --untracked-files=all
+
+## OUTPUT
+ M .gitignore
+ M .omo/evidence/task-1-cache-cleanup-catsnsoup-inspired-progression.txt
+ D .omo/lazycodex-executor-verify/019f08d6-2216-71c2-bf6d-8086b5c2f8d7-019f092e-7c7a-75b3-bd97-90362da6f14f.json
+ M .omo/start-work/ledger.jsonl
+ M apps/web/vite.config.ts
+?? .omo/evidence/task-1-vite-cache-cleanup-catsnsoup-inspired-progression.txt
+?? .omo/evidence/todo-1-catsnsoup-inspired-progression-gate-review-3.md
+?? .omo/lazycodex-executor-verify/019f08d6-2216-71c2-bf6d-8086b5c2f8d7-019f093e-670b-73c1-aeaf-8246bde378f3.json
+
+## EXIT_STATUS
+0
+
+
+# STOP_HOOK_DIRECT_VERIFICATION_2 2026-06-27T13:29:26Z
+judgment: rerun mandatory cleanup/config observables after second completion challenge; lsof exit 1 is expected when no process listens.
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal" && git diff -- apps/web/vite.config.ts .gitignore apps/web/node_modules/.vite/deps/_metadata.json
+
+## OUTPUT
+diff --git a/.gitignore b/.gitignore
+index 27a0551..e5bde0c 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -1,3 +1,4 @@
+ .DS_Store
+ .codegraph
++apps/web/.vite-cache/
+ apps/web/.vitest-cache/
+diff --git a/apps/web/vite.config.ts b/apps/web/vite.config.ts
+index 91431a6..800292f 100644
+--- a/apps/web/vite.config.ts
++++ b/apps/web/vite.config.ts
+@@ -2,5 +2,6 @@ import tailwindcss from "@tailwindcss/vite"
+ import { defineConfig } from "vite"
+ 
+ export default defineConfig({
++  cacheDir: ".vite-cache",
+   plugins: [tailwindcss()],
+ })
+
+## EXIT_STATUS
+0
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal" && git status --short --untracked-files=all apps/web/node_modules
+
+## OUTPUT
+
+## EXIT_STATUS
+0
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal" && lsof -nP -iTCP:4173 -sTCP:LISTEN
+
+## OUTPUT
+
+## EXIT_STATUS
+1
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal/apps/web" && npm run qa:browser -- --list
+
+## OUTPUT
+
+> cat-undersea-expedition@0.1.0 qa:browser
+> playwright test --list
+
+Listing tests:
+  [chromium] › e2e/harness.spec.ts:3:1 › loads the game shell from production preview
+Total: 1 test in 1 file
+
+## EXIT_STATUS
+0
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal" && git status --short --untracked-files=all apps/web/node_modules
+
+## OUTPUT
+
+## EXIT_STATUS
+0
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal" && lsof -nP -iTCP:4173 -sTCP:LISTEN
+
+## OUTPUT
+
+## EXIT_STATUS
+1
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal/apps/web" && npm run test -- --run src/game/systems src/lib --reporter=verbose
+
+## OUTPUT
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run src/game/systems src/lib --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > calculates expedition rewards when equipment and a discovery bonus apply 1ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > keeps a no-discovery reward nullable when no creature is found 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > rolls an undiscovered creature when the chance roll succeeds 1ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > returns null when every possible creature is already discovered 1ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > caps discovery chance at the current maximum 1ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > calculates passive shells from level, collection count, and rarity bonuses 1ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > spends shells and increases the aquarium level when the upgrade is affordable 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > rejects an upgrade without mutating state when shells are insufficient 0ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > calculates offline shells from aquarium income and elapsed seconds 1ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > caps elapsed offline time at two hours 0ms
+ ✓ src/lib/localSave.test.ts > localSave > round-trips the current persisted game state 3ms
+ ✓ src/lib/localSave.test.ts > localSave > normalizes duplicate and unknown keys without rejecting the save 1ms
+ ✓ src/lib/localSave.test.ts > localSave > removes corrupt JSON from storage without throwing 0ms
+ ✓ src/lib/localSave.test.ts > localSave > removes schema-invalid saves from storage without throwing 1ms
+ ✓ src/lib/localSave.test.ts > localSave > preserves save metadata defaults when optional timestamps are absent 0ms
+
+ Test Files  5 passed (5)
+      Tests  15 passed (15)
+   Start at  22:29:27
+   Duration  379ms (transform 172ms, setup 0ms, collect 479ms, tests 14ms, environment 1ms, prepare 288ms)
+
+
+## EXIT_STATUS
+0
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal/apps/web" && npm run test -- --run --reporter=verbose
+
+## OUTPUT
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > calculates expedition rewards when equipment and a discovery bonus apply 1ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > keeps a no-discovery reward nullable when no creature is found 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > rolls an undiscovered creature when the chance roll succeeds 1ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > returns null when every possible creature is already discovered 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > caps discovery chance at the current maximum 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > calculates passive shells from level, collection count, and rarity bonuses 1ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > spends shells and increases the aquarium level when the upgrade is affordable 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > rejects an upgrade without mutating state when shells are insufficient 0ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > calculates offline shells from aquarium income and elapsed seconds 1ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > caps elapsed offline time at two hours 0ms
+ ✓ src/lib/localSave.test.ts > localSave > round-trips the current persisted game state 3ms
+ ✓ src/lib/localSave.test.ts > localSave > normalizes duplicate and unknown keys without rejecting the save 1ms
+ ✓ src/lib/localSave.test.ts > localSave > removes corrupt JSON from storage without throwing 0ms
+ ✓ src/lib/localSave.test.ts > localSave > removes schema-invalid saves from storage without throwing 1ms
+ ✓ src/lib/localSave.test.ts > localSave > preserves save metadata defaults when optional timestamps are absent 0ms
+
+ Test Files  5 passed (5)
+      Tests  15 passed (15)
+   Start at  22:29:28
+   Duration  315ms (transform 139ms, setup 0ms, collect 418ms, tests 14ms, environment 1ms, prepare 270ms)
+
+
+## EXIT_STATUS
+0
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal/apps/web" && npm run typecheck
+
+## OUTPUT
+
+> cat-undersea-expedition@0.1.0 typecheck
+> tsc --noEmit
+
+
+## EXIT_STATUS
+0
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal" && git check-ignore -v apps/web/.vite-cache apps/web/.vitest-cache
+
+## OUTPUT
+.gitignore:3:apps/web/.vite-cache/	apps/web/.vite-cache
+.gitignore:4:apps/web/.vitest-cache/	apps/web/.vitest-cache
+
+## EXIT_STATUS
+0
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal" && git status --short --untracked-files=all
+
+## OUTPUT
+ M .gitignore
+ M .omo/evidence/task-1-cache-cleanup-catsnsoup-inspired-progression.txt
+ D .omo/lazycodex-executor-verify/019f08d6-2216-71c2-bf6d-8086b5c2f8d7-019f092e-7c7a-75b3-bd97-90362da6f14f.json
+ M .omo/start-work/ledger.jsonl
+ M apps/web/vite.config.ts
+?? .omo/evidence/task-1-vite-cache-cleanup-catsnsoup-inspired-progression.txt
+?? .omo/evidence/todo-1-catsnsoup-inspired-progression-gate-review-3.md
+?? .omo/lazycodex-executor-verify/019f08d6-2216-71c2-bf6d-8086b5c2f8d7-019f093e-670b-73c1-aeaf-8246bde378f3.json
+
+## EXIT_STATUS
+0
+
+
+# STOP_HOOK_DIRECT_VERIFICATION_3 2026-06-27T13:30:31Z
+judgment: third completion challenge; direct rerun of final cleanup/config/test observables. lsof exit 1 with empty output means no listener remains.
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal" && git diff -- apps/web/vite.config.ts .gitignore apps/web/node_modules/.vite/deps/_metadata.json
+
+## OUTPUT
+diff --git a/.gitignore b/.gitignore
+index 27a0551..e5bde0c 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -1,3 +1,4 @@
+ .DS_Store
+ .codegraph
++apps/web/.vite-cache/
+ apps/web/.vitest-cache/
+diff --git a/apps/web/vite.config.ts b/apps/web/vite.config.ts
+index 91431a6..800292f 100644
+--- a/apps/web/vite.config.ts
++++ b/apps/web/vite.config.ts
+@@ -2,5 +2,6 @@ import tailwindcss from "@tailwindcss/vite"
+ import { defineConfig } from "vite"
+ 
+ export default defineConfig({
++  cacheDir: ".vite-cache",
+   plugins: [tailwindcss()],
+ })
+
+## EXIT_STATUS
+0
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal" && git status --short --untracked-files=all apps/web/node_modules
+
+## OUTPUT
+
+## EXIT_STATUS
+0
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal" && lsof -nP -iTCP:4173 -sTCP:LISTEN
+
+## OUTPUT
+
+## EXIT_STATUS
+1
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal/apps/web" && npm run qa:browser -- --list
+
+## OUTPUT
+
+> cat-undersea-expedition@0.1.0 qa:browser
+> playwright test --list
+
+Listing tests:
+  [chromium] › e2e/harness.spec.ts:3:1 › loads the game shell from production preview
+Total: 1 test in 1 file
+
+## EXIT_STATUS
+0
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal" && git status --short --untracked-files=all apps/web/node_modules
+
+## OUTPUT
+
+## EXIT_STATUS
+0
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal" && lsof -nP -iTCP:4173 -sTCP:LISTEN
+
+## OUTPUT
+
+## EXIT_STATUS
+1
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal/apps/web" && npm run test -- --run src/game/systems src/lib --reporter=verbose
+
+## OUTPUT
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run src/game/systems src/lib --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > calculates expedition rewards when equipment and a discovery bonus apply 1ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > keeps a no-discovery reward nullable when no creature is found 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > calculates passive shells from level, collection count, and rarity bonuses 1ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > spends shells and increases the aquarium level when the upgrade is affordable 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > rejects an upgrade without mutating state when shells are insufficient 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > rolls an undiscovered creature when the chance roll succeeds 1ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > returns null when every possible creature is already discovered 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > caps discovery chance at the current maximum 0ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > calculates offline shells from aquarium income and elapsed seconds 1ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > caps elapsed offline time at two hours 0ms
+ ✓ src/lib/localSave.test.ts > localSave > round-trips the current persisted game state 4ms
+ ✓ src/lib/localSave.test.ts > localSave > normalizes duplicate and unknown keys without rejecting the save 1ms
+ ✓ src/lib/localSave.test.ts > localSave > removes corrupt JSON from storage without throwing 0ms
+ ✓ src/lib/localSave.test.ts > localSave > removes schema-invalid saves from storage without throwing 1ms
+ ✓ src/lib/localSave.test.ts > localSave > preserves save metadata defaults when optional timestamps are absent 0ms
+
+ Test Files  5 passed (5)
+      Tests  15 passed (15)
+   Start at  22:30:32
+   Duration  345ms (transform 160ms, setup 0ms, collect 454ms, tests 14ms, environment 1ms, prepare 289ms)
+
+
+## EXIT_STATUS
+0
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal/apps/web" && npm run test -- --run --reporter=verbose
+
+## OUTPUT
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > calculates expedition rewards when equipment and a discovery bonus apply 1ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > keeps a no-discovery reward nullable when no creature is found 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > rolls an undiscovered creature when the chance roll succeeds 1ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > returns null when every possible creature is already discovered 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > caps discovery chance at the current maximum 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > calculates passive shells from level, collection count, and rarity bonuses 1ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > spends shells and increases the aquarium level when the upgrade is affordable 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > rejects an upgrade without mutating state when shells are insufficient 0ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > calculates offline shells from aquarium income and elapsed seconds 1ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > caps elapsed offline time at two hours 0ms
+ ✓ src/lib/localSave.test.ts > localSave > round-trips the current persisted game state 3ms
+ ✓ src/lib/localSave.test.ts > localSave > normalizes duplicate and unknown keys without rejecting the save 1ms
+ ✓ src/lib/localSave.test.ts > localSave > removes corrupt JSON from storage without throwing 0ms
+ ✓ src/lib/localSave.test.ts > localSave > removes schema-invalid saves from storage without throwing 1ms
+ ✓ src/lib/localSave.test.ts > localSave > preserves save metadata defaults when optional timestamps are absent 0ms
+
+ Test Files  5 passed (5)
+      Tests  15 passed (15)
+   Start at  22:30:33
+   Duration  312ms (transform 143ms, setup 0ms, collect 417ms, tests 14ms, environment 1ms, prepare 248ms)
+
+
+## EXIT_STATUS
+0
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal/apps/web" && npm run typecheck
+
+## OUTPUT
+
+> cat-undersea-expedition@0.1.0 typecheck
+> tsc --noEmit
+
+
+## EXIT_STATUS
+0
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal" && git check-ignore -v apps/web/.vite-cache apps/web/.vitest-cache
+
+## OUTPUT
+.gitignore:3:apps/web/.vite-cache/	apps/web/.vite-cache
+.gitignore:4:apps/web/.vitest-cache/	apps/web/.vitest-cache
+
+## EXIT_STATUS
+0
+
+## COMMAND
+cd "/Users/hanseunghun/cod25new/01. idle-heal" && git status --short --untracked-files=all
+
+## OUTPUT
+ M .gitignore
+ M .omo/evidence/task-1-cache-cleanup-catsnsoup-inspired-progression.txt
+ D .omo/lazycodex-executor-verify/019f08d6-2216-71c2-bf6d-8086b5c2f8d7-019f092e-7c7a-75b3-bd97-90362da6f14f.json
+ M .omo/start-work/ledger.jsonl
+ M apps/web/vite.config.ts
+?? .omo/evidence/task-1-vite-cache-cleanup-catsnsoup-inspired-progression.txt
+?? .omo/evidence/todo-1-catsnsoup-inspired-progression-gate-review-3.md
+?? .omo/lazycodex-executor-verify/019f08d6-2216-71c2-bf6d-8086b5c2f8d7-019f093e-670b-73c1-aeaf-8246bde378f3.json
+
+## EXIT_STATUS
+0

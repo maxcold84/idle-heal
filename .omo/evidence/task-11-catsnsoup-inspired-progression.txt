@@ -1,0 +1,108 @@
+Todo 11 - UI, i18n, and responsive polish evidence
+
+Changed files for Todo 11:
+- apps/web/e2e/progression-panels.spec.ts
+- apps/web/src/game/i18n.ts
+- apps/web/src/game/i18nTypes.ts
+- apps/web/src/game/i18nCatalog.ts
+- apps/web/src/game/ui/AquariumPanel.ts
+- apps/web/src/game/ui/AquariumPanel.test.ts
+- apps/web/src/game/ui/CollectionMilestoneSection.ts
+- apps/web/src/game/ui/progression-panels.css
+- apps/web/src/main.ts
+- .omo/evidence/task-11-mobile.png
+- .omo/evidence/task-11-desktop.png
+
+Shared-worktree note:
+- The worktree was already dirty from Todos 1-10 and Todo 10 audio work landed while this task was running.
+- I preserved those unrelated and parallel changes. Some touched files already contained progression/audio edits before Todo 11.
+
+BASELINE:
+- Scenario: baseline typecheck before Todo 11 edits.
+  Invocation: cd apps/web && npm run typecheck
+  Status: exit 0.
+  Binary observable: tsc --noEmit completed without missing translation keys.
+- Scenario: baseline unit suite before Todo 11 edits.
+  Invocation: cd apps/web && npm run test -- --run --reporter=verbose
+  Status: exit 0.
+  Binary observable: 18 test files passed, 86 tests passed.
+- Scenario: baseline browser spec inventory.
+  Invocation: cd apps/web && npm run qa:browser -- --list
+  Status: exit 0.
+  Binary observable: Total 1 test in e2e/harness.spec.ts; no responsive progression panels spec existed yet.
+
+RED:
+- Scenario: required browser coverage after adding the responsive progression-panels spec, before i18n/UI polish.
+  Invocation: cd apps/web && npm run qa:browser -- --grep "responsive progression panels"
+  Status: exit 1.
+  Binary observable: Playwright reached the aquarium panel and failed because getByText("해초 등불") was not found.
+  Captured artifact: .omo/evidence/playwright-task-1/e2e-progression-panels-res-88fd2-eep-dense-controls-readable-chromium/test-failed-1.png
+
+GREEN:
+- Scenario: translation completeness and TypeScript safety.
+  Invocation: cd apps/web && npm run typecheck
+  Status: exit 0.
+  Binary observable: tsc --noEmit passed with typed Korean/English decoration, slot, milestone, and local event keys.
+- Scenario: production build for preview QA.
+  Invocation: cd apps/web && npm run build
+  Status: exit 0.
+  Binary observable: tsc --noEmit and vite build passed; Vite emitted a non-failing chunk-size warning for the existing large app chunk.
+- Scenario: full unit/regression suite.
+  Invocation: cd apps/web && npm run test -- --run --reporter=verbose
+  Status: exit 0.
+  Binary observable: 19 test files passed, 93 tests passed.
+- Scenario: production preview responsive progression panels.
+  Invocation: cd apps/web && npm run qa:browser -- --grep "responsive progression panels"
+  Status: exit 0.
+  Binary observable: 1 Playwright test passed; the spec set 375x812 and 1280x800 viewports, cleared localStorage before each load, switched all progression panels, asserted no document horizontal scroll, checked active-panel text reachability, checked reduced-motion CSS, checked controls for clipping, and captured screenshots.
+  Captured artifacts:
+  - .omo/evidence/task-11-mobile.png
+  - .omo/evidence/task-11-desktop.png
+
+VISUAL QA:
+- Scenario: mobile screenshot visual inspection.
+  Invocation: view_image .omo/evidence/task-11-mobile.png
+  Status: PASS.
+  Binary observable: 375x812 PNG is non-empty; aquarium panel is dense and panel-based; Korean labels fit; no action/card overlap after scoped mobile override.
+- Scenario: desktop screenshot visual inspection.
+  Invocation: view_image .omo/evidence/task-11-desktop.png
+  Status: PASS.
+  Binary observable: 1280x800 PNG is non-empty; panel text and buttons are readable; no horizontal scroll or clipped controls visible.
+- Scenario: mobile image artifact integrity.
+  Invocation: bun /Users/hanseunghun/.codex/plugins/cache/sisyphuslabs/omo/4.13.0/skills/visual-qa/scripts/cli.ts image-diff .omo/evidence/task-11-mobile.png .omo/evidence/task-11-mobile.png
+  Status: exit 0.
+  Binary observable: dimensionsMatch true, width 375, height 812, similarityScore 100, alphaChannelIntact true.
+- Scenario: desktop image artifact integrity.
+  Invocation: bun /Users/hanseunghun/.codex/plugins/cache/sisyphuslabs/omo/4.13.0/skills/visual-qa/scripts/cli.ts image-diff .omo/evidence/task-11-desktop.png .omo/evidence/task-11-desktop.png
+  Status: exit 0.
+  Binary observable: dimensionsMatch true, width 1280, height 800, similarityScore 100, alphaChannelIntact true.
+
+GUARDRAILS:
+- Scenario: pure LOC scan for touched non-data/catalog TS/CSS files.
+  Invocation: repo-root python3 LOC script over Todo 11 touched files.
+  Status: exit 0.
+  Binary observable: progression-panels.spec.ts 124, i18n.ts 134, i18nTypes.ts 210, AquariumPanel.ts 238, AquariumPanel.test.ts 145, CollectionMilestoneSection.ts 81, main.ts 28, progression-panels.css 64; PASS touched pure LOC scan.
+- Scenario: strict TypeScript escape scan for touched TS files.
+  Invocation: repo-root python3 scan for as any, : any, as unknown, @ts-ignore, @ts-expect-error.
+  Status: exit 0.
+  Binary observable: PASS touched TS escape scan.
+- Scenario: CSS/design guardrail scan for touched CSS.
+  Invocation: repo-root python3 scan for raw hex/rgb/hsl and blob/orb/bokeh patterns in apps/web/src/game/ui/progression-panels.css.
+  Status: exit 0.
+  Binary observable: PASS touched CSS token/decoration guardrail scan.
+- Scenario: package install/node_modules guardrail.
+  Invocation: git status --short --untracked-files=all apps/web/node_modules
+  Status: exit 0.
+  Binary observable: no output; no node_modules changes recorded.
+- Scenario: preview server cleanup.
+  Invocation: lsof -nP -iTCP:4173 -sTCP:LISTEN
+  Status: exit 1 with no output.
+  Binary observable: no lingering process listening on 127.0.0.1:4173.
+
+RED/GREEN summary:
+- RED: responsive progression panels spec failed on missing Korean progression labels before implementation.
+- GREEN: typecheck, build, full unit tests, responsive browser QA, screenshot visual inspection, LOC scan, TS escape scan, CSS guardrail scan, node_modules status, and preview cleanup all passed.
+
+Risks:
+- The repository remains broadly dirty from prior and parallel todos. Todo 11 preserved unrelated changes.
+- Build still reports the existing Vite large chunk warning; it is non-failing and not introduced as a Todo 11 functional regression.

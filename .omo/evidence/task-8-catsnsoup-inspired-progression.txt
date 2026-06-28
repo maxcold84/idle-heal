@@ -1,0 +1,338 @@
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run src/game/systems/DiscoverySystem.test.ts --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > rolls an undiscovered creature when the chance roll succeeds 1ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > returns null when every possible creature is already discovered 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > caps discovery chance at the current maximum 0ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  01:56:44
+   Duration  300ms (transform 88ms, setup 0ms, collect 96ms, tests 2ms, environment 0ms, prepare 39ms)
+
+
+BASELINE CreatureDexPanel.test.ts present: 1
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run src/game/systems/CollectionMilestoneSystem.test.ts src/game/ui/CreatureDexPanel.test.ts --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/CollectionMilestoneSystem.test.ts > CollectionMilestoneSystem > defines collection milestones at discovered creature counts 3 6 9 and 12 1ms
+ × src/game/systems/CollectionMilestoneSystem.test.ts > CollectionMilestoneSystem > makes milestones claimable from unique discovered creature count 4ms
+   → expected undefined to be 2 // Object.is equality
+ ✓ src/game/systems/CollectionMilestoneSystem.test.ts > CollectionMilestoneSystem > grants shells research and decoration ownership exactly once 0ms
+ ✓ src/game/systems/CollectionMilestoneSystem.test.ts > CollectionMilestoneSystem > does not duplicate decoration ownership when the unlock was already owned 0ms
+ ✓ src/game/systems/CollectionMilestoneSystem.test.ts > CollectionMilestoneSystem > persists claimed milestone state through the save parser boundary 2ms
+ × src/game/ui/CreatureDexPanel.test.ts > CreatureDexPanel > shows collection milestone progress and claim state in the dex 7ms
+   → Expected button containing Claim
+ × src/game/ui/CreatureDexPanel.test.ts > CreatureDexPanel > does not show duplicate discoveries as claimable milestone progress 1ms
+   → Expected button containing Locked
+ × src/game/ui/CreatureDexPanel.test.ts > CreatureDiscoveryModal > surfaces milestone progress after a new creature discovery 2ms
+   → Expected button containing Claim
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/game/systems/CollectionMilestoneSystem.test.ts > CollectionMilestoneSystem > makes milestones claimable from unique discovered creature count
+AssertionError: expected undefined to be 2 // Object.is equality
+
+- Expected: 
+2
+
++ Received: 
+undefined
+
+ ❯ src/game/systems/CollectionMilestoneSystem.test.ts:43:48
+     41| 
+     42|     // Then: duplicate discoveries do not make the first milestone rea…
+     43|     expect(firstMilestone?.currentDiscoveries).toBe(2)
+       |                                                ^
+     44|     expect(firstMilestone?.ready).toBe(false)
+     45|     expect(system.claim("discover-3-creatures")).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/game/ui/CreatureDexPanel.test.ts > CreatureDexPanel > shows collection milestone progress and claim state in the dex
+Error: Expected button containing Claim
+ ❯ findButton src/game/ui/CreatureDexPanel.test.ts:96:11
+     94|   )
+     95|   if (button === undefined) {
+     96|     throw new Error(`Expected button containing ${label}`)
+       |           ^
+     97|   }
+     98|   return button
+ ❯ src/game/ui/CreatureDexPanel.test.ts:24:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/game/ui/CreatureDexPanel.test.ts > CreatureDexPanel > does not show duplicate discoveries as claimable milestone progress
+Error: Expected button containing Locked
+ ❯ findButton src/game/ui/CreatureDexPanel.test.ts:96:11
+     94|   )
+     95|   if (button === undefined) {
+     96|     throw new Error(`Expected button containing ${label}`)
+       |           ^
+     97|   }
+     98|   return button
+ ❯ src/game/ui/CreatureDexPanel.test.ts:51:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/game/ui/CreatureDexPanel.test.ts > CreatureDiscoveryModal > surfaces milestone progress after a new creature discovery
+Error: Expected button containing Claim
+ ❯ findButton src/game/ui/CreatureDexPanel.test.ts:96:11
+     94|   )
+     95|   if (button === undefined) {
+     96|     throw new Error(`Expected button containing ${label}`)
+       |           ^
+     97|   }
+     98|   return button
+ ❯ src/game/ui/CreatureDexPanel.test.ts:78:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 4 passed (8)
+   Start at  01:58:27
+   Duration  473ms (transform 151ms, setup 0ms, collect 205ms, tests 19ms, environment 212ms, prepare 88ms)
+
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run src/game/systems/CollectionMilestoneSystem.test.ts src/game/ui/CreatureDexPanel.test.ts --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/CollectionMilestoneSystem.test.ts > CollectionMilestoneSystem > defines collection milestones at discovered creature counts 3 6 9 and 12 1ms
+ × src/game/systems/CollectionMilestoneSystem.test.ts > CollectionMilestoneSystem > makes milestones claimable from unique discovered creature count 4ms
+   → expected undefined to be 2 // Object.is equality
+ ✓ src/game/systems/CollectionMilestoneSystem.test.ts > CollectionMilestoneSystem > grants shells research and decoration ownership exactly once 0ms
+ ✓ src/game/systems/CollectionMilestoneSystem.test.ts > CollectionMilestoneSystem > does not duplicate decoration ownership when the unlock was already owned 0ms
+ ✓ src/game/systems/CollectionMilestoneSystem.test.ts > CollectionMilestoneSystem > persists claimed milestone state through the save parser boundary 3ms
+ × src/game/ui/CreatureDexPanel.test.ts > CreatureDexPanel > shows collection milestone progress and claim state in the dex 7ms
+   → Expected button containing Claim
+ × src/game/ui/CreatureDexPanel.test.ts > CreatureDexPanel > does not show duplicate discoveries as claimable milestone progress 2ms
+   → Expected button containing Locked
+ × src/game/ui/CreatureDexPanel.test.ts > CreatureDiscoveryModal > surfaces milestone progress after a new creature discovery 2ms
+   → Expected button containing Claim
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/game/systems/CollectionMilestoneSystem.test.ts > CollectionMilestoneSystem > makes milestones claimable from unique discovered creature count
+AssertionError: expected undefined to be 2 // Object.is equality
+
+- Expected: 
+2
+
++ Received: 
+undefined
+
+ ❯ src/game/systems/CollectionMilestoneSystem.test.ts:43:48
+     41| 
+     42|     // Then: duplicate discoveries do not make the first milestone rea…
+     43|     expect(firstMilestone?.currentDiscoveries).toBe(2)
+       |                                                ^
+     44|     expect(firstMilestone?.ready).toBe(false)
+     45|     expect(system.claim("discover-3-creatures")).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/game/ui/CreatureDexPanel.test.ts > CreatureDexPanel > shows collection milestone progress and claim state in the dex
+Error: Expected button containing Claim
+ ❯ findButton src/game/ui/CreatureDexPanel.test.ts:96:11
+     94|   )
+     95|   if (button === undefined) {
+     96|     throw new Error(`Expected button containing ${label}`)
+       |           ^
+     97|   }
+     98|   return button
+ ❯ src/game/ui/CreatureDexPanel.test.ts:24:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/game/ui/CreatureDexPanel.test.ts > CreatureDexPanel > does not show duplicate discoveries as claimable milestone progress
+Error: Expected button containing Locked
+ ❯ findButton src/game/ui/CreatureDexPanel.test.ts:96:11
+     94|   )
+     95|   if (button === undefined) {
+     96|     throw new Error(`Expected button containing ${label}`)
+       |           ^
+     97|   }
+     98|   return button
+ ❯ src/game/ui/CreatureDexPanel.test.ts:51:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/game/ui/CreatureDexPanel.test.ts > CreatureDiscoveryModal > surfaces milestone progress after a new creature discovery
+Error: Expected button containing Claim
+ ❯ findButton src/game/ui/CreatureDexPanel.test.ts:96:11
+     94|   )
+     95|   if (button === undefined) {
+     96|     throw new Error(`Expected button containing ${label}`)
+       |           ^
+     97|   }
+     98|   return button
+ ❯ src/game/ui/CreatureDexPanel.test.ts:78:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 4 passed (8)
+   Start at  01:58:36
+   Duration  463ms (transform 121ms, setup 0ms, collect 195ms, tests 19ms, environment 200ms, prepare 93ms)
+
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run src/game/systems/CollectionMilestoneSystem.test.ts src/game/ui/CreatureDexPanel.test.ts --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/CollectionMilestoneSystem.test.ts > CollectionMilestoneSystem > defines collection milestones at discovered creature counts 3 6 9 and 12 1ms
+ ✓ src/game/systems/CollectionMilestoneSystem.test.ts > CollectionMilestoneSystem > makes milestones claimable from unique discovered creature count 0ms
+ ✓ src/game/systems/CollectionMilestoneSystem.test.ts > CollectionMilestoneSystem > grants shells research and decoration ownership exactly once 0ms
+ ✓ src/game/systems/CollectionMilestoneSystem.test.ts > CollectionMilestoneSystem > does not duplicate decoration ownership when the unlock was already owned 0ms
+ ✓ src/game/systems/CollectionMilestoneSystem.test.ts > CollectionMilestoneSystem > persists claimed milestone state through the save parser boundary 2ms
+ ✓ src/game/ui/CreatureDexPanel.test.ts > CreatureDexPanel > shows collection milestone progress and claim state in the dex 37ms
+ ✓ src/game/ui/CreatureDexPanel.test.ts > CreatureDexPanel > does not show duplicate discoveries as claimable milestone progress 2ms
+ ✓ src/game/ui/CreatureDexPanel.test.ts > CreatureDiscoveryModal > surfaces milestone progress after a new creature discovery 3ms
+
+ Test Files  2 passed (2)
+      Tests  8 passed (8)
+   Start at  01:59:38
+   Duration  508ms (transform 160ms, setup 0ms, collect 217ms, tests 48ms, environment 204ms, prepare 94ms)
+
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run src/game/systems/DiscoverySystem.test.ts src/game/systems/AquariumSystem.test.ts --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > rolls an undiscovered creature when the chance roll succeeds 1ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > returns null when every possible creature is already discovered 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > caps discovery chance at the current maximum 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > calculates passive shells from level, collection count, and rarity bonuses 1ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > spends shells and increases the aquarium level when the upgrade is affordable 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > rejects an upgrade without mutating state when shells are insufficient 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > adds shell income only from placed decorations, not from owned-only decoration state 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > does not count unowned placements dropped by save parsing 3ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > does not count disallowed-slot placements dropped by save parsing 1ms
+
+ Test Files  2 passed (2)
+      Tests  9 passed (9)
+   Start at  01:59:46
+   Duration  307ms (transform 103ms, setup 0ms, collect 199ms, tests 7ms, environment 0ms, prepare 83ms)
+
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/lib/localSave.test.ts > localSave > round-trips the current persisted game state 4ms
+ ✓ src/lib/localSave.test.ts > localSave > normalizes duplicate and unknown keys without rejecting the save 1ms
+ ✓ src/lib/localSave.test.ts > localSave > removes corrupt JSON from storage without throwing 0ms
+ ✓ src/lib/localSave.test.ts > localSave > removes schema-invalid saves from storage without throwing 1ms
+ ✓ src/lib/localSave.test.ts > localSave > preserves save metadata defaults when optional timestamps are absent 0ms
+ ✓ src/lib/localSave.test.ts > localSave > migrates a true pre-Todo-2 legacy save missing every progression field to defaults 1ms
+ ✓ src/lib/localSave.test.ts > localSave > drops unowned and disallowed-slot placed decorations at the save parse boundary 1ms
+ ✓ src/lib/localSave.test.ts > localSave > clamps level affection and negative local event progress 0ms
+ ✓ src/lib/localSave.test.ts > localSave > deduplicates duplicate decorations duplicate placement and duplicate claimed keys 1ms
+ ✓ src/game/entities/AquariumTank.test.ts > AquariumTank > defines vector render metadata for every decoration 1ms
+ ✓ src/game/entities/AquariumTank.test.ts > AquariumTank > renders placed decorations as vector graphics behind creatures 3ms
+ ✓ src/game/entities/AquariumTank.test.ts > AquariumTank > does not render unowned decorations dropped by save parsing 5ms
+ ✓ src/game/entities/AquariumTank.test.ts > AquariumTank > does not render disallowed-slot decorations dropped by save parsing 1ms
+ ✓ src/game/ui/CatCollectionPanel.test.ts > CatCollectionPanel > panel renders level affection bonus preview and training action behavior 24ms
+ ✓ src/game/ui/CatCollectionPanel.test.ts > CatCollectionPanel > panel disables training when research is insufficient 1ms
+ ✓ src/game/ui/CatCollectionPanel.test.ts > CatCollectionPanel > panel disables training at the level cap 1ms
+ ✓ src/game/ui/EquipmentPanel.test.ts > EquipmentPanel > panel renders current level, next bonus, cost, and upgrade action 21ms
+ ✓ src/game/ui/EquipmentPanel.test.ts > EquipmentPanel > oxygen tank next bonus displays oxygen without non-matching depth scaling 2ms
+ ✓ src/game/ui/EquipmentPanel.test.ts > EquipmentPanel > successful upgrade action spends shell coins and rerenders the next level 3ms
+ ✓ src/game/ui/EquipmentPanel.test.ts > EquipmentPanel > non-owned block disables the panel action without mutating state 1ms
+ ✓ src/game/ui/EquipmentPanel.test.ts > EquipmentPanel > insufficient shells block disables the panel action without mutating state 1ms
+ ✓ src/game/ui/EquipmentPanel.test.ts > EquipmentPanel > level cap block disables the panel action without mutating state 2ms
+ ✓ src/game/ui/CreatureDexPanel.test.ts > CreatureDexPanel > shows collection milestone progress and claim state in the dex 30ms
+ ✓ src/game/ui/CreatureDexPanel.test.ts > CreatureDexPanel > does not show duplicate discoveries as claimable milestone progress 2ms
+ ✓ src/game/ui/CreatureDexPanel.test.ts > CreatureDiscoveryModal > surfaces milestone progress after a new creature discovery 6ms
+ ✓ src/game/ui/ExpeditionPanel.test.ts > ExpeditionPanel > renders preview values that match system calculations for two loadouts 27ms
+ ✓ src/game/ui/AquariumPanel.test.ts > AquariumPanel > renders owned and locked decorations in a compact subsection 28ms
+ ✓ src/game/ui/AquariumPanel.test.ts > AquariumPanel > removes a placed decoration without losing ownership 11ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > tracks local train-cat progress when starting an expedition 2ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > increases affection and local event progress when an expedition is completed 1ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > completeExpedition caps affection at one hundred when production completion grants affection 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > grants bonus local progress and milestone readiness when a discovery completes 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > prevents local event reward claim duplication 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > keeps a low-depth loadout blocked until the tested cat progression path is applied 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > keeps the one-active-expedition guard after progression unlocks a route 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > uses progression-aware helpers for preview duration discovery and rewards 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > successful training spends research raises level grants affection and updates the effective bonus 2ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > insufficient research training is a no-op 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > level cap training is a no-op 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > training cost and result follow the shared progression economy source of truth 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > computed bonus adds level and affection growth only to the cat specialty 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > persistence parse keeps trained cat progress after reload 3ms
+ ✓ src/lib/saveMerge.test.ts > saveMerge > merges progression conflicts with clamps unions event progress and newer placements 2ms
+ ✓ src/lib/saveMerge.test.ts > saveMerge > drops unowned placed decorations at the save merge boundary 0ms
+ ✓ src/lib/saveMerge.test.ts > saveMerge > drops disallowed-slot placed decorations at the save merge boundary 0ms
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > purchases a decoration once when shells are sufficient 1ms
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > blocks placement for unowned decorations 0ms
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > places owned decorations and applies passive income only while placed 0ms
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > rejects duplicate placement of the same decoration 0ms
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > replaces an occupied slot without refunding the removed decoration 0ms
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > preserves decoration ownership and placement through save parsing 2ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > calculates passive shells from level, collection count, and rarity bonuses 1ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > spends shells and increases the aquarium level when the upgrade is affordable 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > rejects an upgrade without mutating state when shells are insufficient 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > adds shell income only from placed decorations, not from owned-only decoration state 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > does not count unowned placements dropped by save parsing 3ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > does not count disallowed-slot placements dropped by save parsing 1ms
+ ✓ src/game/systems/CollectionMilestoneSystem.test.ts > CollectionMilestoneSystem > defines collection milestones at discovered creature counts 3 6 9 and 12 4ms
+ ✓ src/game/systems/CollectionMilestoneSystem.test.ts > CollectionMilestoneSystem > makes milestones claimable from unique discovered creature count 1ms
+ ✓ src/game/systems/CollectionMilestoneSystem.test.ts > CollectionMilestoneSystem > grants shells research and decoration ownership exactly once 0ms
+ ✓ src/game/systems/CollectionMilestoneSystem.test.ts > CollectionMilestoneSystem > does not duplicate decoration ownership when the unlock was already owned 0ms
+ ✓ src/game/systems/CollectionMilestoneSystem.test.ts > CollectionMilestoneSystem > persists claimed milestone state through the save parser boundary 2ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > successful upgrade spends shell coins, increases level, and improves depth stats 1ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > non-owned block leaves shell coins and equipment levels unchanged 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > insufficient shells block leaves shell coins and equipment levels unchanged 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > level cap block leaves shell coins and equipment levels unchanged 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > uses level costs and upgraded oxygen and camera discovery bonuses 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > camera no depth/oxygen scaling when upgraded 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > oxygen tank no depth scaling when upgraded 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > diving suit preserves base oxygen without level scaling 0ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > calculates offline shells from aquarium income and elapsed seconds 1ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > caps elapsed offline time at two hours 0ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > calculates expedition rewards when equipment and a discovery bonus apply 1ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > scales expedition rewards by cat growth and equipment level progression 0ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > keeps a no-discovery reward nullable when no creature is found 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > rolls an undiscovered creature when the chance roll succeeds 1ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > returns null when every possible creature is already discovered 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > caps discovery chance at the current maximum 0ms
+
+ Test Files  17 passed (17)
+      Tests  78 passed (78)
+   Start at  01:59:53
+   Duration  1.24s (transform 623ms, setup 0ms, collect 2.23s, tests 229ms, environment 1.82s, prepare 1.17s)
+
+
+> cat-undersea-expedition@0.1.0 typecheck
+> tsc --noEmit
+
+PURE_LOC apps/web/src/game/systems/CollectionMilestoneSystem.ts 63
+PURE_LOC apps/web/src/game/systems/CollectionMilestoneSystem.test.ts 82
+PURE_LOC apps/web/src/game/ui/CollectionMilestoneSection.ts 66
+PURE_LOC apps/web/src/game/ui/CreatureDexPanel.ts 44
+PURE_LOC apps/web/src/game/ui/CreatureDexPanel.test.ts 77
+PURE_LOC apps/web/src/game/ui/CreatureDiscoveryModal.ts 60
+PASS touched file pure LOC scan
+PASS touched file strict TS escape scan
+NODE_MODULES_STATUS clean: git status --short --untracked-files=all apps/web/node_modules produced no output
+CLEANUP no dev or preview servers were started for Todo 8

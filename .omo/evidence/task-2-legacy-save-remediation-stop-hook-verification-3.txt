@@ -1,0 +1,231 @@
+StopHookVerification {
+  hook_run_id: "subagent-stop:20:/Users/hanseunghun/.codex/plugins/cache/sisyphuslabs/omo/4.13.0/hooks/subagent-stop-verifying-lazycodex-executor-evidence.json",
+  attempt: 3,
+  task: "Todo 2 legacy-save remediation",
+  verdict: "verified",
+  requested_primary_evidence: ".omo/evidence/task-2-legacy-save-remediation-catsnsoup-inspired-progression.txt",
+  verification_evidence: ".omo/evidence/task-2-legacy-save-remediation-stop-hook-verification-3.txt"
+}
+
+Fresh direct verification:
+
+1. Requested primary evidence file exists, is non-empty, and contains DoneClaim plus the named true legacy-save observable.
+Command:
+```bash
+wc -l .omo/evidence/task-2-legacy-save-remediation-catsnsoup-inspired-progression.txt && rg -n "DoneClaim|migrates a true pre-Todo-2 legacy save missing every progression field to defaults|Status: 0" .omo/evidence/task-2-legacy-save-remediation-catsnsoup-inspired-progression.txt
+```
+Status: 0
+Output:
+```text
+     275 .omo/evidence/task-2-legacy-save-remediation-catsnsoup-inspired-progression.txt
+1:DoneClaim {
+33:- Binary observable: Vitest exits 0 and output includes `migrates a true pre-Todo-2 legacy save missing every progression field to defaults`.
+37:   135	  it("migrates a true pre-Todo-2 legacy save missing every progression field to defaults", () => {
+110:Status: 0
+125: ✓ src/lib/localSave.test.ts > localSave > migrates a true pre-Todo-2 legacy save missing every progression field to defaults 1ms
+141:Status: 0
+166: ✓ src/lib/localSave.test.ts > localSave > migrates a true pre-Todo-2 legacy save missing every progression field to defaults 2ms
+182:Status: 0
+194:Status: 0
+204:Status: 0
+219: ✓ src/lib/localSave.test.ts > localSave > migrates a true pre-Todo-2 legacy save missing every progression field to defaults 1ms
+235:Status: 0
+246:Status: 0
+```
+Judgment: pass.
+
+2. Focused save-boundary test rerun.
+Command:
+```bash
+cd "/Users/hanseunghun/cod25new/01. idle-heal/apps/web" && npm run test -- --run src/lib/localSave.test.ts src/lib/saveMerge.test.ts --reporter=verbose
+```
+Status: 0
+Output:
+```text
+> cat-undersea-expedition@0.1.0 test
+> vitest --run src/lib/localSave.test.ts src/lib/saveMerge.test.ts --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/lib/saveMerge.test.ts > saveMerge > merges progression conflicts with clamps unions event progress and newer placements 7ms
+ ✓ src/lib/localSave.test.ts > localSave > round-trips the current persisted game state 39ms
+ ✓ src/lib/localSave.test.ts > localSave > normalizes duplicate and unknown keys without rejecting the save 1ms
+ ✓ src/lib/localSave.test.ts > localSave > removes corrupt JSON from storage without throwing 0ms
+ ✓ src/lib/localSave.test.ts > localSave > removes schema-invalid saves from storage without throwing 7ms
+ ✓ src/lib/localSave.test.ts > localSave > preserves save metadata defaults when optional timestamps are absent 2ms
+ ✓ src/lib/localSave.test.ts > localSave > migrates a true pre-Todo-2 legacy save missing every progression field to defaults 1ms
+ ✓ src/lib/localSave.test.ts > localSave > filters unknown progression keys at the save boundary 2ms
+ ✓ src/lib/localSave.test.ts > localSave > clamps level affection and negative local event progress 0ms
+ ✓ src/lib/localSave.test.ts > localSave > deduplicates duplicate decorations duplicate placement and duplicate claimed keys 1ms
+
+ Test Files  2 passed (2)
+      Tests  10 passed (10)
+   Start at  23:19:59
+   Duration  834ms (transform 223ms, setup 0ms, collect 529ms, tests 63ms, environment 0ms, prepare 259ms)
+```
+Judgment: pass. Binary observable includes the exact named true legacy-save test.
+
+3. Full Vitest rerun.
+Command:
+```bash
+cd "/Users/hanseunghun/cod25new/01. idle-heal/apps/web" && npm run test -- --run --reporter=verbose
+```
+Status: 0
+Output:
+```text
+> cat-undersea-expedition@0.1.0 test
+> vitest --run --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > calculates expedition rewards when equipment and a discovery bonus apply 8ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > keeps a no-discovery reward nullable when no creature is found 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > rolls an undiscovered creature when the chance roll succeeds 1ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > returns null when every possible creature is already discovered 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > caps discovery chance at the current maximum 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > calculates passive shells from level, collection count, and rarity bonuses 3ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > spends shells and increases the aquarium level when the upgrade is affordable 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > rejects an upgrade without mutating state when shells are insufficient 0ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > calculates offline shells from aquarium income and elapsed seconds 1ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > caps elapsed offline time at two hours 0ms
+ ✓ src/lib/saveMerge.test.ts > saveMerge > merges progression conflicts with clamps unions event progress and newer placements 2ms
+ ✓ src/lib/localSave.test.ts > localSave > round-trips the current persisted game state 6ms
+ ✓ src/lib/localSave.test.ts > localSave > normalizes duplicate and unknown keys without rejecting the save 2ms
+ ✓ src/lib/localSave.test.ts > localSave > removes corrupt JSON from storage without throwing 0ms
+ ✓ src/lib/localSave.test.ts > localSave > removes schema-invalid saves from storage without throwing 1ms
+ ✓ src/lib/localSave.test.ts > localSave > preserves save metadata defaults when optional timestamps are absent 4ms
+ ✓ src/lib/localSave.test.ts > localSave > migrates a true pre-Todo-2 legacy save missing every progression field to defaults 2ms
+ ✓ src/lib/localSave.test.ts > localSave > filters unknown progression keys at the save boundary 1ms
+ ✓ src/lib/localSave.test.ts > localSave > clamps level affection and negative local event progress 0ms
+ ✓ src/lib/localSave.test.ts > localSave > deduplicates duplicate decorations duplicate placement and duplicate claimed keys 3ms
+
+ Test Files  6 passed (6)
+      Tests  20 passed (20)
+   Start at  23:19:59
+   Duration  771ms (transform 396ms, setup 0ms, collect 1.25s, tests 43ms, environment 1ms, prepare 601ms)
+```
+Judgment: pass.
+
+4. Typecheck rerun.
+Command:
+```bash
+cd "/Users/hanseunghun/cod25new/01. idle-heal/apps/web" && npm run typecheck
+```
+Status: 0
+Output:
+```text
+> cat-undersea-expedition@0.1.0 typecheck
+> tsc --noEmit
+```
+Judgment: pass.
+
+5. Scoped node_modules status.
+Command:
+```bash
+cd "/Users/hanseunghun/cod25new/01. idle-heal" && git status --short --untracked-files=all apps/web/node_modules
+```
+Status: 0
+Output:
+```text
+```
+Judgment: pass. No node_modules changes.
+
+6. Source proof for true legacy fixture and deterministic default assertions.
+Command:
+```bash
+nl -ba apps/web/src/lib/localSave.test.ts | sed -n '135,188p'
+```
+Status: 0
+Output:
+```text
+   135	  it("migrates a true pre-Todo-2 legacy save missing every progression field to defaults", () => {
+   136	    // Given: a literal old-shape save containing only pre-Todo-2 persisted fields.
+   137	    const legacySave = {
+   138	      shellCoins: 80,
+   139	      researchPoints: 0,
+   140	      aquariumLevel: 1,
+   141	      discoveredCreatureKeys: [],
+   142	      ownedCatKeys: ["naro"],
+   143	      ownedEquipmentKeys: ["beginner-diving-suit", "small-oxygen-tank", "underwater-camera"],
+   144	      activeExpedition: null,
+   145	      lastSavedAt: 1_000,
+   146	      updatedAt: 1_100,
+   147	      lastCalculatedAt: 1_200,
+   148	      reducedMotion: false,
+   149	      language: "ko",
+   150	    }
+   151	    const storage = new MemoryStorage()
+   152	    storage.setItem(saveKey, JSON.stringify(legacySave))
+   153	    expect(
+   154	      ["catProgress", "equipmentLevels", "ownedDecorationKeys", "placedDecorations", "claimedMilestoneKeys", "localEventProgress"].some((field) => field in legacySave),
+   155	    ).toBe(false)
+   156	
+   157	    // When: the save crosses both parser boundaries.
+   158	    const parsed = parsePersistedGameState(legacySave)
+   159	    const loaded = loadLocalSave(storage)
+   160	    if (parsed === null) {
+   161	      throw new Error("Expected legacy save payload to parse")
+   162	    }
+   163	    if (loaded === null) {
+   164	      throw new Error("Expected legacy save payload to load")
+   165	    }
+   166	
+   167	    // Then: every Todo 2 progression field is filled with deterministic defaults.
+   168	    for (const save of [parsed, loaded]) {
+   169	      expect(save.catProgress).toEqual({
+   170	        naro: { level: 1, affection: 0 },
+   171	        momo: { level: 1, affection: 0 },
+   172	        bibi: { level: 1, affection: 0 },
+   173	      })
+   174	      expect(save.equipmentLevels).toEqual({
+   175	        "beginner-diving-suit": 1,
+   176	        "small-oxygen-tank": 1,
+   177	        "underwater-camera": 1,
+   178	      })
+   179	      expect(save.ownedDecorationKeys).toEqual([])
+   180	      expect(save.placedDecorations).toEqual([])
+   181	      expect(save.claimedMilestoneKeys).toEqual([])
+   182	      expect(save.localEventProgress).toEqual({
+   183	        "first-coral-patrol": { progress: 0, claimed: false },
+   184	        "curious-diver-training": { progress: 0, claimed: false },
+   185	        "cozy-tank-corner": { progress: 0, claimed: false },
+   186	      })
+   187	    }
+   188	  })
+```
+Judgment: pass.
+
+7. Edited test file size audit.
+Command:
+```bash
+awk '!/^[[:space:]]*$/ && !/^[[:space:]]*(\/\/|#|--)/' apps/web/src/lib/localSave.test.ts | wc -l
+```
+Status: 0
+Output:
+```text
+     246
+```
+Judgment: pass.
+
+8. Scoped changed files before this attempt-3 evidence file.
+Command:
+```bash
+git status --short -- apps/web/src/lib/localSave.test.ts .omo/evidence/task-2-legacy-save-remediation-catsnsoup-inspired-progression.txt .omo/evidence/task-2-legacy-save-remediation-stop-hook-verification-1.txt .omo/evidence/task-2-legacy-save-remediation-stop-hook-verification-2.txt
+```
+Status: 0
+Output:
+```text
+ M apps/web/src/lib/localSave.test.ts
+?? .omo/evidence/task-2-legacy-save-remediation-catsnsoup-inspired-progression.txt
+?? .omo/evidence/task-2-legacy-save-remediation-stop-hook-verification-1.txt
+?? .omo/evidence/task-2-legacy-save-remediation-stop-hook-verification-2.txt
+```
+Judgment: pass. The expected test and evidence artifacts are present; this attempt-3 evidence file is created after that status command.
+
+Final judgment:
+- The requested primary evidence file is visible, non-empty, and contains the original DoneClaim and command receipts.
+- Fresh attempt-3 focused/full/typecheck/status commands all exited 0.
+- The exact named legacy-save test proves a literal old-shape fixture omits all six Todo 2 progression fields and parses/loads to deterministic defaults.
+- No production code was changed.

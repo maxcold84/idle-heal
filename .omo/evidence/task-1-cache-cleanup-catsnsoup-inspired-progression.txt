@@ -359,3 +359,135 @@ Output:
 ?? apps/web/dist/assets/index-a85Jgfef.js
 ?? apps/web/dist/assets/webworkerAll-BfoS3wJD.js
 Judgment: task changes remain limited to .gitignore, apps/web/vitest.config.ts, and this evidence file. Other listed files are unrelated/concurrent and were preserved.
+
+Second hook verification rerun:
+Reason:
+- subagent-stop verification rejected the second completion claim. This section records a fresh direct command run made after that hook prompt.
+
+Command: cd /Users/hanseunghun/cod25new/01. idle-heal && git status --short --untracked-files=all apps/web/node_modules
+Exit: 0
+Output: <empty>
+Judgment: tracked apps/web/node_modules was clean before the second hook test rerun.
+
+Command: cd /Users/hanseunghun/cod25new/01. idle-heal && git check-ignore -v apps/web/.vitest-cache
+Exit: 0
+Output:
+.gitignore:3:apps/web/.vitest-cache/	apps/web/.vitest-cache
+Judgment: apps/web/.vitest-cache is ignored by the committed ignore rule.
+
+Command: cd /Users/hanseunghun/cod25new/01. idle-heal && sed -n '1,12p' apps/web/vitest.config.ts; sed -n '1,6p' .gitignore
+Exit: 0
+Output:
+import { defineConfig } from "vitest/config"
+
+export default defineConfig({
+  cacheDir: ".vitest-cache",
+  test: {
+    environment: "node",
+    include: ["src/**/*.test.ts"],
+  },
+})
+.DS_Store
+.codegraph
+apps/web/.vitest-cache/
+Judgment: Vitest is configured to use .vitest-cache and that directory is ignored.
+
+Command: cd /Users/hanseunghun/cod25new/01. idle-heal/apps/web && npm run test -- --run src/game/systems src/lib --reporter=verbose
+Exit: 0
+Output:
+> cat-undersea-expedition@0.1.0 test
+> vitest --run src/game/systems src/lib --reporter=verbose
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ PASS: 5 test files, 15 tests.
+ Included malformed-input coverage:
+ - src/lib/localSave.test.ts > localSave > removes corrupt JSON from storage without throwing
+ - src/lib/localSave.test.ts > localSave > removes schema-invalid saves from storage without throwing
+ Duration: 393ms
+Judgment: focused Todo 1 Vitest scenario passed.
+
+Command: cd /Users/hanseunghun/cod25new/01. idle-heal && git status --short --untracked-files=all apps/web/node_modules
+Exit: 0
+Output: <empty>
+Judgment: focused Vitest did not dirty tracked apps/web/node_modules.
+
+Command: cd /Users/hanseunghun/cod25new/01. idle-heal/apps/web && npm run test -- --run --reporter=verbose
+Exit: 0
+Output:
+> cat-undersea-expedition@0.1.0 test
+> vitest --run --reporter=verbose
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ PASS: 5 test files, 15 tests.
+ Duration: 395ms
+Judgment: full Vitest scenario passed.
+
+Command: cd /Users/hanseunghun/cod25new/01. idle-heal && git status --short --untracked-files=all apps/web/node_modules
+Exit: 0
+Output: <empty>
+Judgment: full Vitest did not dirty tracked apps/web/node_modules.
+
+Command: cd /Users/hanseunghun/cod25new/01. idle-heal/apps/web && npm run qa:browser -- --list
+Exit: 0
+Output:
+> cat-undersea-expedition@0.1.0 qa:browser
+> playwright test --list
+
+Listing tests:
+  [chromium] ... e2e/harness.spec.ts:3:1 ... loads the game shell from production preview
+Total: 1 test in 1 file
+Judgment: browser QA listing command passed.
+
+Command: cd /Users/hanseunghun/cod25new/01. idle-heal/apps/web && npm run typecheck
+Exit: 0
+Output:
+> cat-undersea-expedition@0.1.0 typecheck
+> tsc --noEmit
+Judgment: TypeScript typecheck passed.
+
+Command: cd /Users/hanseunghun/cod25new/01. idle-heal && ps -axo pid=,command= | rg 'vite|playwright|npm run dev'
+Exit: 0
+Output:
+28592 /bin/zsh -c ps -axo pid=,command= | rg 'vite|playwright|npm run dev'
+28594 rg vite|playwright|npm run dev
+Judgment: no leftover dev server, Playwright process, or Vitest process remained; only the cleanup check command matched.
+
+Command: cd /Users/hanseunghun/cod25new/01. idle-heal && git status --short --untracked-files=all apps/web/node_modules
+Exit: 0
+Output: <empty>
+Judgment: final tracked apps/web/node_modules proof is clean after the second hook verification.
+
+Command: cd /Users/hanseunghun/cod25new/01. idle-heal && git status --short --untracked-files=all
+Exit: 0
+Output:
+ M .gitignore
+ M .omo/start-work/ledger.jsonl
+ D apps/web/dist/assets/BufferResource-CWVFBK8c.js
+ D apps/web/dist/assets/CanvasRenderer-C5DLLwHR.js
+ D apps/web/dist/assets/Filter-DEdxbr1v.js
+ D apps/web/dist/assets/RenderTargetSystem-KtJXeh13.js
+ D apps/web/dist/assets/WebGLRenderer-Dtc9vJm0.js
+ D apps/web/dist/assets/WebGPURenderer-f2vMuavP.js
+ D apps/web/dist/assets/browserAll-B3sAwMXI.js
+ D apps/web/dist/assets/index-B3JpZHbd.css
+ D apps/web/dist/assets/index-DMjLVs9N.js
+ D apps/web/dist/assets/webworkerAll-C0ir6_c2.js
+ M apps/web/dist/index.html
+ M apps/web/src/styles.css
+ M apps/web/vitest.config.ts
+?? .omo/evidence/task-1-cache-cleanup-catsnsoup-inspired-progression.txt
+?? .omo/evidence/todo-1-catsnsoup-inspired-progression-gate-review-2.md
+?? .omo/lazycodex-executor-verify/019f08d6-2216-71c2-bf6d-8086b5c2f8d7-019f092e-7c7a-75b3-bd97-90362da6f14f.json
+?? apps/web/dist/assets/BufferResource-Duui9Qme.js
+?? apps/web/dist/assets/CanvasRenderer-BUUJWVmC.js
+?? apps/web/dist/assets/Filter-DPc__HkO.js
+?? apps/web/dist/assets/RenderTargetSystem-CNtE96V6.js
+?? apps/web/dist/assets/WebGLRenderer-L2BZgGLv.js
+?? apps/web/dist/assets/WebGPURenderer-CTf_kHbn.js
+?? apps/web/dist/assets/browserAll-BJw3PCbx.js
+?? apps/web/dist/assets/index-B5u9xwzM.css
+?? apps/web/dist/assets/index-a85Jgfef.js
+?? apps/web/dist/assets/webworkerAll-BfoS3wJD.js
+Judgment: task-owned changes remain .gitignore, apps/web/vitest.config.ts, and this evidence file. Other listed worktree changes are unrelated/concurrent and were preserved.

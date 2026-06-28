@@ -1,0 +1,43 @@
+Surface: repo-root postchecks for browser artifact freshness, listener cleanup, dirty node_modules, screenshot artifacts
+Started: 2026-06-28T12:49:35+09:00
+
+Invocation: cat .omo/evidence/playwright-task-1/.last-run.json
+{
+  "status": "passed",
+  "failedTests": []
+}
+EXIT_STATUS_LAST_RUN_CAT=0
+
+Invocation: lsof -nP -iTCP:4173 -sTCP:LISTEN
+
+EXIT_STATUS_LSOF_4173=1 (1 means no listener found)
+
+Invocation: git status --short --untracked-files=all apps/web/node_modules
+
+EXIT_STATUS_NODE_MODULES_STATUS=0
+
+Invocation: test -s .omo/evidence/task-12-catsnsoup-desktop.png
+EXIT_STATUS_TEST_S_task-12-catsnsoup-desktop.png=0
+Invocation: sips -g pixelWidth -g pixelHeight .omo/evidence/task-12-catsnsoup-desktop.png
+/Users/hanseunghun/cod25new/01. idle-heal/.omo/evidence/task-12-catsnsoup-desktop.png
+  pixelWidth: 1280
+  pixelHeight: 800
+EXIT_STATUS_SIPS_task-12-catsnsoup-desktop.png=0
+
+Invocation: test -s .omo/evidence/task-12-catsnsoup-mobile.png
+EXIT_STATUS_TEST_S_task-12-catsnsoup-mobile.png=0
+Invocation: sips -g pixelWidth -g pixelHeight .omo/evidence/task-12-catsnsoup-mobile.png
+/Users/hanseunghun/cod25new/01. idle-heal/.omo/evidence/task-12-catsnsoup-mobile.png
+  pixelWidth: 375
+  pixelHeight: 812
+EXIT_STATUS_SIPS_task-12-catsnsoup-mobile.png=0
+
+Invocation: test -s .omo/evidence/task-12-legacy-migration.png
+EXIT_STATUS_TEST_S_task-12-legacy-migration.png=0
+Invocation: sips -g pixelWidth -g pixelHeight .omo/evidence/task-12-legacy-migration.png
+/Users/hanseunghun/cod25new/01. idle-heal/.omo/evidence/task-12-legacy-migration.png
+  pixelWidth: 1280
+  pixelHeight: 720
+EXIT_STATUS_SIPS_task-12-legacy-migration.png=0
+
+Finished: 2026-06-28T12:49:36+09:00

@@ -1,0 +1,95 @@
+DoneClaim: Todo 5 - Add equipment upgrade levels and costs
+Date: 2026-06-27
+
+changed_files:
+- apps/web/src/game/systems/EquipmentUpgradeSystem.ts
+- apps/web/src/game/systems/EquipmentUpgradeSystem.test.ts
+- apps/web/src/game/ui/EquipmentPanel.ts
+- apps/web/src/game/ui/EquipmentPanel.test.ts
+- apps/web/src/game/i18nTypes.ts
+- apps/web/src/game/i18nCatalog.ts
+
+observed_existing_inputs:
+- apps/web/src/game/data/progressionEconomy.ts was already untracked before Todo 5 edits and already contained the required equipment formulas:
+  - beginner-diving-suit: 30 + 18 * (currentLevel - 1)
+  - small-oxygen-tank: 28 + 16 * (currentLevel - 1)
+  - underwater-camera: 24 + 14 * (currentLevel - 1)
+  - depth/oxygen level bonus: 2 * (level - 1)
+  - camera discovery bonus: 0.015 * (level - 1)
+
+success_criteria:
+- Scenario: successful upgrade spend/level/stat
+  Invocation: cd apps/web && npm run test -- --run src/game/systems/EquipmentUpgradeSystem.test.ts src/game/ui/EquipmentPanel.test.ts --reporter=verbose
+  Binary observable: PASS EquipmentUpgradeSystem > successful upgrade spends shell coins, increases level, and improves depth stats
+  Artifact: .omo/evidence/task-5-catsnsoup-inspired-progression.txt
+- Scenario: non-owned equipment block
+  Invocation: cd apps/web && npm run test -- --run src/game/systems/EquipmentUpgradeSystem.test.ts src/game/ui/EquipmentPanel.test.ts --reporter=verbose
+  Binary observable: PASS EquipmentUpgradeSystem > non-owned block leaves shell coins and equipment levels unchanged; PASS EquipmentPanel > non-owned block disables the panel action without mutating state
+  Artifact: .omo/evidence/task-5-catsnsoup-inspired-progression.txt
+- Scenario: insufficient shell coin block
+  Invocation: cd apps/web && npm run test -- --run src/game/systems/EquipmentUpgradeSystem.test.ts src/game/ui/EquipmentPanel.test.ts --reporter=verbose
+  Binary observable: PASS EquipmentUpgradeSystem > insufficient shells block leaves shell coins and equipment levels unchanged; PASS EquipmentPanel > insufficient shells block disables the panel action without mutating state
+  Artifact: .omo/evidence/task-5-catsnsoup-inspired-progression.txt
+- Scenario: level cap block
+  Invocation: cd apps/web && npm run test -- --run src/game/systems/EquipmentUpgradeSystem.test.ts src/game/ui/EquipmentPanel.test.ts --reporter=verbose
+  Binary observable: PASS EquipmentUpgradeSystem > level cap block leaves shell coins and equipment levels unchanged; PASS EquipmentPanel > level cap block disables the panel action without mutating state
+  Artifact: .omo/evidence/task-5-catsnsoup-inspired-progression.txt
+- Scenario: formulas and effective bonuses
+  Invocation: cd apps/web && npm run test -- --run src/game/systems/EquipmentUpgradeSystem.test.ts src/game/ui/EquipmentPanel.test.ts --reporter=verbose
+  Binary observable: PASS EquipmentUpgradeSystem > uses level costs and upgraded oxygen and camera discovery bonuses
+  Artifact: .omo/evidence/task-5-catsnsoup-inspired-progression.txt
+- Scenario: EquipmentPanel current level, next bonus, cost, and upgrade action DOM proof
+  Invocation: cd apps/web && npm run test -- --run src/game/systems/EquipmentUpgradeSystem.test.ts src/game/ui/EquipmentPanel.test.ts --reporter=verbose
+  Binary observable: PASS EquipmentPanel > panel renders current level, next bonus, cost, and upgrade action; PASS EquipmentPanel > successful upgrade action spends shell coins and rerenders the next level
+  Artifact: .omo/evidence/task-5-catsnsoup-inspired-progression.txt
+
+commands:
+- RED: cd apps/web && npm run test -- --run src/game/systems/EquipmentUpgradeSystem.test.ts src/game/ui/EquipmentPanel.test.ts --reporter=verbose
+  Status: FAIL as expected before implementation. Missing ./EquipmentUpgradeSystem and panel lacked Next/Cost/action behavior.
+- FOCUSED: cd apps/web && npm run test -- --run src/game/systems/EquipmentUpgradeSystem.test.ts src/game/ui/EquipmentPanel.test.ts --reporter=verbose
+  Status: PASS. Test Files 2 passed. Tests 10 passed.
+- FULL: cd apps/web && npm run test -- --run --reporter=verbose
+  Status: FAIL. Todo 5 focused tests passed; suite failed in pre-existing/concurrent ExpeditionSystem local-event expectations:
+  - ExpeditionSystem > increases affection and local event progress when an expedition is completed: state.localEventProgress["completeCoralExpedition"] undefined
+  - ExpeditionSystem > grants bonus local progress and milestone readiness when a discovery completes: state.localEventProgress["completeCoralExpedition"] undefined
+- TYPECHECK: cd apps/web && npm run typecheck
+  Status: FAIL. Remaining errors are outside Todo 5 touched equipment files, in AquariumTank, AquariumSystem.test, EconomySystem, ExpeditionSystem, ExpeditionSystem.test, and AquariumPanel. The new EquipmentPanel.test helper error from the first typecheck run was fixed and did not recur.
+- STATUS: cd '/Users/hanseunghun/cod25new/01. idle-heal' && git status --short --untracked-files=all apps/web/node_modules
+  Status: PASS. Output empty; apps/web/node_modules unchanged/untracked status clean.
+
+manual_qa_channel:
+- CLI/UI DOM proof used Vitest happy-dom in apps/web/src/game/ui/EquipmentPanel.test.ts.
+- Named tests covered:
+  - panel renders current level, next bonus, cost, and upgrade action
+  - successful upgrade action spends shell coins and rerenders the next level
+  - non-owned block disables the panel action without mutating state
+  - insufficient shells block disables the panel action without mutating state
+  - level cap block disables the panel action without mutating state
+
+post_write_review:
+- Pure LOC:
+  - EquipmentUpgradeSystem.ts: 33
+  - EquipmentUpgradeSystem.test.ts: 68
+  - EquipmentPanel.ts: 161
+  - EquipmentPanel.test.ts: 91
+  - i18nTypes.ts: 194
+  - i18nCatalog.ts: 144
+  - progressionEconomy.ts: 214, observed only
+- Single responsibility: EquipmentUpgradeSystem owns equipment upgrade mutation; EquipmentPanel owns equipment panel DOM rendering/actions.
+- Boundary purity: no new external input boundary added.
+- Variant discrimination: EquipmentPanel upgrade status uses exhaustive switch.
+- Escape hatches: removed the prior string-to-EquipmentKey assertion from panel mutation path; no any/non-null assertion added.
+- Tests: new focused tests fail without the system/panel behavior and pass after implementation.
+
+cleanup_receipt:
+- No dev server was started.
+- No long-running exec session remains.
+- Process-list cleanup probes were blocked by environment permissions:
+  - pgrep -fl 'vite|vitest|npm run' failed: sysmond service not found / cannot get process list
+  - ps -axo pid,command failed: operation not permitted
+
+risks:
+- stale_state: progressionEconomy.ts and several progression files were already untracked/modified by other workers before this task; this claim records observed state and does not assert ownership of those changes.
+- dirty_worktree: worktree contains unrelated changes in cat, decoration, aquarium, expedition, save, docs, and .omo files. I did not revert or edit them except the narrow i18n additions needed by EquipmentPanel.
+- flaky_tests: focused Todo 5 tests passed consistently after implementation; full suite is not green due unrelated ExpeditionSystem failures.
+- misleading_success_output: full suite/typecheck failures are explicitly recorded above and not claimed as passing.

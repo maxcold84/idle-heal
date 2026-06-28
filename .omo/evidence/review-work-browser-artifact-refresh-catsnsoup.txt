@@ -1,0 +1,83 @@
+surface: browser QA via Playwright test runner
+cwd: /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+invocation: npm run qa:browser -- --project=chromium
+started_at: 2026-06-28T03:40:15Z
+
+> cat-undersea-expedition@0.1.0 qa:browser
+> playwright test --project=chromium
+
+
+[WebServer] (node:22175) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] error when starting preview server:
+[WebServer] Error: listen EPERM: operation not permitted 127.0.0.1:4173
+[WebServer]     at Server.setupListenHandle [as _listen2] (node:net:1915:21)
+[WebServer]     at listenInCluster (node:net:1994:12)
+[WebServer]     at node:net:2203:7
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+Error: Process from config.webServer was not able to start. Exit code: 1
+
+zsh:1: read-only variable: status
+observed_sandbox_command_exit_status_from_executor: 1
+
+--- narrow retry with local preview socket permission ---
+surface: browser QA via Playwright test runner
+cwd: /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+invocation: npm run qa:browser -- --project=chromium
+started_at: 2026-06-28T03:40:33Z
+
+> cat-undersea-expedition@0.1.0 qa:browser
+> playwright test --project=chromium
+
+
+[WebServer] (node:25387) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+
+(node:25543) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/4] [chromium] › e2e/harness.spec.ts:3:1 › loads the game shell from production preview
+[2/4] [chromium] › e2e/progression-flow.spec.ts:20:1 › full progression flow persists after reload
+[3/4] [chromium] › e2e/progression-flow.spec.ts:82:1 › legacy save missing progression fields migrates in browser storage
+[4/4] [chromium] › e2e/progression-panels.spec.ts:36:1 › responsive progression panels keep dense controls readable
+  4 passed (37.1s)
+finished_at: 2026-06-28T03:41:11Z
+exit_status: 0
+
+--- post-checks from repo root ---
+cwd: /Users/hanseunghun/cod25new/01. idle-heal
+invocation: cat .omo/evidence/playwright-task-1/.last-run.json
+output:
+{
+  "status": "passed",
+  "failedTests": []
+}
+exit_status: 0
+
+invocation: lsof -nP -iTCP:4173 -sTCP:LISTEN
+output: <empty; no listener>
+exit_status: 1
+
+invocation: git status --short --untracked-files=all apps/web/node_modules
+output: <empty>
+exit_status: 0
+
+invocation: test -s .omo/evidence/task-12-catsnsoup-desktop.png
+output: <empty>
+exit_status: 0
+
+invocation: test -s .omo/evidence/task-12-catsnsoup-mobile.png
+output: <empty>
+exit_status: 0
+
+invocation: stat -f '%Sm %z %N' .omo/evidence/playwright-task-1/.last-run.json .omo/evidence/review-work-browser-artifact-refresh-catsnsoup.txt .omo/evidence/task-12-catsnsoup-desktop.png .omo/evidence/task-12-catsnsoup-mobile.png
+output:
+Jun 28 12:41:11 2026 45 .omo/evidence/playwright-task-1/.last-run.json
+Jun 28 12:41:11 2026 2179 .omo/evidence/review-work-browser-artifact-refresh-catsnsoup.txt
+Jun 28 12:40:49 2026 89437 .omo/evidence/task-12-catsnsoup-desktop.png
+Jun 28 12:40:49 2026 72095 .omo/evidence/task-12-catsnsoup-mobile.png
+exit_status: 0

@@ -1,0 +1,167 @@
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run src/game/systems/DecorationSystem.test.ts src/game/systems/AquariumSystem.test.ts src/game/entities/AquariumTank.test.ts --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > calculates passive shells from level, collection count, and rarity bonuses 1ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > spends shells and increases the aquarium level when the upgrade is affordable 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > rejects an upgrade without mutating state when shells are insufficient 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > adds shell income only from placed decorations, not from owned-only decoration state 0ms
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > purchases a decoration once when shells are sufficient 1ms
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > blocks placement for unowned decorations 0ms
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > places owned decorations and applies passive income only while placed 0ms
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > rejects duplicate placement of the same decoration 0ms
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > replaces an occupied slot without refunding the removed decoration 0ms
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > preserves decoration ownership and placement through save parsing 4ms
+ ✓ src/game/entities/AquariumTank.test.ts > AquariumTank > defines vector render metadata for every decoration 1ms
+ ✓ src/game/entities/AquariumTank.test.ts > AquariumTank > renders placed decorations as vector graphics behind creatures 2ms
+
+ Test Files  3 passed (3)
+      Tests  12 passed (12)
+   Start at  23:44:21
+   Duration  463ms (transform 133ms, setup 0ms, collect 490ms, tests 13ms, environment 0ms, prepare 125ms)
+
+---
+Todo 7 additional verification summary
+
+RED observed before implementation:
+- Focused Todo 7 command failed because DecorationSystem did not exist, decoration metadata lacked theme/render fields, AquariumTank had no labeled vector decoration layer, and current placement semantics toggled same-slot placement.
+
+GREEN scenarios covered by focused command:
+- DecorationSystem purchase once: "purchases a decoration once when shells are sufficient"
+- Unowned placement block: "blocks placement for unowned decorations"
+- Place/remove/passive income: "places owned decorations and applies passive income only while placed"
+- Duplicate placement block: "rejects duplicate placement of the same decoration"
+- Occupied slot replacement/no-refund: "replaces an occupied slot without refunding the removed decoration"
+- Reload/persist: "preserves decoration ownership and placement through save parsing"
+- AquariumSystem passive integration: "adds shell income only from placed decorations, not from owned-only decoration state"
+- Render metadata/entity behavior: "defines vector render metadata for every decoration" and "renders placed decorations as vector graphics behind creatures"
+
+Additional UI scenario:
+- `cd apps/web && npm run test -- --run src/game/systems/DecorationSystem.test.ts src/game/systems/AquariumSystem.test.ts src/game/entities/AquariumTank.test.ts src/game/ui/AquariumPanel.test.ts --reporter=verbose`
+- Status: PASS, 14 tests. AquariumPanel renders owned/locked decorations and remove keeps ownership.
+
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > successful upgrade spends shell coins, increases level, and improves depth stats 3ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > non-owned block leaves shell coins and equipment levels unchanged 1ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > insufficient shells block leaves shell coins and equipment levels unchanged 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > level cap block leaves shell coins and equipment levels unchanged 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > uses level costs and upgraded oxygen and camera discovery bonuses 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > successful training spends research raises level grants affection and updates the effective bonus 2ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > insufficient research training is a no-op 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > level cap training is a no-op 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > computed bonus adds level and affection growth only to the cat specialty 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > expedition affection grant caps at one hundred 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > persistence parse keeps trained cat progress after reload 2ms
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > purchases a decoration once when shells are sufficient 1ms
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > blocks placement for unowned decorations 0ms
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > places owned decorations and applies passive income only while placed 0ms
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > rejects duplicate placement of the same decoration 0ms
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > replaces an occupied slot without refunding the removed decoration 0ms
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > preserves decoration ownership and placement through save parsing 8ms
+ ✓ src/lib/localSave.test.ts > localSave > round-trips the current persisted game state 4ms
+ ✓ src/lib/localSave.test.ts > localSave > normalizes duplicate and unknown keys without rejecting the save 1ms
+ ✓ src/lib/localSave.test.ts > localSave > removes corrupt JSON from storage without throwing 1ms
+ ✓ src/lib/localSave.test.ts > localSave > removes schema-invalid saves from storage without throwing 1ms
+ ✓ src/lib/localSave.test.ts > localSave > preserves save metadata defaults when optional timestamps are absent 0ms
+ ✓ src/lib/localSave.test.ts > localSave > migrates a true pre-Todo-2 legacy save missing every progression field to defaults 2ms
+ ✓ src/lib/localSave.test.ts > localSave > filters unknown progression keys at the save boundary 1ms
+ ✓ src/lib/localSave.test.ts > localSave > clamps level affection and negative local event progress 0ms
+ ✓ src/lib/localSave.test.ts > localSave > deduplicates duplicate decorations duplicate placement and duplicate claimed keys 1ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > calculates offline shells from aquarium income and elapsed seconds 1ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > caps elapsed offline time at two hours 0ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > calculates expedition rewards when equipment and a discovery bonus apply 2ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > scales expedition rewards by cat growth and equipment level progression 0ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > keeps a no-discovery reward nullable when no creature is found 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > tracks local train-cat progress when starting an expedition 3ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > increases affection and local event progress when an expedition is completed 1ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > grants bonus local progress and milestone readiness when a discovery completes 1ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > prevents local event reward claim duplication 0ms
+ ✓ src/game/ui/EquipmentPanel.test.ts > EquipmentPanel > panel renders current level, next bonus, cost, and upgrade action 28ms
+ ✓ src/game/ui/EquipmentPanel.test.ts > EquipmentPanel > successful upgrade action spends shell coins and rerenders the next level 4ms
+ ✓ src/game/ui/EquipmentPanel.test.ts > EquipmentPanel > non-owned block disables the panel action without mutating state 1ms
+ ✓ src/game/ui/EquipmentPanel.test.ts > EquipmentPanel > insufficient shells block disables the panel action without mutating state 1ms
+ ✓ src/game/ui/EquipmentPanel.test.ts > EquipmentPanel > level cap block disables the panel action without mutating state 3ms
+ ✓ src/game/ui/CatCollectionPanel.test.ts > CatCollectionPanel > panel renders level affection bonus preview and training action behavior 70ms
+ ✓ src/game/ui/CatCollectionPanel.test.ts > CatCollectionPanel > panel disables training when research is insufficient 11ms
+ ✓ src/game/ui/CatCollectionPanel.test.ts > CatCollectionPanel > panel disables training at the level cap 1ms
+ ✓ src/game/ui/AquariumPanel.test.ts > AquariumPanel > renders owned and locked decorations in a compact subsection 34ms
+ ✓ src/game/ui/AquariumPanel.test.ts > AquariumPanel > removes a placed decoration without losing ownership 17ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > calculates passive shells from level, collection count, and rarity bonuses 1ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > spends shells and increases the aquarium level when the upgrade is affordable 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > rejects an upgrade without mutating state when shells are insufficient 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > adds shell income only from placed decorations, not from owned-only decoration state 0ms
+ ✓ src/lib/saveMerge.test.ts > saveMerge > merges progression conflicts with clamps unions event progress and newer placements 5ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > rolls an undiscovered creature when the chance roll succeeds 1ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > returns null when every possible creature is already discovered 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > caps discovery chance at the current maximum 0ms
+ ✓ src/game/entities/AquariumTank.test.ts > AquariumTank > defines vector render metadata for every decoration 1ms
+ ✓ src/game/entities/AquariumTank.test.ts > AquariumTank > renders placed decorations as vector graphics behind creatures 5ms
+
+ Test Files  14 passed (14)
+      Tests  55 passed (55)
+   Start at  23:44:30
+   Duration  1.11s (transform 587ms, setup 0ms, collect 1.84s, tests 245ms, environment 1.19s, prepare 1.14s)
+
+
+> cat-undersea-expedition@0.1.0 typecheck
+> tsc --noEmit
+
+Requested cleanup/status command:
+- `cd /Users/hanseunghun/cod25new/01. idle-heal && git status --short --untracked-files=all apps/web/node_modules`
+- Status: PASS, no output; `apps/web/node_modules` unchanged.
+
+Process cleanup receipt:
+- No dev server was started for Todo 7.
+- `ps -ax -o pid,command | rg 'vite|vitest|playwright'` required escalation because sandbox blocked process listing.
+- Status: PASS; only the process-check command and `rg` itself matched.
+
+Changed files for Todo 7 ownership:
+- apps/web/src/game/data/decorations.ts
+- apps/web/src/game/systems/DecorationSystem.ts
+- apps/web/src/game/systems/DecorationSystem.test.ts
+- apps/web/src/game/systems/AquariumSystem.ts
+- apps/web/src/game/systems/AquariumSystem.test.ts
+- apps/web/src/game/entities/AquariumTank.ts
+- apps/web/src/game/entities/AquariumTank.test.ts
+- apps/web/src/game/ui/AquariumPanel.ts
+- apps/web/src/game/ui/AquariumPanel.test.ts
+
+Narrow shared typecheck repairs needed for validation:
+- apps/web/src/game/data/localEvents.ts
+- apps/web/src/game/data/collectionMilestones.ts
+- apps/web/src/game/data/progressionEconomy.ts
+- apps/web/src/game/systems/EconomySystem.ts
+- apps/web/src/game/systems/ExpeditionSystem.ts
+- apps/web/src/game/systems/ExpeditionSystem.test.ts
+
+LOC audit:
+- DecorationSystem.ts 92
+- DecorationSystem.test.ts 86
+- AquariumTank.ts 180
+- AquariumTank.test.ts 40
+- AquariumPanel.ts 245
+- AquariumPanel.test.ts 48
+- decorations.ts 114
+- AquariumSystem.ts 85
+- AquariumSystem.test.ts 59
+- progressionEconomy.ts 214
+- ExpeditionSystem.ts 356, pre-existing/shared progression surface remains oversized; Todo 7 only made type-narrowing repairs there to keep mandatory typecheck green.
+
+Adversarial classes recorded:
+- stale_state: full focused and full-suite tests rerun after implementation.
+- dirty_worktree: initial and final status showed many unrelated Todo 1-5 files; unrelated changes preserved.
+- flaky_tests: no sleeps or wall-clock waits added; Vitest runs repeated and passed.
+- misleading_success_output: focused proof, full suite, and typecheck were all run directly and captured here.
+
+Risks:
+- AquariumPanel is in the warning band at 245 pure LOC.
+- ExpeditionSystem is over the 250 pure LOC guideline from shared progression work; left structurally unchanged to avoid colliding with Todo 4/5/8/9 ownership.

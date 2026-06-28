@@ -1,0 +1,94 @@
+Task: Todo 12 browser flake remediation retry
+Date: 2026-06-28
+Worktree: /Users/hanseunghun/cod25new/01. idle-heal
+
+Changed files:
+- apps/web/playwright.config.ts
+- apps/web/e2e/progression-flow.spec.ts
+- apps/web/e2e/progression-panels.spec.ts
+
+Previous gate failure summary:
+- Rejection artifact: .omo/evidence/todo-12-gate-review-catsnsoup-inspired-progression.md
+- Failing invocation: cd apps/web && npm run qa:browser -- --project=chromium --repeat-each=2
+- Observed failure: FAIL, exit 1, 4 failed / 4 passed.
+- Failure class: Playwright global 30000ms test timeout while visible/clickable progression UI was already present.
+- Captured failure artifacts checked:
+  - .omo/evidence/playwright-task-1/e2e-progression-flow-full--f7728--flow-persists-after-reload-chromium/error-context.md
+  - .omo/evidence/playwright-task-1/e2e-progression-flow-full--f7728--flow-persists-after-reload-chromium-repeat1/error-context.md
+  - .omo/evidence/playwright-task-1/e2e-progression-panels-res-88fd2-eep-dense-controls-readable-chromium/error-context.md
+  - .omo/evidence/playwright-task-1/e2e-progression-panels-res-88fd2-eep-dense-controls-readable-chromium-repeat1/error-context.md
+
+Remediation:
+- Set Playwright browser QA workers to 1 in apps/web/playwright.config.ts to remove four-worker contention against the Vite preview/Pixi browser flow.
+- Kept Todo 12 assertions and scenarios intact; no tests skipped, deleted, or timeout-raised.
+- Tightened e2e menu helpers to wait for the clicked bottom-menu button to become aria-pressed=true and for the selected panel's expected heading, instead of accepting any visible panel.
+
+Verification:
+1. Scenario: repeat Chromium browser QA flakiness gate.
+   Invocation: cd apps/web && npm run qa:browser -- --project=chromium --repeat-each=2
+   Status: PASS, exit 0.
+   Binary observable: 8 passed (1.2m), Running 8 tests using 1 worker.
+   Captured artifact path: .omo/evidence/playwright-task-1/
+
+2. Scenario: single full Chromium browser QA remains green.
+   Invocation: cd apps/web && npm run qa:browser -- --project=chromium
+   Status: PASS, exit 0.
+   Binary observable: 4 passed (36.2s), Running 4 tests using 1 worker.
+   Captured artifact path: .omo/evidence/playwright-task-1/
+
+3. Scenario: unit and integration regression suite.
+   Invocation: cd apps/web && npm run test -- --run --reporter=verbose
+   Status: PASS, exit 0.
+   Binary observable: Test Files 19 passed (19); Tests 94 passed (94).
+   Captured artifact path: this ledger file.
+
+4. Scenario: TypeScript strict compile.
+   Invocation: cd apps/web && npm run typecheck
+   Status: PASS, exit 0.
+   Binary observable: tsc --noEmit completed with no diagnostics.
+   Captured artifact path: this ledger file.
+
+5. Scenario: production build after QA config/spec edits.
+   Invocation: cd apps/web && npm run build
+   Status: PASS, exit 0.
+   Binary observable: vite built 864 modules; emitted existing >500 kB chunk warning for index-CmJ1zJcc.js.
+   Captured artifact path: apps/web/dist/
+
+6. Scenario: pure LOC guard for touched non-data/catalog TS files.
+   Invocation: from repo root, for file in apps/web/playwright.config.ts apps/web/e2e/progression-flow.spec.ts apps/web/e2e/progression-panels.spec.ts; do count=$(awk '!/^[[:space:]]*$/ && !/^[[:space:]]*(\/\/|#|\/\*)/' "$file" | wc -l | tr -d ' '); printf '%s %s\n' "$count" "$file"; if [ "$count" -gt 250 ]; then exit 1; fi; done
+   Status: PASS, exit 0.
+   Binary observable: 25 apps/web/playwright.config.ts; 250 apps/web/e2e/progression-flow.spec.ts; 185 apps/web/e2e/progression-panels.spec.ts.
+   Captured artifact path: this ledger file.
+
+7. Scenario: strict TypeScript escape scan for touched TS files.
+   Invocation: from repo root, rg -n "as any|: any|@ts-ignore|@ts-expect-error|as unknown|\w!" apps/web/playwright.config.ts apps/web/e2e/progression-flow.spec.ts apps/web/e2e/progression-panels.spec.ts
+   Status: PASS by no matches, exit 1.
+   Binary observable: no output.
+   Captured artifact path: this ledger file.
+
+8. Scenario: screenshot artifact dimensions from browser QA.
+   Invocation: from repo root, sips -g pixelWidth -g pixelHeight .omo/evidence/task-12-catsnsoup-desktop.png .omo/evidence/task-12-catsnsoup-mobile.png .omo/evidence/task-12-legacy-migration.png .omo/evidence/task-11-mobile.png .omo/evidence/task-11-desktop.png
+   Status: PASS, exit 0.
+   Binary observable:
+   - .omo/evidence/task-12-catsnsoup-desktop.png: 1280x800
+   - .omo/evidence/task-12-catsnsoup-mobile.png: 375x812
+   - .omo/evidence/task-12-legacy-migration.png: 1280x720
+   - .omo/evidence/task-11-mobile.png: 375x812
+   - .omo/evidence/task-11-desktop.png: 1280x800
+   Captured artifact path: .omo/evidence/task-12-catsnsoup-desktop.png; .omo/evidence/task-12-catsnsoup-mobile.png; .omo/evidence/task-12-legacy-migration.png; .omo/evidence/task-11-mobile.png; .omo/evidence/task-11-desktop.png
+
+Cleanup receipt:
+- Invocation: from repo root, lsof -nP -iTCP:4173 -sTCP:LISTEN
+  Status: PASS by no listener, exit 1.
+  Binary observable: no output.
+- Invocation: from repo root, git status --short --untracked-files=all apps/web/node_modules
+  Status: PASS, exit 0.
+  Binary observable: no output.
+
+Dirty worktree note:
+- Existing broad dirty worktree and generated dist churn were present before this remediation.
+- Scope of remediation edits is limited to the three files listed above plus this evidence artifact.
+- Todo 12 remains unchecked in .omo/plans/catsnsoup-inspired-progression.md.
+
+Risk:
+- Browser QA is intentionally serialized now, so the suite is slower but stable under the required repeat-each=2 gate.

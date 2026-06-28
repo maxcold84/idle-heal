@@ -1,0 +1,75 @@
+Task: Todo 4 code-review blocker remediation
+Date: 2026-06-27
+
+Changed files:
+- apps/web/src/game/systems/CatProgressSystem.ts
+- apps/web/src/game/systems/CatProgressSystem.test.ts
+- apps/web/src/game/systems/ExpeditionSystem.test.ts
+
+Scenario 1: production expedition completion caps affection at 100
+- Invocation: cd apps/web && npm run test -- --run src/game/systems/CatProgressSystem.test.ts src/game/ui/CatCollectionPanel.test.ts src/game/systems/ExpeditionSystem.test.ts --reporter=verbose
+- Status: PASS after remediation, exit 0.
+- Binary observable: focused Vitest output includes "ExpeditionSystem > completeExpedition caps affection at one hundred when production completion grants affection" and all 14 focused tests passed.
+- Captured artifact path: .omo/evidence/task-4-remediation-catsnsoup-inspired-progression.txt
+
+Scenario 2: CatProgressSystem training cost/result use progressionEconomy as source of truth
+- Invocation: cd apps/web && npm run test -- --run src/game/systems/CatProgressSystem.test.ts src/game/ui/CatCollectionPanel.test.ts src/game/systems/ExpeditionSystem.test.ts --reporter=verbose
+- Status: PASS after remediation, exit 0.
+- Binary observable: focused Vitest output includes "CatProgressSystem > training cost and result follow the shared progression economy source of truth" and all 14 focused tests passed.
+- Captured artifact path: .omo/evidence/task-4-remediation-catsnsoup-inspired-progression.txt
+
+Scenario 3: obsolete CatProgress expedition-affection proof path removed
+- Invocation: rg "grantExpeditionAffection|addAffection|getCatTrainingCostForLevel|CAT_TRAINING_BASE_COST|CAT_TRAINING_COST_PER_LEVEL|CAT_TRAINING_AFFECTION_GAIN" apps/web/src/game/systems/CatProgressSystem.ts apps/web/src/game/systems/CatProgressSystem.test.ts apps/web/src/game/systems/ExpeditionSystem.test.ts -n
+- Status: PASS as absence proof, exit 1 with no matches.
+- Binary observable: command produced no matches for removed dead helper/API names in touched files.
+- Captured artifact path: .omo/evidence/task-4-remediation-catsnsoup-inspired-progression.txt
+
+Scenario 4: required full regression suite
+- Invocation: cd apps/web && npm run test -- --run --reporter=verbose
+- Status: FAIL, exit 1.
+- Binary observable: 58 passed, 5 failed. Failures are outside Todo 4 scope in decoration/save parsing and merge expectations:
+  - src/game/systems/AquariumSystem.test.ts > AquariumSystem > does not count unowned placements dropped by save parsing
+  - src/lib/localSave.test.ts > localSave > filters unknown progression keys at the save boundary
+  - src/lib/localSave.test.ts > localSave > drops unowned placed decorations at the save parse boundary
+  - src/lib/localSave.test.ts > localSave > deduplicates duplicate decorations duplicate placement and duplicate claimed keys
+  - src/lib/saveMerge.test.ts > saveMerge > drops unowned placed decorations at the save merge boundary
+- Captured artifact path: .omo/evidence/task-4-remediation-catsnsoup-inspired-progression.txt
+
+Scenario 5: TypeScript typecheck
+- Invocation: cd apps/web && npm run typecheck
+- Status: PASS, exit 0.
+- Binary observable: tsc --noEmit completed with no diagnostics.
+- Captured artifact path: .omo/evidence/task-4-remediation-catsnsoup-inspired-progression.txt
+
+Scenario 6: TypeScript no-excuse audit
+- Invocation: cd apps/web && NODE_PATH='/Users/hanseunghun/cod25new/01. idle-heal/apps/web/node_modules' bun run /Users/hanseunghun/.codex/plugins/cache/sisyphuslabs/omo/4.13.0/skills/programming/scripts/typescript/check-no-excuse-rules.ts src/game/systems/CatProgressSystem.ts src/game/systems/CatProgressSystem.test.ts src/game/systems/ExpeditionSystem.test.ts
+- Status: PASS, exit 0.
+- Binary observable: "No violations in 3 file(s)."
+- Captured artifact path: .omo/evidence/task-4-remediation-catsnsoup-inspired-progression.txt
+
+Scenario 7: changed-file size check
+- Invocation: awk nonblank/noncomment LOC on each touched file.
+- Status: PASS.
+- Binary observable:
+  - apps/web/src/game/systems/CatProgressSystem.ts: 119 pure LOC
+  - apps/web/src/game/systems/CatProgressSystem.test.ts: 118 pure LOC
+  - apps/web/src/game/systems/ExpeditionSystem.test.ts: 148 pure LOC
+- Captured artifact path: .omo/evidence/task-4-remediation-catsnsoup-inspired-progression.txt
+
+Scenario 8: requested node_modules status
+- Invocation: cd /Users/hanseunghun/cod25new/01. idle-heal && git status --short --untracked-files=all apps/web/node_modules
+- Status: PASS, exit 0.
+- Binary observable: no output; apps/web/node_modules has no reported git status changes.
+- Captured artifact path: .omo/evidence/task-4-remediation-catsnsoup-inspired-progression.txt
+
+Cleanup receipt:
+- No package installs were run.
+- No apps/web/node_modules changes were reported by the requested status command.
+- No background command sessions are running.
+- Did not edit equipment/decor docs or plan checkboxes.
+
+Risks and adversarial classes:
+- stale_state: mitigated by direct file inspection and running focused tests after remediation.
+- dirty_worktree: active; many pre-existing tracked/untracked changes were present before this task. The three touched task files were already untracked in this worktree, so normal git diff has no tracked baseline.
+- flaky_tests: focused Todo 4 suite passed twice in this turn. Full suite currently fails in unrelated decoration/save tests.
+- misleading_success_output: mitigated by adding the production-path ExpeditionSystem test and removing the unused CatProgress expedition-affection proof path.

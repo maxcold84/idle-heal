@@ -1,0 +1,504 @@
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run src/game/systems/ExpeditionSystem.test.ts src/game/systems/EconomySystem.test.ts --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > calculates expedition rewards when equipment and a discovery bonus apply 1ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > scales expedition rewards by cat growth and equipment level progression 0ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > keeps a no-discovery reward nullable when no creature is found 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > tracks local train-cat progress when starting an expedition 2ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > increases affection and local event progress when an expedition is completed 1ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > completeExpedition caps affection at one hundred when production completion grants affection 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > grants bonus local progress and milestone readiness when a discovery completes 1ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > prevents local event reward claim duplication 0ms
+
+ Test Files  2 passed (2)
+      Tests  8 passed (8)
+   Start at  00:49:20
+   Duration  321ms (transform 128ms, setup 0ms, collect 184ms, tests 6ms, environment 0ms, prepare 83ms)
+
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run src/game/systems/ExpeditionSystem.test.ts src/game/systems/EconomySystem.test.ts src/game/ui/ExpeditionPanel.test.ts --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > calculates expedition rewards when equipment and a discovery bonus apply 1ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > scales expedition rewards by cat growth and equipment level progression 0ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > keeps a no-discovery reward nullable when no creature is found 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > tracks local train-cat progress when starting an expedition 2ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > increases affection and local event progress when an expedition is completed 1ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > completeExpedition caps affection at one hundred when production completion grants affection 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > grants bonus local progress and milestone readiness when a discovery completes 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > prevents local event reward claim duplication 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > keeps a low-depth loadout blocked until the tested cat progression path is applied 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > keeps the one-active-expedition guard after progression unlocks a route 0ms
+ × src/game/ui/ExpeditionPanel.test.ts > ExpeditionPanel > renders preview values that match system calculations for two loadouts 6ms
+   → (0 , calculateExpeditionPreview) is not a function
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 10 passed (11)
+   Start at  00:51:47
+   Duration  522ms (transform 220ms, setup 0ms, collect 316ms, tests 13ms, environment 204ms, prepare 136ms)
+
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run src/game/systems/ExpeditionSystem.test.ts src/game/systems/EconomySystem.test.ts src/game/ui/ExpeditionPanel.test.ts --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > calculates expedition rewards when equipment and a discovery bonus apply 1ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > scales expedition rewards by cat growth and equipment level progression 0ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > keeps a no-discovery reward nullable when no creature is found 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > tracks local train-cat progress when starting an expedition 2ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > increases affection and local event progress when an expedition is completed 1ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > completeExpedition caps affection at one hundred when production completion grants affection 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > grants bonus local progress and milestone readiness when a discovery completes 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > prevents local event reward claim duplication 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > keeps a low-depth loadout blocked until the tested cat progression path is applied 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > keeps the one-active-expedition guard after progression unlocks a route 0ms
+ × src/game/ui/ExpeditionPanel.test.ts > ExpeditionPanel > renders preview values that match system calculations for two loadouts 6ms
+   → (0 , calculateExpeditionPreview) is not a function
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 10 passed (11)
+   Start at  00:51:56
+   Duration  507ms (transform 185ms, setup 0ms, collect 288ms, tests 14ms, environment 199ms, prepare 131ms)
+
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run src/game/systems/ExpeditionSystem.test.ts src/game/systems/EconomySystem.test.ts src/game/ui/ExpeditionPanel.test.ts --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > calculates expedition rewards when equipment and a discovery bonus apply 1ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > scales expedition rewards by cat growth and equipment level progression 0ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > keeps a no-discovery reward nullable when no creature is found 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > tracks local train-cat progress when starting an expedition 2ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > increases affection and local event progress when an expedition is completed 1ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > completeExpedition caps affection at one hundred when production completion grants affection 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > grants bonus local progress and milestone readiness when a discovery completes 1ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > prevents local event reward claim duplication 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > keeps a low-depth loadout blocked until the tested cat progression path is applied 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > keeps the one-active-expedition guard after progression unlocks a route 0ms
+ × src/game/ui/ExpeditionPanel.test.ts > ExpeditionPanel > renders preview values that match system calculations for two loadouts 7ms
+   → formatNumber is not defined
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 10 passed (11)
+   Start at  00:53:16
+   Duration  521ms (transform 215ms, setup 0ms, collect 308ms, tests 15ms, environment 208ms, prepare 136ms)
+
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run src/game/systems/ExpeditionSystem.test.ts src/game/systems/EconomySystem.test.ts src/game/ui/ExpeditionPanel.test.ts --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > calculates expedition rewards when equipment and a discovery bonus apply 1ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > scales expedition rewards by cat growth and equipment level progression 0ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > keeps a no-discovery reward nullable when no creature is found 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > tracks local train-cat progress when starting an expedition 2ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > increases affection and local event progress when an expedition is completed 1ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > completeExpedition caps affection at one hundred when production completion grants affection 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > grants bonus local progress and milestone readiness when a discovery completes 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > prevents local event reward claim duplication 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > keeps a low-depth loadout blocked until the tested cat progression path is applied 1ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > keeps the one-active-expedition guard after progression unlocks a route 0ms
+ × src/game/ui/ExpeditionPanel.test.ts > ExpeditionPanel > renders preview values that match system calculations for two loadouts 41ms
+   → expected 'ExpeditionPick a cat, biome, and equi…' to contain 'Discovery 54%'
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 10 passed (11)
+   Start at  00:53:28
+   Duration  559ms (transform 221ms, setup 0ms, collect 297ms, tests 49ms, environment 218ms, prepare 135ms)
+
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run src/game/systems/ExpeditionSystem.test.ts src/game/systems/EconomySystem.test.ts src/game/ui/ExpeditionPanel.test.ts --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > calculates expedition rewards when equipment and a discovery bonus apply 1ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > scales expedition rewards by cat growth and equipment level progression 0ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > keeps a no-discovery reward nullable when no creature is found 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > tracks local train-cat progress when starting an expedition 2ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > increases affection and local event progress when an expedition is completed 1ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > completeExpedition caps affection at one hundred when production completion grants affection 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > grants bonus local progress and milestone readiness when a discovery completes 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > prevents local event reward claim duplication 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > keeps a low-depth loadout blocked until the tested cat progression path is applied 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > keeps the one-active-expedition guard after progression unlocks a route 0ms
+ ✓ src/game/ui/ExpeditionPanel.test.ts > ExpeditionPanel > renders preview values that match system calculations for two loadouts 23ms
+
+ Test Files  3 passed (3)
+      Tests  11 passed (11)
+   Start at  00:53:43
+   Duration  547ms (transform 207ms, setup 0ms, collect 307ms, tests 31ms, environment 214ms, prepare 135ms)
+
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run src/game/systems/ExpeditionSystem.test.ts src/game/systems/EconomySystem.test.ts src/game/ui/ExpeditionPanel.test.ts --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > calculates expedition rewards when equipment and a discovery bonus apply 1ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > scales expedition rewards by cat growth and equipment level progression 0ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > keeps a no-discovery reward nullable when no creature is found 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > tracks local train-cat progress when starting an expedition 2ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > increases affection and local event progress when an expedition is completed 1ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > completeExpedition caps affection at one hundred when production completion grants affection 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > grants bonus local progress and milestone readiness when a discovery completes 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > prevents local event reward claim duplication 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > keeps a low-depth loadout blocked until the tested cat progression path is applied 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > keeps the one-active-expedition guard after progression unlocks a route 0ms
+ × src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > uses progression-aware helpers for preview duration discovery and rewards 6ms
+   → expected { effectiveDepth: 22, …(5) } to deeply equal { effectiveDepth: 22, …(5) }
+ ✓ src/game/ui/ExpeditionPanel.test.ts > ExpeditionPanel > renders preview values that match system calculations for two loadouts 24ms
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 11 passed (12)
+   Start at  00:54:16
+   Duration  532ms (transform 220ms, setup 0ms, collect 306ms, tests 37ms, environment 203ms, prepare 137ms)
+
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run src/game/systems/ExpeditionSystem.test.ts src/game/systems/EconomySystem.test.ts src/game/ui/ExpeditionPanel.test.ts --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > calculates expedition rewards when equipment and a discovery bonus apply 1ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > scales expedition rewards by cat growth and equipment level progression 0ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > keeps a no-discovery reward nullable when no creature is found 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > tracks local train-cat progress when starting an expedition 2ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > increases affection and local event progress when an expedition is completed 1ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > completeExpedition caps affection at one hundred when production completion grants affection 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > grants bonus local progress and milestone readiness when a discovery completes 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > prevents local event reward claim duplication 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > keeps a low-depth loadout blocked until the tested cat progression path is applied 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > keeps the one-active-expedition guard after progression unlocks a route 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > uses progression-aware helpers for preview duration discovery and rewards 0ms
+ ✓ src/game/ui/ExpeditionPanel.test.ts > ExpeditionPanel > renders preview values that match system calculations for two loadouts 23ms
+
+ Test Files  3 passed (3)
+      Tests  12 passed (12)
+   Start at  00:54:30
+   Duration  511ms (transform 186ms, setup 0ms, collect 298ms, tests 31ms, environment 201ms, prepare 131ms)
+
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run src/game/ui/ExpeditionPanel.test.ts --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/ui/ExpeditionPanel.test.ts > ExpeditionPanel > renders preview values that match system calculations for two loadouts 24ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:54:37
+   Duration  535ms (transform 87ms, setup 0ms, collect 124ms, tests 24ms, environment 197ms, prepare 37ms)
+
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run src/game/systems/CatProgressSystem.test.ts src/game/systems/EquipmentUpgradeSystem.test.ts --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > successful upgrade spends shell coins, increases level, and improves depth stats 1ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > non-owned block leaves shell coins and equipment levels unchanged 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > insufficient shells block leaves shell coins and equipment levels unchanged 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > level cap block leaves shell coins and equipment levels unchanged 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > uses level costs and upgraded oxygen and camera discovery bonuses 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > camera no depth/oxygen scaling when upgraded 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > oxygen tank no depth scaling when upgraded 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > diving suit preserves base oxygen without level scaling 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > successful training spends research raises level grants affection and updates the effective bonus 2ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > insufficient research training is a no-op 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > level cap training is a no-op 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > training cost and result follow the shared progression economy source of truth 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > computed bonus adds level and affection growth only to the cat specialty 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > persistence parse keeps trained cat progress after reload 2ms
+
+ Test Files  2 passed (2)
+      Tests  14 passed (14)
+   Start at  00:54:43
+   Duration  337ms (transform 109ms, setup 0ms, collect 191ms, tests 8ms, environment 0ms, prepare 93ms)
+
+
+> cat-undersea-expedition@0.1.0 typecheck
+> tsc --noEmit
+
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > purchases a decoration once when shells are sufficient 4ms
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > blocks placement for unowned decorations 1ms
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > places owned decorations and applies passive income only while placed 0ms
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > rejects duplicate placement of the same decoration 0ms
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > replaces an occupied slot without refunding the removed decoration 0ms
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > preserves decoration ownership and placement through save parsing 3ms
+ ✓ src/lib/localSave.test.ts > localSave > round-trips the current persisted game state 7ms
+ ✓ src/lib/localSave.test.ts > localSave > normalizes duplicate and unknown keys without rejecting the save 1ms
+ ✓ src/lib/localSave.test.ts > localSave > removes corrupt JSON from storage without throwing 0ms
+ ✓ src/lib/localSave.test.ts > localSave > removes schema-invalid saves from storage without throwing 1ms
+ ✓ src/lib/localSave.test.ts > localSave > preserves save metadata defaults when optional timestamps are absent 0ms
+ ✓ src/lib/localSave.test.ts > localSave > migrates a true pre-Todo-2 legacy save missing every progression field to defaults 1ms
+ ✓ src/lib/localSave.test.ts > localSave > drops unowned and disallowed-slot placed decorations at the save parse boundary 2ms
+ ✓ src/lib/localSave.test.ts > localSave > clamps level affection and negative local event progress 0ms
+ ✓ src/lib/localSave.test.ts > localSave > deduplicates duplicate decorations duplicate placement and duplicate claimed keys 1ms
+ ✓ src/game/ui/CatCollectionPanel.test.ts > CatCollectionPanel > panel renders level affection bonus preview and training action behavior 28ms
+ ✓ src/game/ui/CatCollectionPanel.test.ts > CatCollectionPanel > panel disables training when research is insufficient 1ms
+ ✓ src/game/ui/CatCollectionPanel.test.ts > CatCollectionPanel > panel disables training at the level cap 1ms
+ ✓ src/game/ui/EquipmentPanel.test.ts > EquipmentPanel > panel renders current level, next bonus, cost, and upgrade action 24ms
+ ✓ src/game/ui/EquipmentPanel.test.ts > EquipmentPanel > oxygen tank next bonus displays oxygen without non-matching depth scaling 2ms
+ ✓ src/game/ui/EquipmentPanel.test.ts > EquipmentPanel > successful upgrade action spends shell coins and rerenders the next level 3ms
+ ✓ src/game/ui/EquipmentPanel.test.ts > EquipmentPanel > non-owned block disables the panel action without mutating state 1ms
+ ✓ src/game/ui/EquipmentPanel.test.ts > EquipmentPanel > insufficient shells block disables the panel action without mutating state 1ms
+ ✓ src/game/ui/EquipmentPanel.test.ts > EquipmentPanel > level cap block disables the panel action without mutating state 1ms
+ ✓ src/game/entities/AquariumTank.test.ts > AquariumTank > defines vector render metadata for every decoration 1ms
+ ✓ src/game/entities/AquariumTank.test.ts > AquariumTank > renders placed decorations as vector graphics behind creatures 2ms
+ ✓ src/game/entities/AquariumTank.test.ts > AquariumTank > does not render unowned decorations dropped by save parsing 5ms
+ ✓ src/game/entities/AquariumTank.test.ts > AquariumTank > does not render disallowed-slot decorations dropped by save parsing 1ms
+ ✓ src/game/ui/ExpeditionPanel.test.ts > ExpeditionPanel > renders preview values that match system calculations for two loadouts 30ms
+ ✓ src/game/ui/AquariumPanel.test.ts > AquariumPanel > renders owned and locked decorations in a compact subsection 25ms
+ ✓ src/game/ui/AquariumPanel.test.ts > AquariumPanel > removes a placed decoration without losing ownership 8ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > calculates passive shells from level, collection count, and rarity bonuses 1ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > spends shells and increases the aquarium level when the upgrade is affordable 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > rejects an upgrade without mutating state when shells are insufficient 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > adds shell income only from placed decorations, not from owned-only decoration state 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > does not count unowned placements dropped by save parsing 3ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > does not count disallowed-slot placements dropped by save parsing 1ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > successful training spends research raises level grants affection and updates the effective bonus 1ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > insufficient research training is a no-op 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > level cap training is a no-op 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > training cost and result follow the shared progression economy source of truth 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > computed bonus adds level and affection growth only to the cat specialty 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > persistence parse keeps trained cat progress after reload 4ms
+ ✓ src/lib/saveMerge.test.ts > saveMerge > merges progression conflicts with clamps unions event progress and newer placements 2ms
+ ✓ src/lib/saveMerge.test.ts > saveMerge > drops unowned placed decorations at the save merge boundary 1ms
+ ✓ src/lib/saveMerge.test.ts > saveMerge > drops disallowed-slot placed decorations at the save merge boundary 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > tracks local train-cat progress when starting an expedition 2ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > increases affection and local event progress when an expedition is completed 1ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > completeExpedition caps affection at one hundred when production completion grants affection 1ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > grants bonus local progress and milestone readiness when a discovery completes 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > prevents local event reward claim duplication 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > keeps a low-depth loadout blocked until the tested cat progression path is applied 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > keeps the one-active-expedition guard after progression unlocks a route 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > uses progression-aware helpers for preview duration discovery and rewards 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > rolls an undiscovered creature when the chance roll succeeds 1ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > returns null when every possible creature is already discovered 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > caps discovery chance at the current maximum 0ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > calculates expedition rewards when equipment and a discovery bonus apply 3ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > scales expedition rewards by cat growth and equipment level progression 0ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > keeps a no-discovery reward nullable when no creature is found 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > successful upgrade spends shell coins, increases level, and improves depth stats 1ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > non-owned block leaves shell coins and equipment levels unchanged 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > insufficient shells block leaves shell coins and equipment levels unchanged 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > level cap block leaves shell coins and equipment levels unchanged 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > uses level costs and upgraded oxygen and camera discovery bonuses 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > camera no depth/oxygen scaling when upgraded 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > oxygen tank no depth scaling when upgraded 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > diving suit preserves base oxygen without level scaling 0ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > calculates offline shells from aquarium income and elapsed seconds 2ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > caps elapsed offline time at two hours 0ms
+
+ Test Files  15 passed (15)
+      Tests  70 passed (70)
+   Start at  00:54:56
+   Duration  1.03s (transform 614ms, setup 0ms, collect 2.15s, tests 205ms, environment 1.15s, prepare 988ms)
+
+LOC apps/web/src/game/systems/ExpeditionPlanning.ts: 135
+LOC apps/web/src/game/systems/DiscoverySystem.ts: 52
+LOC apps/web/src/game/systems/ExpeditionSystem.test.ts: 240
+LOC apps/web/src/game/ui/ExpeditionPanel.ts: 256
+LOC apps/web/src/game/ui/ExpeditionPanel.test.ts: 78
+LOC apps/web/src/game/i18nTypes.ts: 202
+FAIL touched file scan
+apps/web/src/game/ui/ExpeditionPanel.ts:256
+LOC apps/web/src/game/systems/ExpeditionPlanning.ts: 135
+LOC apps/web/src/game/systems/DiscoverySystem.ts: 52
+LOC apps/web/src/game/systems/ExpeditionSystem.test.ts: 240
+LOC apps/web/src/game/ui/ExpeditionPanel.ts: 241
+LOC apps/web/src/game/ui/ExpeditionPanel.test.ts: 78
+LOC apps/web/src/game/i18nTypes.ts: 202
+PASS touched file LOC and TS escape scan
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run src/game/systems/ExpeditionSystem.test.ts src/game/systems/EconomySystem.test.ts src/game/ui/ExpeditionPanel.test.ts --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > calculates expedition rewards when equipment and a discovery bonus apply 1ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > scales expedition rewards by cat growth and equipment level progression 0ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > keeps a no-discovery reward nullable when no creature is found 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > tracks local train-cat progress when starting an expedition 2ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > increases affection and local event progress when an expedition is completed 1ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > completeExpedition caps affection at one hundred when production completion grants affection 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > grants bonus local progress and milestone readiness when a discovery completes 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > prevents local event reward claim duplication 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > keeps a low-depth loadout blocked until the tested cat progression path is applied 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > keeps the one-active-expedition guard after progression unlocks a route 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > uses progression-aware helpers for preview duration discovery and rewards 0ms
+ ✓ src/game/ui/ExpeditionPanel.test.ts > ExpeditionPanel > renders preview values that match system calculations for two loadouts 23ms
+
+ Test Files  3 passed (3)
+      Tests  12 passed (12)
+   Start at  00:55:52
+   Duration  550ms (transform 222ms, setup 0ms, collect 301ms, tests 31ms, environment 207ms, prepare 151ms)
+
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run src/game/ui/ExpeditionPanel.test.ts --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/ui/ExpeditionPanel.test.ts > ExpeditionPanel > renders preview values that match system calculations for two loadouts 24ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:55:59
+   Duration  511ms (transform 87ms, setup 0ms, collect 123ms, tests 24ms, environment 178ms, prepare 35ms)
+
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run src/game/systems/CatProgressSystem.test.ts src/game/systems/EquipmentUpgradeSystem.test.ts --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > successful upgrade spends shell coins, increases level, and improves depth stats 1ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > non-owned block leaves shell coins and equipment levels unchanged 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > insufficient shells block leaves shell coins and equipment levels unchanged 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > level cap block leaves shell coins and equipment levels unchanged 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > uses level costs and upgraded oxygen and camera discovery bonuses 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > camera no depth/oxygen scaling when upgraded 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > oxygen tank no depth scaling when upgraded 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > diving suit preserves base oxygen without level scaling 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > successful training spends research raises level grants affection and updates the effective bonus 1ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > insufficient research training is a no-op 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > level cap training is a no-op 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > training cost and result follow the shared progression economy source of truth 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > computed bonus adds level and affection growth only to the cat specialty 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > persistence parse keeps trained cat progress after reload 2ms
+
+ Test Files  2 passed (2)
+      Tests  14 passed (14)
+   Start at  00:56:05
+   Duration  299ms (transform 93ms, setup 0ms, collect 183ms, tests 7ms, environment 0ms, prepare 78ms)
+
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/lib/localSave.test.ts > localSave > round-trips the current persisted game state 4ms
+ ✓ src/lib/localSave.test.ts > localSave > normalizes duplicate and unknown keys without rejecting the save 1ms
+ ✓ src/lib/localSave.test.ts > localSave > removes corrupt JSON from storage without throwing 0ms
+ ✓ src/lib/localSave.test.ts > localSave > removes schema-invalid saves from storage without throwing 1ms
+ ✓ src/lib/localSave.test.ts > localSave > preserves save metadata defaults when optional timestamps are absent 0ms
+ ✓ src/lib/localSave.test.ts > localSave > migrates a true pre-Todo-2 legacy save missing every progression field to defaults 1ms
+ ✓ src/lib/localSave.test.ts > localSave > drops unowned and disallowed-slot placed decorations at the save parse boundary 0ms
+ ✓ src/lib/localSave.test.ts > localSave > clamps level affection and negative local event progress 0ms
+ ✓ src/lib/localSave.test.ts > localSave > deduplicates duplicate decorations duplicate placement and duplicate claimed keys 1ms
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > purchases a decoration once when shells are sufficient 1ms
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > blocks placement for unowned decorations 0ms
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > places owned decorations and applies passive income only while placed 0ms
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > rejects duplicate placement of the same decoration 0ms
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > replaces an occupied slot without refunding the removed decoration 0ms
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > preserves decoration ownership and placement through save parsing 3ms
+ ✓ src/game/entities/AquariumTank.test.ts > AquariumTank > defines vector render metadata for every decoration 2ms
+ ✓ src/game/entities/AquariumTank.test.ts > AquariumTank > renders placed decorations as vector graphics behind creatures 3ms
+ ✓ src/game/entities/AquariumTank.test.ts > AquariumTank > does not render unowned decorations dropped by save parsing 4ms
+ ✓ src/game/entities/AquariumTank.test.ts > AquariumTank > does not render disallowed-slot decorations dropped by save parsing 1ms
+ ✓ src/lib/saveMerge.test.ts > saveMerge > merges progression conflicts with clamps unions event progress and newer placements 2ms
+ ✓ src/lib/saveMerge.test.ts > saveMerge > drops unowned placed decorations at the save merge boundary 0ms
+ ✓ src/lib/saveMerge.test.ts > saveMerge > drops disallowed-slot placed decorations at the save merge boundary 0ms
+ ✓ src/game/ui/CatCollectionPanel.test.ts > CatCollectionPanel > panel renders level affection bonus preview and training action behavior 21ms
+ ✓ src/game/ui/CatCollectionPanel.test.ts > CatCollectionPanel > panel disables training when research is insufficient 1ms
+ ✓ src/game/ui/CatCollectionPanel.test.ts > CatCollectionPanel > panel disables training at the level cap 1ms
+ ✓ src/game/ui/EquipmentPanel.test.ts > EquipmentPanel > panel renders current level, next bonus, cost, and upgrade action 21ms
+ ✓ src/game/ui/EquipmentPanel.test.ts > EquipmentPanel > oxygen tank next bonus displays oxygen without non-matching depth scaling 2ms
+ ✓ src/game/ui/EquipmentPanel.test.ts > EquipmentPanel > successful upgrade action spends shell coins and rerenders the next level 3ms
+ ✓ src/game/ui/EquipmentPanel.test.ts > EquipmentPanel > non-owned block disables the panel action without mutating state 1ms
+ ✓ src/game/ui/EquipmentPanel.test.ts > EquipmentPanel > insufficient shells block disables the panel action without mutating state 2ms
+ ✓ src/game/ui/EquipmentPanel.test.ts > EquipmentPanel > level cap block disables the panel action without mutating state 1ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > calculates passive shells from level, collection count, and rarity bonuses 1ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > spends shells and increases the aquarium level when the upgrade is affordable 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > rejects an upgrade without mutating state when shells are insufficient 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > adds shell income only from placed decorations, not from owned-only decoration state 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > does not count unowned placements dropped by save parsing 3ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > does not count disallowed-slot placements dropped by save parsing 1ms
+ ✓ src/game/ui/ExpeditionPanel.test.ts > ExpeditionPanel > renders preview values that match system calculations for two loadouts 31ms
+ ✓ src/game/ui/AquariumPanel.test.ts > AquariumPanel > renders owned and locked decorations in a compact subsection 26ms
+ ✓ src/game/ui/AquariumPanel.test.ts > AquariumPanel > removes a placed decoration without losing ownership 12ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > successful upgrade spends shell coins, increases level, and improves depth stats 1ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > non-owned block leaves shell coins and equipment levels unchanged 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > insufficient shells block leaves shell coins and equipment levels unchanged 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > level cap block leaves shell coins and equipment levels unchanged 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > uses level costs and upgraded oxygen and camera discovery bonuses 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > camera no depth/oxygen scaling when upgraded 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > oxygen tank no depth scaling when upgraded 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > diving suit preserves base oxygen without level scaling 0ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > calculates expedition rewards when equipment and a discovery bonus apply 1ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > scales expedition rewards by cat growth and equipment level progression 0ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > keeps a no-discovery reward nullable when no creature is found 0ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > calculates offline shells from aquarium income and elapsed seconds 2ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > caps elapsed offline time at two hours 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > successful training spends research raises level grants affection and updates the effective bonus 1ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > insufficient research training is a no-op 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > level cap training is a no-op 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > training cost and result follow the shared progression economy source of truth 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > computed bonus adds level and affection growth only to the cat specialty 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > persistence parse keeps trained cat progress after reload 2ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > tracks local train-cat progress when starting an expedition 2ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > increases affection and local event progress when an expedition is completed 1ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > completeExpedition caps affection at one hundred when production completion grants affection 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > grants bonus local progress and milestone readiness when a discovery completes 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > prevents local event reward claim duplication 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > keeps a low-depth loadout blocked until the tested cat progression path is applied 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > keeps the one-active-expedition guard after progression unlocks a route 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > uses progression-aware helpers for preview duration discovery and rewards 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > rolls an undiscovered creature when the chance roll succeeds 2ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > returns null when every possible creature is already discovered 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > caps discovery chance at the current maximum 0ms
+
+ Test Files  15 passed (15)
+      Tests  70 passed (70)
+   Start at  00:56:12
+   Duration  1.08s (transform 543ms, setup 0ms, collect 2.03s, tests 183ms, environment 1.48s, prepare 1.05s)
+
+
+> cat-undersea-expedition@0.1.0 typecheck
+> tsc --noEmit
+
+
+== FINAL TASK 6 SUMMARY ==
+RED: focused Todo 6 test command failed with status 1 before implementation because calculateExpeditionPreview was not exported.
+GREEN: focused Expedition/Economy/ExpeditionPanel command passed with status 0 after implementation.
+MANUAL_DOM: npm run test -- --run src/game/ui/ExpeditionPanel.test.ts --reporter=verbose passed with status 0 and asserts rendered depth, oxygen, discovery, duration, shell, and research previews for two loadouts.
+TODO4_TODO5_REGRESSION: CatProgressSystem + EquipmentUpgradeSystem focused command passed with status 0.
+FULL_SUITE: npm run test -- --run --reporter=verbose passed with status 0.
+TYPECHECK: npm run typecheck passed with status 0.
+LOC_ESCAPE_SCAN: touched-file scan passed with status 0; ExpeditionPanel.ts is 241 pure LOC, no strict TS escape patterns found.
+DEPENDENCY_CLEANUP: git status --short --untracked-files=all apps/web/node_modules produced no output; no node_modules changes observed.
+MALFORMED_INPUT: not applicable for Todo 6 production changes because save parsing/normalization was not touched; existing localSave full-suite clamp/dedupe tests passed.
+EVIDENCE_ARTIFACT: .omo/evidence/task-6-catsnsoup-inspired-progression.txt

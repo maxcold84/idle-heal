@@ -1,0 +1,103 @@
+Surface: Vitest focused save compatibility coverage
+Invocation: cd apps/web && npm run test -- --run src/lib/localSave.test.ts src/lib/saveMerge.test.ts --reporter=verbose
+Started: 2026-06-28T12:48:18+09:00
+
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run src/lib/localSave.test.ts src/lib/saveMerge.test.ts --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/lib/saveMerge.test.ts > saveMerge > merges progression conflicts with clamps unions event progress and newer placements 2ms
+ ✓ src/lib/saveMerge.test.ts > saveMerge > drops unowned placed decorations at the save merge boundary 0ms
+ ✓ src/lib/saveMerge.test.ts > saveMerge > drops disallowed-slot placed decorations at the save merge boundary 0ms
+ ✓ src/lib/localSave.test.ts > localSave > round-trips the current persisted game state 3ms
+ ✓ src/lib/localSave.test.ts > localSave > normalizes duplicate and unknown keys without rejecting the save 1ms
+ ✓ src/lib/localSave.test.ts > localSave > removes corrupt JSON from storage without throwing 0ms
+ ✓ src/lib/localSave.test.ts > localSave > removes schema-invalid saves from storage without throwing 1ms
+ ✓ src/lib/localSave.test.ts > localSave > preserves save metadata defaults when optional timestamps are absent 0ms
+ ✓ src/lib/localSave.test.ts > localSave > migrates a true pre-Todo-2 legacy save missing every progression field to defaults 1ms
+ ✓ src/lib/localSave.test.ts > localSave > drops unowned and disallowed-slot placed decorations at the save parse boundary 0ms
+ ✓ src/lib/localSave.test.ts > localSave > clamps level affection and negative local event progress 0ms
+ ✓ src/lib/localSave.test.ts > localSave > deduplicates duplicate decorations duplicate placement and duplicate claimed keys 1ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  12:48:19
+   Duration  348ms (transform 130ms, setup 0ms, collect 241ms, tests 11ms, environment 0ms, prepare 92ms)
+
+
+EXIT_STATUS_H1=0
+Finished: 2026-06-28T12:48:19+09:00
+
+
+Surface: Vitest focused progression economy/system coverage
+Invocation: cd apps/web && npm run test -- --run src/game/systems/CatProgressSystem.test.ts src/game/systems/EquipmentUpgradeSystem.test.ts src/game/systems/DecorationSystem.test.ts src/game/systems/CollectionMilestoneSystem.test.ts src/game/systems/LocalEventSystem.test.ts src/game/systems/ExpeditionSystem.test.ts src/game/systems/EconomySystem.test.ts src/game/systems/AquariumSystem.test.ts --reporter=verbose
+Started: 2026-06-28T12:48:26+09:00
+
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run src/game/systems/CatProgressSystem.test.ts src/game/systems/EquipmentUpgradeSystem.test.ts src/game/systems/DecorationSystem.test.ts src/game/systems/CollectionMilestoneSystem.test.ts src/game/systems/LocalEventSystem.test.ts src/game/systems/ExpeditionSystem.test.ts src/game/systems/EconomySystem.test.ts src/game/systems/AquariumSystem.test.ts --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > successful upgrade spends shell coins, increases level, and improves depth stats 1ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > non-owned block leaves shell coins and equipment levels unchanged 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > insufficient shells block leaves shell coins and equipment levels unchanged 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > level cap block leaves shell coins and equipment levels unchanged 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > uses level costs and upgraded oxygen and camera discovery bonuses 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > camera no depth/oxygen scaling when upgraded 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > oxygen tank no depth scaling when upgraded 0ms
+ ✓ src/game/systems/EquipmentUpgradeSystem.test.ts > EquipmentUpgradeSystem > diving suit preserves base oxygen without level scaling 0ms
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > purchases a decoration once when shells are sufficient 1ms
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > blocks placement for unowned decorations 0ms
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > places owned decorations and applies passive income only while placed 0ms
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > rejects duplicate placement of the same decoration 0ms
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > replaces an occupied slot without refunding the removed decoration 0ms
+ ✓ src/game/systems/DecorationSystem.test.ts > DecorationSystem > preserves decoration ownership and placement through save parsing 2ms
+ ✓ src/game/systems/LocalEventSystem.test.ts > LocalEventSystem > progresses only events matching the local action kind 1ms
+ ✓ src/game/systems/LocalEventSystem.test.ts > LocalEventSystem > keeps progress monotonic clamped to target and frozen after claim 0ms
+ ✓ src/game/systems/LocalEventSystem.test.ts > LocalEventSystem > blocks incomplete claims and pays completed events exactly once 0ms
+ ✓ src/game/systems/LocalEventSystem.test.ts > LocalEventSystem > persists progress and claimed state through the save parser boundary 2ms
+ ✓ src/game/systems/LocalEventSystem.test.ts > LocalEventSystem > defines static non-expiring local events without date or network fields 0ms
+ ✓ src/game/systems/LocalEventSystem.test.ts > LocalEventSystem > records coral expedition completion without training or unrelated progress 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > calculates passive shells from level, collection count, and rarity bonuses 1ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > spends shells and increases the aquarium level when the upgrade is affordable 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > rejects an upgrade without mutating state when shells are insufficient 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > adds shell income only from placed decorations, not from owned-only decoration state 1ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > does not count unowned placements dropped by save parsing 4ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > does not count disallowed-slot placements dropped by save parsing 1ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > successful training spends research raises level grants affection and updates the effective bonus 2ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > insufficient research training is a no-op 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > level cap training is a no-op 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > training cost and result follow the shared progression economy source of truth 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > computed bonus adds level and affection growth only to the cat specialty 0ms
+ ✓ src/game/systems/CatProgressSystem.test.ts > CatProgressSystem > persistence parse keeps trained cat progress after reload 3ms
+ ✓ src/game/systems/CollectionMilestoneSystem.test.ts > CollectionMilestoneSystem > defines collection milestones at discovered creature counts 3 6 9 and 12 3ms
+ ✓ src/game/systems/CollectionMilestoneSystem.test.ts > CollectionMilestoneSystem > makes milestones claimable from unique discovered creature count 0ms
+ ✓ src/game/systems/CollectionMilestoneSystem.test.ts > CollectionMilestoneSystem > grants shells research and decoration ownership exactly once 0ms
+ ✓ src/game/systems/CollectionMilestoneSystem.test.ts > CollectionMilestoneSystem > does not duplicate decoration ownership when the unlock was already owned 0ms
+ ✓ src/game/systems/CollectionMilestoneSystem.test.ts > CollectionMilestoneSystem > persists claimed milestone state through the save parser boundary 2ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > does not change local event progress when starting an expedition 2ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > increases affection and coral local event progress when a coral expedition is completed 1ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > does not change coral local event progress from unrelated expedition biomes 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > completeExpedition caps affection at one hundred when production completion grants affection 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > grants bonus local progress and milestone readiness when a discovery completes 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > prevents local event reward claim duplication 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > keeps a low-depth loadout blocked until the tested cat progression path is applied 1ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > keeps the one-active-expedition guard after progression unlocks a route 0ms
+ ✓ src/game/systems/ExpeditionSystem.test.ts > ExpeditionSystem > uses progression-aware helpers for preview duration discovery and rewards 1ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > calculates expedition rewards when equipment and a discovery bonus apply 1ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > scales expedition rewards by cat growth and equipment level progression 0ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > keeps a no-discovery reward nullable when no creature is found 0ms
+
+ Test Files  8 passed (8)
+      Tests  49 passed (49)
+   Start at  12:48:26
+   Duration  561ms (transform 349ms, setup 0ms, collect 1.09s, tests 48ms, environment 1ms, prepare 529ms)
+
+
+EXIT_STATUS_H2=0
+Finished: 2026-06-28T12:48:27+09:00

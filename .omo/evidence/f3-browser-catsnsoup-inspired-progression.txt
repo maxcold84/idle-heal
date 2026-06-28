@@ -1,0 +1,97 @@
+
+> cat-undersea-expedition@0.1.0 qa:browser
+> playwright test --project=chromium
+
+
+[WebServer] (node:68814) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] error when starting preview server:
+[WebServer] Error: listen EPERM: operation not permitted 127.0.0.1:4173
+[WebServer]     at Server.setupListenHandle [as _listen2] (node:net:1915:21)
+[WebServer]     at listenInCluster (node:net:1994:12)
+[WebServer]     at node:net:2203:7
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+Error: Process from config.webServer was not able to start. Exit code: 1
+
+
+===== F3 browser QA narrow run: sandbox =====
+surface: terminal in apps/web
+exact invocation: npm run qa:browser -- --project=chromium
+started_at: 2026-06-28T03:19:34Z
+
+> cat-undersea-expedition@0.1.0 qa:browser
+> playwright test --project=chromium
+
+
+[WebServer] (node:81584) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] error when starting preview server:
+[WebServer] Error: listen EPERM: operation not permitted 127.0.0.1:4173
+[WebServer]     at Server.setupListenHandle [as _listen2] (node:net:1915:21)
+[WebServer]     at listenInCluster (node:net:1994:12)
+[WebServer]     at node:net:2203:7
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+Error: Process from config.webServer was not able to start. Exit code: 1
+
+zsh:7: read-only variable: status
+
+===== F3 browser QA narrow run: sandbox observed status correction =====
+surface: terminal in apps/web
+exact invocation: npm run qa:browser -- --project=chromium
+verdict: failed before app assertions due local preview socket binding denial
+observed_exit_status: 1
+note: wrapper attempted to store status in zsh read-only variable `status`; the command output above still captured the Playwright webServer EPERM failure and the shell process exited 1.
+
+===== F3 browser QA narrow run: escalated =====
+surface: terminal in apps/web
+exact invocation: npm run qa:browser -- --project=chromium
+escalation_justification: Playwright browser QA must start the local Vite preview server on 127.0.0.1:4173; sandbox blocks local socket binding.
+
+> cat-undersea-expedition@0.1.0 qa:browser
+> playwright test --project=chromium
+
+
+[WebServer] (node:82579) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+
+
+(node:82619) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/4] [chromium] › e2e/harness.spec.ts:3:1 › loads the game shell from production preview
+[2/4] [chromium] › e2e/progression-flow.spec.ts:20:1 › full progression flow persists after reload
+[3/4] [chromium] › e2e/progression-flow.spec.ts:82:1 › legacy save missing progression fields migrates in browser storage
+[4/4] [chromium] › e2e/progression-panels.spec.ts:36:1 › responsive progression panels keep dense controls readable
+  4 passed (33.3s)
+exit_status: 0
+
+===== F3 post-run listener check =====
+surface: terminal in repo root
+exact invocation: lsof -nP -iTCP:4173 -sTCP:LISTEN
+stdout: <empty>
+exit_status: 1
+verdict: PASS - no preview listener remained; no cleanup kill needed.
+
+===== F3 dirty-worktree node_modules check =====
+surface: terminal in repo root
+exact invocation: git status --short --untracked-files=all apps/web/node_modules
+stdout: <empty>
+exit_status: 0
+verdict: PASS - node_modules status empty.
+
+===== F3 screenshot artifact checks =====
+surface: terminal in repo root
+exact invocation: test -s "/Users/hanseunghun/cod25new/01. idle-heal/.omo/evidence/task-12-catsnsoup-desktop.png"
+stdout: <empty>
+exit_status: 0
+verdict: PASS
+
+surface: terminal in repo root
+exact invocation: test -s "/Users/hanseunghun/cod25new/01. idle-heal/.omo/evidence/task-12-catsnsoup-mobile.png"
+stdout: <empty>
+exit_status: 0
+verdict: PASS

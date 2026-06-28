@@ -1,0 +1,13 @@
+SURFACE: local terminal in /Users/hanseunghun/cod25new/01. idle-heal
+INVOCATION: test -s final verification artifacts
+START: 2026-06-28T12:36:35+0900
+
+PASS test -s .omo/evidence/final-verification-typecheck-catsnsoup-inspired-progression.txt (     246 bytes)
+PASS test -s .omo/evidence/final-verification-build-catsnsoup-inspired-progression.txt (    1563 bytes)
+PASS test -s .omo/evidence/final-verification-test-catsnsoup-inspired-progression.txt (   13096 bytes)
+PASS test -s .omo/evidence/final-verification-browser-catsnsoup-inspired-progression.txt (    2168 bytes)
+PASS test -s .omo/evidence/final-verification-catsnsoup-inspired-progression.md (    7644 bytes)
+PASS test -s .omo/evidence/f3-browser-rerun-catsnsoup-inspired-progression.md (    5661 bytes)
+
+EXIT_STATUS: 0
+END: 2026-06-28T12:36:35+0900

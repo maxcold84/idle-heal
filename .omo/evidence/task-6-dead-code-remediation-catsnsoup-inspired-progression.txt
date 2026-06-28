@@ -1,0 +1,84 @@
+Task: Todo 6 dead-code remediation - remove unused getCat dead code in EconomySystem.ts
+Evidence artifact: .omo/evidence/task-6-dead-code-remediation-catsnsoup-inspired-progression.txt
+Date: 2026-06-28
+
+Changed files:
+- apps/web/src/game/systems/EconomySystem.ts
+- .omo/evidence/task-6-dead-code-remediation-catsnsoup-inspired-progression.txt
+
+Change:
+- Removed unused `import { getCat } from "../data/cats"` from `EconomySystem.ts`.
+- Removed unused `const cat = getCat(input.catKey)` assignment from `calculateExpeditionReward`.
+- No Todo 6 calculation behavior, ExpeditionPanel UI, CSS, save schema, or unrelated source files changed by this remediation.
+
+Pre-fix reproduction:
+- Scenario: explicit no-unused compiler gate before edit.
+- Invocation: from apps/web, `npx tsc --noEmit --noUnusedLocals --pretty false`
+- Binary observable: exit 2.
+- Captured output:
+  src/game/data/progressionEconomy.ts(4,55): error TS6133: 'LocalEventDefinition' is declared but its value is never read.
+  src/game/systems/EconomySystem.ts(36,11): error TS6133: 'cat' is declared but its value is never read.
+  src/game/ui/AquariumPanel.ts(20,54): error TS6133: 'MilestoneCard' is declared but its value is never read.
+- Captured artifact path: .omo/evidence/task-6-dead-code-remediation-catsnsoup-inspired-progression.txt
+
+Verification:
+- Scenario: Todo 6 economy/expedition/UI focused regression.
+- Invocation: from apps/web, `npm run test -- --run src/game/systems/EconomySystem.test.ts src/game/systems/ExpeditionSystem.test.ts src/game/ui/ExpeditionPanel.test.ts --reporter=verbose`
+- Binary observable: exit 0; 3 test files passed, 12 tests passed.
+- Captured artifact path: .omo/evidence/task-6-dead-code-remediation-catsnsoup-inspired-progression.txt
+
+- Scenario: Todo 4/5 cat/equipment regression.
+- Invocation: from apps/web, `npm run test -- --run src/game/systems/CatProgressSystem.test.ts src/game/systems/EquipmentUpgradeSystem.test.ts --reporter=verbose`
+- Binary observable: exit 0; 2 test files passed, 14 tests passed.
+- Captured artifact path: .omo/evidence/task-6-dead-code-remediation-catsnsoup-inspired-progression.txt
+
+- Scenario: full Vitest suite.
+- Invocation: from apps/web, `npm run test -- --run --reporter=verbose`
+- Binary observable: exit 0; 15 test files passed, 70 tests passed.
+- Captured artifact path: .omo/evidence/task-6-dead-code-remediation-catsnsoup-inspired-progression.txt
+
+- Scenario: project typecheck.
+- Invocation: from apps/web, `npm run typecheck`
+- Binary observable: exit 0; `tsc --noEmit` completed with no diagnostics.
+- Captured artifact path: .omo/evidence/task-6-dead-code-remediation-catsnsoup-inspired-progression.txt
+
+- Scenario: explicit no-unused compiler gate after edit.
+- Invocation: from apps/web, `npx tsc --noEmit --noUnusedLocals --pretty false`
+- Binary observable: exit 2 due to unrelated pre-existing unused declarations outside the owned file.
+- Captured output:
+  src/game/data/progressionEconomy.ts(4,55): error TS6133: 'LocalEventDefinition' is declared but its value is never read.
+  src/game/ui/AquariumPanel.ts(20,54): error TS6133: 'MilestoneCard' is declared but its value is never read.
+- EconomySystem blocker result: `src/game/systems/EconomySystem.ts(36,11): error TS6133: 'cat'...` is gone from current no-unused output.
+- Captured artifact path: .omo/evidence/task-6-dead-code-remediation-catsnsoup-inspired-progression.txt
+
+- Scenario: strict TypeScript escape scan in touched source file.
+- Invocation: from repo root, `rg -n "\bas any\b|:\s*any\b|@ts-ignore|@ts-expect-error|!\.|\w!\b" apps/web/src/game/systems/EconomySystem.ts`
+- Binary observable: exit 1; no matches found.
+- Captured artifact path: .omo/evidence/task-6-dead-code-remediation-catsnsoup-inspired-progression.txt
+
+- Scenario: pure LOC scan for touched source file.
+- Invocation: from repo root, `awk '!/^[[:space:]]*$/ && !/^[[:space:]]*(\/\/|#|--)/' apps/web/src/game/systems/EconomySystem.ts | wc -l`
+- Binary observable: exit 0; output `82`.
+- Captured artifact path: .omo/evidence/task-6-dead-code-remediation-catsnsoup-inspired-progression.txt
+
+- Scenario: package cleanup receipt.
+- Invocation: from repo root, `git status --short --untracked-files=all apps/web/node_modules`
+- Binary observable: exit 0; no output.
+- Captured artifact path: .omo/evidence/task-6-dead-code-remediation-catsnsoup-inspired-progression.txt
+
+- Scenario: dead-code removal scan in touched source file.
+- Invocation: from repo root, `rg -n "getCat\(|const cat = getCat|import \{ getCat" apps/web/src/game/systems/EconomySystem.ts`
+- Binary observable: exit 1; no matches found.
+- Captured artifact path: .omo/evidence/task-6-dead-code-remediation-catsnsoup-inspired-progression.txt
+
+Cleanup receipt:
+- No dev server started.
+- No temp scripts created.
+- No package installs run.
+- `apps/web/node_modules` status scan returned empty output.
+
+Risks:
+- The explicit no-unused command still fails on unrelated dirty-worktree issues:
+  - src/game/data/progressionEconomy.ts(4,55): unused `LocalEventDefinition`.
+  - src/game/ui/AquariumPanel.ts(20,54): unused `MilestoneCard`.
+- Those files are outside this remediation scope and were not changed.

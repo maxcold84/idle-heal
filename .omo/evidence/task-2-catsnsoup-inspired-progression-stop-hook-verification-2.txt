@@ -1,0 +1,152 @@
+STOP_HOOK_VERIFICATION_2 task-2 catsnsoup-inspired-progression
+started_at=2026-06-27T13:59:17Z
+
+===== primary evidence files =====
+-rw-r--r--@ 1 hanseunghun  staff   1777 Jun 27 22:55 .omo/evidence/task-2-catsnsoup-inspired-progression-red.txt
+-rw-r--r--@ 1 hanseunghun  staff  12665 Jun 27 22:58 .omo/evidence/task-2-catsnsoup-inspired-progression-stop-hook-verification.txt
+-rw-r--r--@ 1 hanseunghun  staff   8697 Jun 27 22:57 .omo/evidence/task-2-catsnsoup-inspired-progression.txt
+
+===== focused tests =====
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run src/lib/localSave.test.ts src/lib/saveMerge.test.ts --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/lib/saveMerge.test.ts > saveMerge > merges progression conflicts with clamps unions event progress and newer placements 2ms
+ ✓ src/lib/localSave.test.ts > localSave > round-trips the current persisted game state 4ms
+ ✓ src/lib/localSave.test.ts > localSave > normalizes duplicate and unknown keys without rejecting the save 1ms
+ ✓ src/lib/localSave.test.ts > localSave > removes corrupt JSON from storage without throwing 0ms
+ ✓ src/lib/localSave.test.ts > localSave > removes schema-invalid saves from storage without throwing 1ms
+ ✓ src/lib/localSave.test.ts > localSave > preserves save metadata defaults when optional timestamps are absent 0ms
+ ✓ src/lib/localSave.test.ts > localSave > migrates a legacy save to progression defaults 0ms
+ ✓ src/lib/localSave.test.ts > localSave > filters unknown progression keys at the save boundary 1ms
+ ✓ src/lib/localSave.test.ts > localSave > clamps level affection and negative local event progress 0ms
+ ✓ src/lib/localSave.test.ts > localSave > deduplicates duplicate decorations duplicate placement and duplicate claimed keys 0ms
+
+ Test Files  2 passed (2)
+      Tests  10 passed (10)
+   Start at  22:59:24
+   Duration  428ms (transform 138ms, setup 0ms, collect 267ms, tests 10ms, environment 0ms, prepare 104ms)
+
+
+EXIT_STATUS focused_tests=0
+
+===== full tests =====
+
+> cat-undersea-expedition@0.1.0 test
+> vitest --run --reporter=verbose
+
+
+ RUN  v3.2.6 /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > calculates expedition rewards when equipment and a discovery bonus apply 1ms
+ ✓ src/game/systems/EconomySystem.test.ts > EconomySystem > keeps a no-discovery reward nullable when no creature is found 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > calculates passive shells from level, collection count, and rarity bonuses 1ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > spends shells and increases the aquarium level when the upgrade is affordable 0ms
+ ✓ src/game/systems/AquariumSystem.test.ts > AquariumSystem > rejects an upgrade without mutating state when shells are insufficient 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > rolls an undiscovered creature when the chance roll succeeds 1ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > returns null when every possible creature is already discovered 0ms
+ ✓ src/game/systems/DiscoverySystem.test.ts > DiscoverySystem > caps discovery chance at the current maximum 0ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > calculates offline shells from aquarium income and elapsed seconds 1ms
+ ✓ src/game/systems/OfflineRewardSystem.test.ts > OfflineRewardSystem > caps elapsed offline time at two hours 0ms
+ ✓ src/lib/saveMerge.test.ts > saveMerge > merges progression conflicts with clamps unions event progress and newer placements 6ms
+ ✓ src/lib/localSave.test.ts > localSave > round-trips the current persisted game state 4ms
+ ✓ src/lib/localSave.test.ts > localSave > normalizes duplicate and unknown keys without rejecting the save 1ms
+ ✓ src/lib/localSave.test.ts > localSave > removes corrupt JSON from storage without throwing 0ms
+ ✓ src/lib/localSave.test.ts > localSave > removes schema-invalid saves from storage without throwing 2ms
+ ✓ src/lib/localSave.test.ts > localSave > preserves save metadata defaults when optional timestamps are absent 1ms
+ ✓ src/lib/localSave.test.ts > localSave > migrates a legacy save to progression defaults 1ms
+ ✓ src/lib/localSave.test.ts > localSave > filters unknown progression keys at the save boundary 2ms
+ ✓ src/lib/localSave.test.ts > localSave > clamps level affection and negative local event progress 0ms
+ ✓ src/lib/localSave.test.ts > localSave > deduplicates duplicate decorations duplicate placement and duplicate claimed keys 0ms
+
+ Test Files  6 passed (6)
+      Tests  20 passed (20)
+   Start at  22:59:31
+   Duration  490ms (transform 298ms, setup 0ms, collect 803ms, tests 31ms, environment 2ms, prepare 452ms)
+
+
+EXIT_STATUS full_tests=0
+
+===== typecheck =====
+
+> cat-undersea-expedition@0.1.0 typecheck
+> tsc --noEmit
+
+
+EXIT_STATUS typecheck=0
+
+===== git status node_modules =====
+
+EXIT_STATUS git_status_node_modules=0
+
+===== required content probes =====
+PROBE migrates a legacy save to progression defaults
+23: ✓ src/lib/localSave.test.ts > localSave > migrates a legacy save to progression defaults 0ms
+60: ✓ src/lib/localSave.test.ts > localSave > migrates a legacy save to progression defaults 1ms
+86:PROBE migrates a legacy save to progression defaults
+EXIT_STATUS probe_migrates_a_legacy_save_to_progression_de=0
+PROBE filters unknown progression keys at the save boundary
+24: ✓ src/lib/localSave.test.ts > localSave > filters unknown progression keys at the save boundary 1ms
+61: ✓ src/lib/localSave.test.ts > localSave > filters unknown progression keys at the save boundary 2ms
+91:PROBE filters unknown progression keys at the save boundary
+EXIT_STATUS probe_filters_unknown_progression_keys_at_the_=0
+PROBE clamps level affection and negative local event progress
+25: ✓ src/lib/localSave.test.ts > localSave > clamps level affection and negative local event progress 0ms
+62: ✓ src/lib/localSave.test.ts > localSave > clamps level affection and negative local event progress 0ms
+96:PROBE clamps level affection and negative local event progress
+EXIT_STATUS probe_clamps_level_affection_and_negative_loca=0
+PROBE deduplicates duplicate decorations duplicate placement and duplicate claimed keys
+26: ✓ src/lib/localSave.test.ts > localSave > deduplicates duplicate decorations duplicate placement and duplicate claimed keys 0ms
+63: ✓ src/lib/localSave.test.ts > localSave > deduplicates duplicate decorations duplicate placement and duplicate claimed keys 0ms
+101:PROBE deduplicates duplicate decorations duplicate placement and duplicate claimed keys
+EXIT_STATUS probe_deduplicates_duplicate_decorations_dupli=0
+PROBE merges progression conflicts with clamps unions event progress and newer placements
+17: ✓ src/lib/saveMerge.test.ts > saveMerge > merges progression conflicts with clamps unions event progress and newer placements 2ms
+54: ✓ src/lib/saveMerge.test.ts > saveMerge > merges progression conflicts with clamps unions event progress and newer placements 6ms
+106:PROBE merges progression conflicts with clamps unions event progress and newer placements
+EXIT_STATUS probe_merges_progression_conflicts_with_clamps=0
+PROBE Test Files  2 passed (2)
+28: Test Files  2 passed (2)
+111:PROBE Test Files  2 passed (2)
+EXIT_STATUS probe_Test_Files__2_passed_2=0
+PROBE Test Files  6 passed (6)
+65: Test Files  6 passed (6)
+115:PROBE Test Files  6 passed (6)
+EXIT_STATUS probe_Test_Files__6_passed_6=0
+PROBE EXIT_STATUS focused_tests=0
+34:EXIT_STATUS focused_tests=0
+119:PROBE EXIT_STATUS focused_tests=0
+EXIT_STATUS probe_EXIT_STATUS_focused_tests0=0
+PROBE EXIT_STATUS full_tests=0
+71:EXIT_STATUS full_tests=0
+123:PROBE EXIT_STATUS full_tests=0
+EXIT_STATUS probe_EXIT_STATUS_full_tests0=0
+PROBE EXIT_STATUS typecheck=0
+79:EXIT_STATUS typecheck=0
+127:PROBE EXIT_STATUS typecheck=0
+EXIT_STATUS probe_EXIT_STATUS_typecheck0=0
+PROBE EXIT_STATUS git_status_node_modules=0
+83:EXIT_STATUS git_status_node_modules=0
+131:PROBE EXIT_STATUS git_status_node_modules=0
+EXIT_STATUS probe_EXIT_STATUS_git_status_node_modules0=0
+
+===== changed file status =====
+ M apps/web/src/game/stores/gameStore.ts
+ M apps/web/src/lib/localSave.test.ts
+ M apps/web/src/lib/localSave.ts
+ M apps/web/src/lib/saveMerge.ts
+?? apps/web/src/game/data/collectionMilestones.ts
+?? apps/web/src/game/data/decorations.ts
+?? apps/web/src/game/data/localEvents.ts
+?? apps/web/src/game/data/progressionEconomy.ts
+?? apps/web/src/lib/saveMerge.test.ts
+
+EXIT_STATUS changed_file_status=0
+
+===== cleanup receipt =====
+No server or background process was started during stop-hook verification 2.
+EXIT_STATUS cleanup=0
+finished_at=2026-06-27T14:00:06Z
