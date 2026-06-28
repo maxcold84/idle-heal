@@ -1,6 +1,10 @@
 import type { BiomeKey } from "../data/biomes"
 import { starterCatKeys, type CatKey } from "../data/cats"
+import type { MilestoneKey } from "../data/collectionMilestones"
+import type { DecorationKey, DecorationPlacement } from "../data/decorations"
 import { starterEquipmentKeys, type EquipmentKey } from "../data/equipment"
+import type { EventKey } from "../data/localEvents"
+import type { ProgressionLevel } from "../data/progressionEconomy"
 import type { CreatureKey } from "../data/creatures"
 import { DEFAULT_LANGUAGE, type LanguageCode } from "../i18n"
 
@@ -23,13 +27,29 @@ export type OfflineReward = {
   readonly secondsAway: number
 }
 
+export type CatProgress = {
+  readonly level: ProgressionLevel
+  readonly affection: number
+}
+
+export type LocalEventProgress = {
+  readonly progress: number
+  readonly claimed: boolean
+}
+
 export type GameState = {
   readonly shellCoins: number
   readonly researchPoints: number
   readonly aquariumLevel: number
   readonly discoveredCreatureKeys: readonly CreatureKey[]
   readonly ownedCatKeys: readonly CatKey[]
+  readonly catProgress: Record<CatKey, CatProgress>
   readonly ownedEquipmentKeys: readonly EquipmentKey[]
+  readonly equipmentLevels: Record<EquipmentKey, ProgressionLevel>
+  readonly ownedDecorationKeys: readonly DecorationKey[]
+  readonly placedDecorations: readonly DecorationPlacement[]
+  readonly claimedMilestoneKeys: readonly MilestoneKey[]
+  readonly localEventProgress: Record<EventKey, LocalEventProgress>
   readonly activeExpedition: ActiveExpedition | null
   readonly lastSavedAt: number
   readonly updatedAt: number
@@ -48,7 +68,13 @@ export type PersistedGameState = Pick<
   | "aquariumLevel"
   | "discoveredCreatureKeys"
   | "ownedCatKeys"
+  | "catProgress"
   | "ownedEquipmentKeys"
+  | "equipmentLevels"
+  | "ownedDecorationKeys"
+  | "placedDecorations"
+  | "claimedMilestoneKeys"
+  | "localEventProgress"
   | "activeExpedition"
   | "lastSavedAt"
   | "updatedAt"
@@ -62,13 +88,38 @@ type GameStateUpdater = (state: GameState) => GameState
 
 const initialTimestamp = Date.now()
 
+export const defaultCatProgress = {
+  naro: { level: 1, affection: 0 },
+  momo: { level: 1, affection: 0 },
+  bibi: { level: 1, affection: 0 },
+} as const satisfies Record<CatKey, CatProgress>
+
+export const defaultEquipmentLevels = {
+  "beginner-diving-suit": 1,
+  "small-oxygen-tank": 1,
+  "underwater-camera": 1,
+} as const satisfies Record<EquipmentKey, ProgressionLevel>
+
+export const defaultLocalEventProgress = {
+  "first-coral-patrol": { progress: 0, claimed: false },
+  "curious-diver-training": { progress: 0, claimed: false },
+  "cozy-tank-corner": { progress: 0, claimed: false },
+  "first-milestone-claim": { progress: 0, claimed: false },
+} as const satisfies Record<EventKey, LocalEventProgress>
+
 export const defaultGameState: GameState = {
   shellCoins: 80,
   researchPoints: 0,
   aquariumLevel: 1,
   discoveredCreatureKeys: [],
   ownedCatKeys: starterCatKeys,
+  catProgress: defaultCatProgress,
   ownedEquipmentKeys: starterEquipmentKeys,
+  equipmentLevels: defaultEquipmentLevels,
+  ownedDecorationKeys: [],
+  placedDecorations: [],
+  claimedMilestoneKeys: [],
+  localEventProgress: defaultLocalEventProgress,
   activeExpedition: null,
   lastSavedAt: initialTimestamp,
   updatedAt: initialTimestamp,
@@ -87,7 +138,13 @@ export function persistedFromState(state: GameState): PersistedGameState {
     aquariumLevel: state.aquariumLevel,
     discoveredCreatureKeys: state.discoveredCreatureKeys,
     ownedCatKeys: state.ownedCatKeys,
+    catProgress: state.catProgress,
     ownedEquipmentKeys: state.ownedEquipmentKeys,
+    equipmentLevels: state.equipmentLevels,
+    ownedDecorationKeys: state.ownedDecorationKeys,
+    placedDecorations: state.placedDecorations,
+    claimedMilestoneKeys: state.claimedMilestoneKeys,
+    localEventProgress: state.localEventProgress,
     activeExpedition: state.activeExpedition,
     lastSavedAt: state.lastSavedAt,
     updatedAt: state.updatedAt,

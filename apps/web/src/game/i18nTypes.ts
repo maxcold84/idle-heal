@@ -1,7 +1,10 @@
 import type { BiomeKey } from "./data/biomes"
 import type { CatBonusType, CatKey } from "./data/cats"
+import type { MilestoneKey } from "./data/collectionMilestones"
 import type { CreatureKey, CreatureRarity } from "./data/creatures"
+import type { DecorationKey, DecorationSlotKey } from "./data/decorations"
 import type { EquipmentKey } from "./data/equipment"
+import type { EventKey } from "./data/localEvents"
 import type { GameMenuKey } from "./stores/gameStore"
 
 export const SUPPORTED_LANGUAGES = ["ko", "en"] as const
@@ -106,6 +109,14 @@ export type TranslationSet = {
       readonly equipmentTitle: string
       readonly equipmentDetail: string
     }
+    readonly preview: {
+      readonly title: string
+      readonly depthOxygen: string
+      readonly discovery: string
+      readonly duration: string
+      readonly shells: string
+      readonly research: string
+    }
     readonly messages: { readonly [Key in ExpeditionMessage["kind"]]: string }
     readonly progress: { readonly [Key in ExpeditionProgressLabelKey]: string }
   }
@@ -113,6 +124,24 @@ export type TranslationSet = {
     readonly title: string
     readonly tankGrowth: string
     readonly upgradeAction: string
+    readonly decorationTitle: string
+    readonly decorationDetail: string
+    readonly decorationsPassive: string
+    readonly localEventsTitle: string
+    readonly localEventsDetail: string
+    readonly milestonesTitle: string
+    readonly milestonesDetail: string
+    readonly owned: string
+    readonly notOwned: string
+    readonly placeSlot: string
+    readonly removeSlot: string
+    readonly purchase: string
+    readonly reward: string
+    readonly claim: string
+    readonly claimed: string
+    readonly ready: string
+    readonly progressing: string
+    readonly locked: string
     readonly messages: { readonly [Key in AquariumMessageKey]: string }
   }
   readonly catsPanel: {
@@ -120,12 +149,21 @@ export type TranslationSet = {
     readonly explorersTitle: string
     readonly explorersDetail: string
     readonly notRecruited: string
+    readonly levelLabel: string
+    readonly affectionLabel: string
+    readonly trainAction: string
+    readonly maxLevel: string
   }
   readonly equipmentPanel: {
     readonly title: string
     readonly gearTitle: string
     readonly gearDetail: string
     readonly notOwned: string
+    readonly nextBonus: string
+    readonly costLabel: string
+    readonly upgradeLabel: string
+    readonly notEnoughShells: string
+    readonly maxLevel: string
   }
   readonly dex: {
     readonly title: string
@@ -174,4 +212,8 @@ export type TranslationSet = {
   readonly equipment: { readonly [Key in EquipmentKey]: DescribedText }
   readonly biomes: { readonly [Key in BiomeKey]: NamedText }
   readonly creatures: { readonly [Key in CreatureKey]: DescribedText }
+  readonly decorations: { readonly [Key in DecorationKey]: NamedText }
+  readonly decorationSlots: { readonly [Key in DecorationSlotKey]: string }
+  readonly milestones: { readonly [Key in MilestoneKey]: NamedText }
+  readonly localEvents: { readonly [Key in EventKey]: NamedText }
 }
