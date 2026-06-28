@@ -1,3 +1,4 @@
 .DS_Store
 .codegraph
+apps/web/.vite-cache/
 apps/web/.vitest-cache/
