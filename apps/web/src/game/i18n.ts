@@ -1,7 +1,10 @@
 import type { BiomeKey } from "./data/biomes"
 import type { CatKey } from "./data/cats"
+import type { MilestoneKey } from "./data/collectionMilestones"
 import type { CreatureKey } from "./data/creatures"
+import type { DecorationKey, DecorationSlotKey } from "./data/decorations"
 import type { EquipmentKey } from "./data/equipment"
+import type { EventKey } from "./data/localEvents"
 import { translations } from "./i18nCatalog"
 import type {
   CatText,
@@ -125,6 +128,22 @@ export function getBiomeText(language: LanguageCode, key: BiomeKey): NamedText {
 
 export function getCreatureText(language: LanguageCode, key: CreatureKey): DescribedText {
   return getTranslations(language).creatures[key]
+}
+
+export function getDecorationText(language: LanguageCode, key: DecorationKey): NamedText {
+  return getTranslations(language).decorations[key]
+}
+
+export function getDecorationSlotText(language: LanguageCode, key: DecorationSlotKey): string {
+  return getTranslations(language).decorationSlots[key]
+}
+
+export function getMilestoneText(language: LanguageCode, key: MilestoneKey): NamedText {
+  return getTranslations(language).milestones[key]
+}
+
+export function getLocalEventText(language: LanguageCode, key: EventKey): NamedText {
+  return getTranslations(language).localEvents[key]
 }
 
 function getCurrentLabel(language: LanguageCode): string {

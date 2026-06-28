@@ -92,11 +92,11 @@ export class GameApp {
         this.feedbackLayer,
       ),
       cats: new CatCollectionPanel(uiRoot, this.store),
-      equipment: new EquipmentPanel(uiRoot, this.store),
-      aquarium: new AquariumPanel(uiRoot, this.store, this.aquariumSystem),
-      dex: new CreatureDexPanel(uiRoot, this.store),
+      equipment: new EquipmentPanel(uiRoot, this.store, this.audioSystem),
+      aquarium: new AquariumPanel(uiRoot, this.store, this.aquariumSystem, this.expeditionSystem, this.audioSystem),
+      dex: new CreatureDexPanel(uiRoot, this.store, this.audioSystem),
     }
-    new CreatureDiscoveryModal(uiRoot, this.store)
+    new CreatureDiscoveryModal(uiRoot, this.store, this.audioSystem)
     new OfflineRewardModal(uiRoot, this.store)
   }
 

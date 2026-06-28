@@ -1,12 +1,18 @@
 import { creatures } from "../data/creatures"
 import { getCreatureText, getTranslations } from "../i18n"
 import type { GameStore } from "../stores/gameStore"
+import type { AudioSystem } from "../systems/AudioSystem"
+import { appendCollectionMilestoneSection } from "./CollectionMilestoneSection"
 import { appendSectionTitle, clearElement, createChoiceButton, createElement, setElementVisible } from "./dom"
 
 export class CreatureDexPanel {
   public readonly root = createElement("section", "panel")
 
-  public constructor(parent: HTMLElement, private readonly store: GameStore) {
+  public constructor(
+    parent: HTMLElement,
+    private readonly store: GameStore,
+    private readonly audioSystem: AudioSystem | null = null,
+  ) {
     parent.append(this.root)
     this.store.subscribe(() => this.render())
   }
@@ -42,5 +48,6 @@ export class CreatureDexPanel {
       )
     })
     this.root.append(grid)
+    appendCollectionMilestoneSection(this.root, this.store, this.audioSystem)
   }
 }

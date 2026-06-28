@@ -4,6 +4,7 @@ import { equipment, type EquipmentKey } from "../data/equipment"
 import {
   formatDuration,
   formatExpeditionMessage,
+  formatNumber,
   getBiomeText,
   getCatText,
   getEquipmentText,
@@ -13,6 +14,7 @@ import {
 import type { GameStore } from "../stores/gameStore"
 import type { AudioSystem } from "../systems/AudioSystem"
 import type { ExpeditionSystem } from "../systems/ExpeditionSystem"
+import { calculateExpeditionPreview } from "../systems/ExpeditionPlanning"
 import type { FloatingTextLayer } from "./FloatingTextLayer"
 import {
   appendSectionTitle,
@@ -27,10 +29,7 @@ export class ExpeditionPanel {
   public readonly root = createElement("section", "panel")
   private selectedCatKey: CatKey = "naro"
   private selectedBiomeKey: BiomeKey = "shallow-coral-reef"
-  private selectedEquipmentKeys: readonly EquipmentKey[] = [
-    "beginner-diving-suit",
-    "small-oxygen-tank",
-  ]
+  private selectedEquipmentKeys: readonly EquipmentKey[] = ["beginner-diving-suit", "small-oxygen-tank"]
   private message: ExpeditionMessage = { kind: "chooseLoadout" }
 
   public constructor(
@@ -69,6 +68,7 @@ export class ExpeditionPanel {
     this.renderCatChoices()
     this.renderBiomeChoices()
     this.renderEquipmentChoices()
+    this.renderPreview()
     const actions = createElement("div", "panel__actions")
     actions.append(
       createActionButton({
@@ -104,11 +104,7 @@ export class ExpeditionPanel {
   private renderCatChoices(): void {
     const state = this.store.getState()
     const text = getTranslations(state.language)
-    appendSectionTitle(
-      this.root,
-      text.expedition.sections.catsTitle,
-      text.expedition.sections.catsDetail,
-    )
+    appendSectionTitle(this.root, text.expedition.sections.catsTitle, text.expedition.sections.catsDetail)
     const grid = createElement("div", "panel__grid")
     cats.forEach((cat) => {
       const catText = getCatText(state.language, cat.key)
@@ -130,11 +126,7 @@ export class ExpeditionPanel {
   private renderBiomeChoices(): void {
     const state = this.store.getState()
     const text = getTranslations(state.language)
-    appendSectionTitle(
-      this.root,
-      text.expedition.sections.biomesTitle,
-      text.expedition.sections.biomesDetail,
-    )
+    appendSectionTitle(this.root, text.expedition.sections.biomesTitle, text.expedition.sections.biomesDetail)
     const grid = createElement("div", "panel__grid")
     biomes.forEach((biome) => {
       const biomeText = getBiomeText(state.language, biome.key)
@@ -158,11 +150,7 @@ export class ExpeditionPanel {
   private renderEquipmentChoices(): void {
     const state = this.store.getState()
     const text = getTranslations(state.language)
-    appendSectionTitle(
-      this.root,
-      text.expedition.sections.equipmentTitle,
-      text.expedition.sections.equipmentDetail,
-    )
+    appendSectionTitle(this.root, text.expedition.sections.equipmentTitle, text.expedition.sections.equipmentDetail)
     const grid = createElement("div", "panel__grid")
     equipment.forEach((item) => {
       const selected = this.selectedEquipmentKeys.includes(item.key)
@@ -182,6 +170,51 @@ export class ExpeditionPanel {
     this.root.append(grid)
   }
 
+  private renderPreview(): void {
+    const state = this.store.getState()
+    const text = getTranslations(state.language)
+    const equipmentKeys = this.getOwnedSelectedEquipmentKeys()
+    const preview = calculateExpeditionPreview({
+      state,
+      catKey: this.selectedCatKey,
+      biomeKey: this.selectedBiomeKey,
+      equipmentKeys,
+    })
+    const previewRoot = createElement("div", "notice expedition-preview")
+    const title = createElement("strong", "expedition-preview__title", text.expedition.preview.title)
+    const grid = createElement("dl", "expedition-preview__grid")
+    grid.append(
+      this.createPreviewRow(
+        text.expedition.preview.depthOxygen,
+        `${text.stats.depth} ${preview.effectiveDepth} / ${text.stats.oxygen} ${preview.effectiveOxygen}`,
+      ),
+      this.createPreviewRow(
+        text.expedition.preview.discovery,
+        `${Math.round(preview.discoveryChance * 100)}%`,
+      ),
+      this.createPreviewRow(
+        text.expedition.preview.duration,
+        formatDuration(state.language, preview.durationSeconds),
+      ),
+      this.createPreviewRow(
+        text.expedition.preview.shells,
+        formatNumber(state.language, preview.shellReward),
+      ),
+      this.createPreviewRow(
+        text.expedition.preview.research,
+        formatNumber(state.language, preview.researchReward),
+      ),
+    )
+    previewRoot.append(title, grid)
+    this.root.append(previewRoot)
+  }
+
+  private createPreviewRow(label: string, value: string): HTMLElement {
+    const row = createElement("div", "expedition-preview__row")
+    row.append(createElement("dt", "", `${label} `), createElement("dd", "", value))
+    return row
+  }
+
   private toggleEquipment(key: EquipmentKey): void {
     this.selectedEquipmentKeys = this.selectedEquipmentKeys.includes(key)
       ? this.selectedEquipmentKeys.filter((candidate) => candidate !== key)
@@ -192,7 +225,7 @@ export class ExpeditionPanel {
     const result = this.expeditionSystem.startExpedition({
       catKey: this.selectedCatKey,
       biomeKey: this.selectedBiomeKey,
-      equipmentKeys: this.selectedEquipmentKeys,
+      equipmentKeys: this.getOwnedSelectedEquipmentKeys(),
     })
     this.message = result.message
     if (result.kind === "ok") {
@@ -206,6 +239,7 @@ export class ExpeditionPanel {
     this.message = result.message
     if (result.kind === "completed") {
       this.feedbackLayer.showReward(result.reward, this.store.getState().language)
+      this.audioSystem.playClaim()
       if (result.reward.discoveredCreatureKey !== null) {
         this.audioSystem.playDiscovery()
         this.store.setState((state) => ({
@@ -215,5 +249,10 @@ export class ExpeditionPanel {
       }
     }
     this.render()
+  }
+
+  private getOwnedSelectedEquipmentKeys(): readonly EquipmentKey[] {
+    const ownedEquipmentKeys = this.store.getState().ownedEquipmentKeys
+    return this.selectedEquipmentKeys.filter((key) => ownedEquipmentKeys.includes(key))
   }
 }

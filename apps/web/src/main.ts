@@ -1,4 +1,7 @@
 import "./styles.css"
+import "./game/ui/expedition-preview.css"
+import "./game/ui/progression-panels.css"
+import "./game/ui/modal-overflow.css"
 import "./sync-debug.css"
 import { GameApp } from "./game/GameApp"
 import { DEFAULT_LANGUAGE, getTranslations } from "./game/i18n"

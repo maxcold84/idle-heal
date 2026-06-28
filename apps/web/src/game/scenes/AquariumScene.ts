@@ -39,6 +39,7 @@ export class AquariumScene implements GameScene {
       `${getTranslations(state.language).scenes.aquariumLevelPrefix} ${state.aquariumLevel}`,
     )
     this.tank.setCreatures(state.discoveredCreatureKeys)
+    this.tank.setPlacedDecorations(state.placedDecorations)
     this.tank.update(this.time, motionScale)
     this.drawParticles(motionScale)
   }

@@ -1,0 +1,4 @@
+.discovery-modal__card {
+  max-height: calc(100dvh - var(--space-8));
+  overflow: auto;
+}

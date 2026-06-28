@@ -1,12 +1,18 @@
 import { getCreature } from "../data/creatures"
 import { getCreatureText, getTranslations } from "../i18n"
 import type { GameStore } from "../stores/gameStore"
+import type { AudioSystem } from "../systems/AudioSystem"
+import { appendCollectionMilestoneSection } from "./CollectionMilestoneSection"
 import { clearElement, createActionButton, createElement } from "./dom"
 
 export class CreatureDiscoveryModal {
   private readonly root = createElement("div", "discovery-modal")
 
-  public constructor(parent: HTMLElement, private readonly store: GameStore) {
+  public constructor(
+    parent: HTMLElement,
+    private readonly store: GameStore,
+    private readonly audioSystem: AudioSystem | null = null,
+  ) {
     parent.append(this.root)
     this.store.subscribe(() => this.render())
   }
@@ -48,7 +54,9 @@ export class CreatureDiscoveryModal {
       }),
     )
 
-    card.append(creatureMark, badge, title, copy, actions)
+    card.append(creatureMark, badge, title, copy)
+    appendCollectionMilestoneSection(card, this.store, this.audioSystem)
+    card.append(actions)
     this.root.append(card)
   }
 

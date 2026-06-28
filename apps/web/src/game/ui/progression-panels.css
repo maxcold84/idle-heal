@@ -1,0 +1,73 @@
+.panel__stack {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: var(--space-2);
+  background: color-mix(in srgb, var(--surface-elevated) 72%, transparent);
+}
+
+.panel__meta {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+}
+
+.choice-button,
+.action-button {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.choice-button strong,
+.choice-button span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.progression-action-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.progression-action-grid .action-button {
+  min-height: 44px;
+  padding: var(--space-2);
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+@media (max-width: 719px) {
+  .panel__stack {
+    gap: var(--space-2);
+    padding: var(--space-2);
+  }
+
+  .panel__stack > .panel__actions {
+    position: static;
+    bottom: auto;
+    z-index: auto;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    backdrop-filter: none;
+  }
+
+  .panel > .panel__actions {
+    position: static;
+    bottom: auto;
+    z-index: auto;
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    backdrop-filter: none;
+  }
+
+  .progression-action-grid {
+    gap: 6px;
+  }
+}
