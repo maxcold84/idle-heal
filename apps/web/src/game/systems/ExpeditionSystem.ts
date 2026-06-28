@@ -1,15 +1,23 @@
 import { nowMs, secondsBetween } from "../../lib/time"
 import type { BiomeKey } from "../data/biomes"
-import { getBiome } from "../data/biomes"
 import type { CatKey } from "../data/cats"
-import { getCat } from "../data/cats"
 import type { CreatureKey } from "../data/creatures"
 import type { EquipmentKey } from "../data/equipment"
-import { getEquipment } from "../data/equipment"
+import type { MilestoneKey } from "../data/collectionMilestones"
+import type { EventKey } from "../data/localEvents"
+import { getExpeditionAffectionGain } from "../data/progressionEconomy"
 import type { ExpeditionMessage, ExpeditionProgressLabelKey } from "../i18n"
 import type { ActiveExpedition, GameStore } from "../stores/gameStore"
+import { CollectionMilestoneSystem } from "./CollectionMilestoneSystem"
+import type { MilestoneCard } from "./CollectionMilestoneSystem"
 import type { DiscoverySystem } from "./DiscoverySystem"
 import type { EconomySystem, ExpeditionReward } from "./EconomySystem"
+import { appendUniqueCreature, getExpeditionAffectionReward } from "./ExpeditionCompletionRewards"
+import { LocalEventSystem, recordLocalEventAction, type LocalEventCard } from "./LocalEventSystem"
+import { calculateExpeditionDurationSeconds, checkExpeditionRequirements } from "./ExpeditionPlanning"
+
+export type { MilestoneCard } from "./CollectionMilestoneSystem"
+export type { LocalEventCard } from "./LocalEventSystem"
 
 export type ExpeditionProgress = {
   readonly progress: number
@@ -27,11 +35,17 @@ export type ExpeditionCompleteResult =
   | { readonly kind: "blocked"; readonly message: ExpeditionMessage }
 
 export class ExpeditionSystem {
+  private readonly localEvents: LocalEventSystem
+  private readonly milestones: CollectionMilestoneSystem
+
   public constructor(
     private readonly store: GameStore,
     private readonly discoverySystem: DiscoverySystem,
     private readonly economySystem: EconomySystem,
-  ) {}
+  ) {
+    this.localEvents = new LocalEventSystem(store)
+    this.milestones = new CollectionMilestoneSystem(store)
+  }
 
   public startExpedition(input: {
     readonly catKey: CatKey
@@ -49,18 +63,26 @@ export class ExpeditionSystem {
     const ownedEquipmentKeys = input.equipmentKeys.filter((key) =>
       state.ownedEquipmentKeys.includes(key),
     )
-    const requirement = this.checkRequirements(input.catKey, input.biomeKey, ownedEquipmentKeys)
+    const requirement = checkExpeditionRequirements({
+      state,
+      catKey: input.catKey,
+      biomeKey: input.biomeKey,
+      equipmentKeys: ownedEquipmentKeys,
+    })
     if (requirement.kind === "blocked") {
       return requirement
     }
-
     const expedition: ActiveExpedition = {
       id: crypto.randomUUID(),
       catKey: input.catKey,
       biomeKey: input.biomeKey,
       equipmentKeys: ownedEquipmentKeys,
       startedAt: nowMs(),
-      durationSeconds: this.calculateDurationSeconds(input.biomeKey, ownedEquipmentKeys),
+      durationSeconds: calculateExpeditionDurationSeconds({
+        biomeKey: input.biomeKey,
+        equipmentKeys: ownedEquipmentKeys,
+        equipmentLevels: state.equipmentLevels,
+      }),
       completed: false,
     }
     this.store.setState((current) => ({ ...current, activeExpedition: expedition }))
@@ -79,16 +101,30 @@ export class ExpeditionSystem {
 
     const discoveredCreatureKey = this.rollCreatureDiscovery(expedition)
     const reward = this.calculateExpeditionReward(expedition, discoveredCreatureKey)
-    this.store.setState((current) => ({
-      ...current,
-      shellCoins: current.shellCoins + reward.shellCoins,
-      researchPoints: current.researchPoints + reward.researchPoints,
-      discoveredCreatureKeys: appendUniqueCreature(
-        current.discoveredCreatureKeys,
-        reward.discoveredCreatureKey,
-      ),
-      activeExpedition: null,
-    }))
+    this.store.setState((current) => {
+      const cat = current.catProgress[expedition.catKey]
+      const nextEventProgress =
+        expedition.biomeKey === "shallow-coral-reef"
+          ? recordLocalEventAction(current.localEventProgress, "completeCoralExpedition")
+          : current.localEventProgress
+      const nextCatProgress = getExpeditionAffectionReward(cat, getExpeditionAffectionGain())
+
+      return {
+        ...current,
+        shellCoins: current.shellCoins + reward.shellCoins,
+        researchPoints: current.researchPoints + reward.researchPoints,
+        catProgress: {
+          ...current.catProgress,
+          [expedition.catKey]: nextCatProgress,
+        },
+        localEventProgress: nextEventProgress,
+        discoveredCreatureKeys: appendUniqueCreature(
+          current.discoveredCreatureKeys,
+          reward.discoveredCreatureKey,
+        ),
+        activeExpedition: null,
+      }
+    })
 
     return {
       kind: "completed",
@@ -101,11 +137,16 @@ export class ExpeditionSystem {
     expedition: ActiveExpedition,
     discoveredCreatureKey: CreatureKey | null,
   ): ExpeditionReward {
+    const state = this.store.getState()
+    const catProgress = state.catProgress[expedition.catKey]
     return this.economySystem.calculateExpeditionReward({
       catKey: expedition.catKey,
       biomeKey: expedition.biomeKey,
       equipmentKeys: expedition.equipmentKeys,
       discoveredCreatureKey,
+      catLevel: catProgress.level,
+      catAffection: catProgress.affection,
+      equipmentLevels: state.equipmentLevels,
     })
   }
 
@@ -158,38 +199,20 @@ export class ExpeditionSystem {
     })
   }
 
-  private checkRequirements(
-    catKey: CatKey,
-    biomeKey: BiomeKey,
-    equipmentKeys: readonly EquipmentKey[],
-  ): ExpeditionResult {
-    const biome = getBiome(biomeKey)
-    const cat = getCat(catKey)
-    const depth = 10 + cat.depthBonus + sumEquipment(equipmentKeys, "depthBonus")
-    const oxygen = 10 + sumEquipment(equipmentKeys, "oxygenBonus")
-
-    if (depth < biome.depthRequired) {
-      return {
-        kind: "blocked",
-        message: { kind: "needDepth", required: biome.depthRequired, current: depth },
-      }
-    }
-    if (oxygen < biome.oxygenRequired) {
-      return {
-        kind: "blocked",
-        message: { kind: "needOxygen", required: biome.oxygenRequired, current: oxygen },
-      }
-    }
-    return { kind: "ok", message: { kind: "requirementsMet" } }
+  public getLocalEventCards(): readonly LocalEventCard[] {
+    return this.localEvents.getCards()
   }
 
-  private calculateDurationSeconds(
-    biomeKey: BiomeKey,
-    equipmentKeys: readonly EquipmentKey[],
-  ): number {
-    const durationBonus = sumEquipment(equipmentKeys, "durationBonus")
-    const duration = getBiome(biomeKey).baseDurationSeconds * Math.max(0.5, 1 - durationBonus)
-    return Math.max(6, Math.floor(duration))
+  public claimLocalEvent(eventKey: EventKey): boolean {
+    return this.localEvents.claim(eventKey)
+  }
+
+  public getMilestoneCards(): readonly MilestoneCard[] {
+    return this.milestones.getCards()
+  }
+
+  public claimMilestone(key: MilestoneKey): boolean {
+    return this.milestones.claim(key)
   }
 
   private createCompletionMessage(discoveredCreatureKey: CreatureKey | null): ExpeditionMessage {
@@ -197,21 +220,4 @@ export class ExpeditionSystem {
       ? { kind: "completeNoDiscovery" }
       : { kind: "completeWithDiscovery" }
   }
-}
-
-function sumEquipment(
-  equipmentKeys: readonly EquipmentKey[],
-  field: "depthBonus" | "oxygenBonus" | "durationBonus",
-): number {
-  return equipmentKeys.reduce((total, key) => total + getEquipment(key)[field], 0)
-}
-
-function appendUniqueCreature(
-  currentKeys: readonly CreatureKey[],
-  discoveredCreatureKey: CreatureKey | null,
-): readonly CreatureKey[] {
-  if (discoveredCreatureKey === null || currentKeys.includes(discoveredCreatureKey)) {
-    return currentKeys
-  }
-  return [...currentKeys, discoveredCreatureKey]
 }

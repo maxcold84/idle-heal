@@ -22,6 +22,46 @@ describe("EconomySystem", () => {
     })
   })
 
+  it("scales expedition rewards by cat growth and equipment level progression", () => {
+    const base = new EconomySystem()
+    const baseline = base.calculateExpeditionReward({
+      catKey: "naro",
+      biomeKey: "shallow-coral-reef",
+      equipmentKeys: ["underwater-camera"],
+      discoveredCreatureKey: null,
+      catLevel: 1,
+      catAffection: 0,
+      equipmentLevels: {
+        "underwater-camera": 1,
+      },
+    })
+    const progressed = new EconomySystem()
+    const improved = progressed.calculateExpeditionReward({
+      catKey: "naro",
+      biomeKey: "shallow-coral-reef",
+      equipmentKeys: ["underwater-camera"],
+      discoveredCreatureKey: null,
+      catLevel: 5,
+      catAffection: 90,
+      equipmentLevels: {
+        "underwater-camera": 5,
+      },
+    })
+
+    expect(baseline).toEqual({
+      shellCoins: 28,
+      researchPoints: 4,
+      discoveredCreatureKey: null,
+    })
+    expect(improved).toEqual({
+      shellCoins: 59,
+      researchPoints: 11,
+      discoveredCreatureKey: null,
+    })
+    expect(improved.shellCoins).toBeGreaterThan(baseline.shellCoins)
+    expect(improved.researchPoints).toBeGreaterThan(baseline.researchPoints)
+  })
+
   it("keeps a no-discovery reward nullable when no creature is found", () => {
     // Given: a base shallow reef expedition without equipment.
     const system = new EconomySystem()

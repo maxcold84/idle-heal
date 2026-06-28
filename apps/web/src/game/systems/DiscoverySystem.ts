@@ -1,12 +1,11 @@
 import type { BiomeKey } from "../data/biomes"
 import { getBiome } from "../data/biomes"
 import type { CatKey } from "../data/cats"
-import { getCat } from "../data/cats"
 import type { CreatureKey } from "../data/creatures"
 import { getCreature } from "../data/creatures"
 import type { EquipmentKey } from "../data/equipment"
-import { getEquipment } from "../data/equipment"
 import type { GameState } from "../stores/gameStore"
+import { calculateExpeditionDiscoveryChance } from "./ExpeditionPlanning"
 
 export type DiscoveryRollInput = {
   readonly state: GameState
@@ -40,13 +39,7 @@ export class DiscoverySystem {
   }
 
   public calculateDiscoveryChance(input: DiscoveryRollInput): number {
-    const biome = getBiome(input.biomeKey)
-    const cat = getCat(input.catKey)
-    const equipmentBonus = input.equipmentKeys.reduce(
-      (total, key) => total + getEquipment(key).discoveryBonus,
-      0,
-    )
-    return Math.min(0.95, biome.baseDiscoveryChance + cat.discoveryBonus + equipmentBonus)
+    return calculateExpeditionDiscoveryChance(input)
   }
 
   private buildWeightedKeys(keys: readonly CreatureKey[]): readonly CreatureKey[] {
