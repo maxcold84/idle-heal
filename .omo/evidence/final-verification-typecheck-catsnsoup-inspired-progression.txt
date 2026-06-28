@@ -1,0 +1,11 @@
+SURFACE: local terminal in /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+INVOCATION: npm run typecheck
+START: 2026-06-28T12:28:57+0900
+
+
+> cat-undersea-expedition@0.1.0 typecheck
+> tsc --noEmit
+
+
+EXIT_STATUS: 0
+END: 2026-06-28T12:28:59+0900

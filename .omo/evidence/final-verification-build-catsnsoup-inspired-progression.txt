@@ -1,0 +1,33 @@
+SURFACE: local terminal in /Users/hanseunghun/cod25new/01. idle-heal/apps/web
+INVOCATION: npm run build
+START: 2026-06-28T12:29:07+0900
+
+
+> cat-undersea-expedition@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v7.3.6 building client environment for production...
+transforming...
+✓ 864 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                               1.00 kB │ gzip:   0.60 kB
+dist/assets/index-C7iqy85r.css               24.71 kB │ gzip:   5.62 kB
+dist/assets/Filter-Bm-L3y9H.js                0.90 kB │ gzip:   0.48 kB
+dist/assets/BufferResource-ClcCi9gW.js       10.60 kB │ gzip:   2.79 kB
+dist/assets/webworkerAll-DdTTgzXQ.js         15.38 kB │ gzip:   4.87 kB
+dist/assets/CanvasRenderer-C0R2JxMs.js       17.44 kB │ gzip:   5.82 kB
+dist/assets/WebGPURenderer-DOYPc2zn.js       38.88 kB │ gzip:  10.84 kB
+dist/assets/browserAll-B6EGzQMi.js           43.02 kB │ gzip:  11.28 kB
+dist/assets/RenderTargetSystem-j6YF4OLW.js   46.38 kB │ gzip:  12.73 kB
+dist/assets/WebGLRenderer-D1K1V7of.js        68.70 kB │ gzip:  18.81 kB
+dist/assets/index-CmJ1zJcc.js               519.83 kB │ gzip: 151.98 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.37s
+
+EXIT_STATUS: 0
+END: 2026-06-28T12:29:12+0900

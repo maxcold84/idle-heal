@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "active_work_id": "catsnsoup-inspired-progression-20260627",
+  "active_work_id": null,
   "works": {
     "catsnsoup-inspired-progression-20260627": {
       "work_id": "catsnsoup-inspired-progression-20260627",
@@ -9,7 +9,7 @@
       "session_ids": [
         "codex:019f08d6-2216-71c2-bf6d-8086b5c2f8d7"
       ],
-      "status": "active",
+      "status": "completed",
       "worktree_path": null
     }
   }
